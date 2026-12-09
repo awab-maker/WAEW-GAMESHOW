@@ -54,6 +54,7 @@ if (location.hash.startsWith('#remote')) {
     let h = `<header class="r-top"><span class="r-dot ${R.status}"></span><span>${statusText[R.status] || R.status}${R.pin ? ` · PIN <b>${esc(R.pin)}</b>` : ''}</span><span class="grow"></span>${R.pin ? '<button class="btn sm w" data-a="changepin">Change</button>' : ''}</header><main class="r-main">`;
     const help = { blocked: 'Found the laptop, but the phone can\'t reach it directly. Put the phone on the <b>same Wi-Fi</b> as the laptop (or both on your phone hotspot), and turn off any VPN.',
       server: 'Can\'t reach the link server. Check the phone has internet.', network: 'Can\'t reach the link server. Check the phone has internet.',
+      noreply: 'No laptop answered with this PIN. Check the PIN matches the one on the laptop (top bar), and that the game page is open there.',
       'peer-unavailable': 'No laptop with this PIN right now. Check the PIN, and that the game is open on the laptop (it shows the PIN in the top bar).' }[R.why];
     if (R.st && R.status !== 'connected' && R.status !== 'idle') h += `<div class="r-warn"><b>Phone not connected.</b> Your taps won't reach the screen.${help ? '<br>' + help : ''}</div>`;
     else if (!R.st && help && R.status !== 'idle') h += `<div class="r-warn">${help}</div>`;
