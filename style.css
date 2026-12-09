@@ -425,3 +425,5 @@ body:has(.show) .toast { top: 20px; bottom: auto; }
 .r-zbtns .btn { flex: 1 1 auto; padding: 8px; font-size: 14px; }
 .r-zbtns .r-hint { flex-basis: 100%; }
 .r-zoomcard.live { border-color: var(--red); }
+
+.r-warn { background: var(--red); color: var(--cream); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-weight: 600; }

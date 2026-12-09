@@ -14,7 +14,7 @@ if (location.hash.startsWith('#remote')) {
     R.pin = pin; store.set('waew-pin', pin); R.status = 'connecting';
     history.replaceState(null, '', '#remote-' + pin);
     R.link = WAEWLink.remote(pin, {
-      onStatus: (s) => { if (R.status !== s) { R.status = s; draw(); } },
+      onStatus: (s, why) => { if (s === 'connected') R.why = ''; else if (why) R.why = why; if (R.status !== s || why) { R.status = s; draw(); } },
       onMessage: m => {
         if (m.t === 'state') { R.st = m; R.at = Date.now(); draw(); }
         else if (m.t === 'thumb') { R.thumbs[m.key] = m.data; draw(); }
@@ -52,6 +52,11 @@ if (location.hash.startsWith('#remote')) {
 
   function draw() {
     let h = `<header class="r-top"><span class="r-dot ${R.status}"></span><span>${statusText[R.status] || R.status}${R.pin ? ` · PIN <b>${esc(R.pin)}</b>` : ''}</span><span class="grow"></span>${R.pin ? '<button class="btn sm w" data-a="changepin">Change</button>' : ''}</header><main class="r-main">`;
+    const help = { blocked: 'Found the laptop, but the phone can\'t reach it directly. Put the phone on the <b>same Wi-Fi</b> as the laptop (or both on your phone hotspot), and turn off any VPN.',
+      server: 'Can\'t reach the link server. Check the phone has internet.', network: 'Can\'t reach the link server. Check the phone has internet.',
+      'peer-unavailable': 'No laptop with this PIN right now. Check the PIN, and that the game is open on the laptop (it shows the PIN in the top bar).' }[R.why];
+    if (R.st && R.status !== 'connected' && R.status !== 'idle') h += `<div class="r-warn"><b>Phone not connected.</b> Your taps won't reach the screen.${help ? '<br>' + help : ''}</div>`;
+    else if (!R.st && help && R.status !== 'idle') h += `<div class="r-warn">${help}</div>`;
     if (!R.pin || R.status === 'idle') h += joinView();
     else if (!R.st) h += `<div class="r-card"><h2>Looking for the screen…</h2><p>Open the game on the laptop. The PIN is shown in its top bar under "Phone remote".</p>${R.status === 'noscreen' ? '<p><b>No screen found with this PIN.</b> Check the number, and check the laptop has internet.</p>' : ''}</div>`;
     else if (R.st.view === 'lobby') h += lobbyView();

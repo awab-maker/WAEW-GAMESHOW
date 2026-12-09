@@ -868,7 +868,7 @@ function updateLinkUI() {
 function linkStatusText() {
   const l = S.link || {};
   if (l.count) return `<span class="r-dot connected"></span> ${l.count} phone${l.count > 1 ? 's' : ''} connected`;
-  if (l.error === 'unavailable-id') return '<span class="r-dot lost"></span> This PIN is already open in another tab or window. Close the other one.';
+  if (l.error === 'unavailable-id') return '<span class="r-dot lost"></span> This PIN is busy: the game is open in another tab, or the page was just reloaded. Close other tabs; it retries by itself.';
   if (l.error === 'link-library-missing') return '<span class="r-dot lost"></span> The link library did not load.';
   if (l.online) return '<span class="r-dot connecting"></span> Ready. Waiting for your phone…';
   if (l.error) return '<span class="r-dot lost"></span> Can\'t reach the link server yet. Check the internet. Retrying…';

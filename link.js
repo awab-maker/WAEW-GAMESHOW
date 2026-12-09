@@ -2,7 +2,10 @@
 // Uses PeerJS (WebRTC) so a phone can join with a PIN, like Kahoot.
 // Two windows in the same browser also talk directly over BroadcastChannel.
 window.WAEWLink = (() => {
-  const OPTS = { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } };
+  // STUN finds a direct route; extra TURN servers (config.js -> iceServers) relay when phone and laptop are on very different networks
+  const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' },
+    ...(((window.WAEW_CONFIG || {}).iceServers) || [])];
+  const OPTS = { config: { iceServers: ICE } };
   const idFor = pin => 'waew-gameshow-' + pin;
   const chan = pin => { try { return new BroadcastChannel('waew-' + pin); } catch (e) { return null; } };
 
@@ -36,7 +39,8 @@ window.WAEWLink = (() => {
       peer.on('disconnected', () => { online = false; emit(); setTimeout(() => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) { } }, 2000); });
       peer.on('error', e => {
         error = e.type; online = false; emit();
-        if (e.type !== 'unavailable-id' && e.type !== 'peer-unavailable') setTimeout(() => { try { peer.destroy(); } catch (_) { } start(); }, 5000);
+        // unavailable-id: the PIN is still held by a page that was just closed or reloaded; it frees up within seconds, so keep trying
+        if (e.type !== 'peer-unavailable') setTimeout(() => { try { peer.destroy(); } catch (_) { } start(); }, e.type === 'unavailable-id' ? 3000 : 5000);
       });
     }
     start();
@@ -52,7 +56,7 @@ window.WAEWLink = (() => {
   // ---------- PHONE side ----------
   function remote(pin, h) {
     const me = 'r' + Math.random().toString(36).slice(2, 9);
-    let mode = null, peer = null, conn = null, last = 0, retryT = null;
+    let mode = null, peer = null, conn = null, last = 0, retryT = null, openT = null, fails = 0;
     const bc = chan(pin);
     const got = m => { last = Date.now(); h.onStatus('connected'); h.onMessage(m); };
     if (bc) bc.onmessage = e => { const m = e.data; if (m && m.dir === 'down' && m.to === me) { mode = 'bc'; got(m.msg); } };
@@ -67,20 +71,23 @@ window.WAEWLink = (() => {
       peer = new Peer(OPTS);
       peer.on('open', connect);
       peer.on('error', e => { h.onStatus(e.type === 'peer-unavailable' ? 'noscreen' : 'lost', e.type); retry(); });
+      clearTimeout(openT); openT = setTimeout(() => { if (!peer.open) { h.onStatus('lost', 'server'); retry(true); } }, 10000); // link server never answered
       peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) { } });
     }
     function connect() {
       try { conn && conn.close(); } catch (e) { }
       conn = peer.connect(idFor(pin), { reliable: true });
-      conn.on('open', () => send({ t: 'hello' }));
+      const c = conn;
+      clearTimeout(openT); openT = setTimeout(() => { if (c === conn && !c.open) { fails++; h.onStatus('lost', 'blocked'); retry(fails % 2 === 0); } }, 9000); // laptop found but no direct route
+      conn.on('open', () => { clearTimeout(openT); fails = 0; send({ t: 'hello' }); });
       conn.on('data', got);
       conn.on('close', () => { h.onStatus('lost'); retry(); });
       conn.on('error', () => { h.onStatus('lost'); retry(); });
     }
-    function retry() {
+    function retry(fresh) {
       clearTimeout(retryT);
       retryT = setTimeout(() => {
-        if (peer && !peer.destroyed && peer.open) connect();
+        if (!fresh && peer && !peer.destroyed && peer.open) connect();
         else { try { peer && peer.destroy(); } catch (e) { } mode = null; startPeer(); }
       }, 2500);
     }
