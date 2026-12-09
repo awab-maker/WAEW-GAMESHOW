@@ -1,0 +1,71 @@
+WAEW GAME SHOW — quick start
+============================
+How it works (like Kahoot):
+  LAPTOP / TV = the screen everyone sees (and the camera films).
+  YOUR PHONE  = the host remote. It shows you the answers and has all the buttons.
+
+STEP 1 — PUT IT ONLINE (one time, about 2 minutes, free)
+  The phone has to be able to open the app, so it needs a web link.
+  1. Go to https://app.netlify.com/drop and make a free account.
+  2. Drag this whole folder (waew-game-show) onto that page.
+  3. You get a link like https://something.netlify.app. Bookmark it.
+  To update later, drag the new folder onto the same site under "Deploys".
+
+STEP 2 — EVERY SHOOT
+  1. On the laptop, open your link in Chrome.
+  2. Click "Phone remote · PIN" in the top bar. Scan the QR code with your phone.
+     (Or open the same link on the phone, add #remote to the end, and type the PIN.)
+  3. On the phone: pick the game, how many items and the players, then "Start on the screen".
+  4. Press F on the laptop for full screen. Then just use the phone.
+  The PIN never changes on that laptop. After the first time, the phone reconnects by itself.
+
+ON THE PHONE DURING THE GAME
+  - "Camera rolling": tap it when you hit record. The laptop flashes white and beeps,
+    so the editor can find that exact frame. "Game started": tap it when you actually begin.
+  - The black card shows you the answer BEFORE it goes on screen.
+    For zoom games, tap the photo to choose where it zooms in.
+  - Big yellow button = next step (round card, show, reveal, next).
+  - Tap a player = +1 point (and it reveals). "Wrong" logs a wrong guess, no penalty.
+  - Undo, Skip, Replay audio, Marker (funny moment), End game.
+
+LAPTOP KEYS (backup if the phone isn't there)
+  Space next · 1-9 points · U undo · S skip · R replay · M marker · C camera mark
+  F full screen · H show/hide host controls on the laptop
+
+AFTER
+  When the game ends, the laptop downloads a zip with every image, clip and card used
+  (numbered in order), timeline.txt / .csv, a markers .srt file (import it as captions
+  in Premiere / CapCut / Resolve to see every moment), items.csv and a final scores image.
+  The History tab keeps every game.
+
+GAMES WITHOUT PLAYERS
+  Master debater, Hot takes, Would you rather and Roast battle need no players and no points.
+  The big button just goes to the next card. Turn on "Keep score" in setup if you want winners.
+  Card games can have a countdown timer (Master debater: 1 min). It starts when the card shows;
+  pause / +15s / reset from the phone, or T on the laptop. It beeps 3 times at zero.
+
+NO REPEATS
+  The app remembers what was already shown on this laptop and won't show it again
+  until most of that list has been played.
+
+ADMIN
+  Delete buttons and list editing are hidden until you press "Admin" in the top bar.
+  Temporary admin password: waew-admin (change it in config.js). This only protects
+  this laptop for now; the real admin login comes with the shared online library.
+
+TEAM ROSTER
+  Put a photo named after the person in the team folder (e.g. team/Rokaia.jpg),
+  then run: python3 tools/build_team.py  (or send the photos to Claude).
+  The team then appears in Players on every laptop automatically.
+
+YOUR OWN CONTENT (on the laptop)
+  Players tab: add the crew and their photos.
+  Library tab: make packs (baby photos, Dubai close-ups, car sounds, songs...).
+  The file name becomes the answer. "Messi_reveal.jpg" becomes the reveal photo for "Messi.jpg".
+  Built-in lists (questions, celebrities, food...) can all be edited there.
+  Everything is saved in Chrome on that laptop.
+
+IF THE PHONE WON'T CONNECT
+  - Both devices need internet. Venue Wi-Fi sometimes blocks the link: try the phone on mobile data.
+  - Only open the game in ONE laptop tab (two tabs fight over the same PIN).
+  - You can always run it from the laptop alone: press H for the host controls.
