@@ -53,9 +53,14 @@ ADMIN
   Temporary admin password: waew-admin (change it in config.js). This only protects
   this laptop for now; the real admin login comes with the shared online library.
 
+TEAM PIN
+  The site asks for the team PIN once per device (laptop and each phone), then remembers it.
+  The PIN is not written anywhere in the code: it unlocks the encrypted team photos.
+
 TEAM ROSTER
   Put a photo named after the person in the team folder (e.g. team/Rokaia.jpg),
-  then run: python3 tools/build_team.py  (or send the photos to Claude).
+  then run: python3 tools/build_team.py YOUR-TEAM-PIN  (or send the photos to Claude).
+  Upload the new team.js to GitHub. Never upload the team folder itself (raw photos).
   The team then appears in Players on every laptop automatically.
 
 YOUR OWN CONTENT (on the laptop)

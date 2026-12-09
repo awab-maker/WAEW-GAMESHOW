@@ -13,7 +13,8 @@
     const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(E.iv) }, key, b(E.data));
     return JSON.parse(new TextDecoder().decode(out));
   }
-  const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
+  const V = (document.currentScript && document.currentScript.src.split('?v=')[1]) || Date.now();
+  const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src + '?v=' + V; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
   async function start(team) {
     window.WAEW_TEAM = team;
     document.getElementById('app').innerHTML = '<p style="padding:40px;font:700 18px sans-serif">Loading WAEW Game Show…</p>';
