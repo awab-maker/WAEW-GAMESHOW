@@ -1,791 +1,639 @@
-// WAEW Game Show — extra places / brands / clubs / flags content.
-// Wikipedia article :: answer :: (optional) name shown on reveal
+// WAEW Game Show content. One item per line. " :: " separates parts.
+// Difficulty prefix on every line: "1| " easy, "2| " medium, "3| " hard.
 
-WAEW_DATA.food += `
-Tempura :: Japan :: Tempura
-Takoyaki :: Japan :: Takoyaki
-Tonkatsu :: Japan :: Tonkatsu
-Mochi :: Japan :: Mochi
-Udon :: Japan :: Udon
-Onigiri :: Japan :: Onigiri
-Gyūdon :: Japan :: Gyūdon
-Dorayaki :: Japan :: Dorayaki
-Carbonara :: Italy :: Carbonara
-Tiramisu :: Italy :: Tiramisu
-Gelato :: Italy :: Gelato
-Arancini :: Italy :: Arancini
-Cannoli :: Italy :: Cannoli
-Ossobuco :: Italy :: Ossobuco
-Focaccia :: Italy :: Focaccia
-Bruschetta :: Italy :: Bruschetta
-Cacio e pepe :: Italy :: Cacio e pepe
-Ravioli :: Italy :: Ravioli
-Gazpacho :: Spain :: Gazpacho
-Spanish omelette :: Spain :: Tortilla de patatas
-Patatas bravas :: Spain :: Patatas bravas
-Crema catalana :: Spain :: Crema catalana
-Fabada asturiana :: Spain :: Fabada asturiana
-Quesadilla :: Mexico :: Quesadilla
-Enchilada :: Mexico :: Enchiladas
-Guacamole :: Mexico :: Guacamole
-Tamale :: Mexico :: Tamales
-Pozole :: Mexico :: Pozole
-Mole (sauce) :: Mexico :: Mole
-Macaron :: France :: Macarons
-Quiche :: France :: Quiche
-Bouillabaisse :: France :: Bouillabaisse
-Coq au vin :: France :: Coq au vin
-Crème brûlée :: France :: Crème brûlée
-Beef bourguignon :: France :: Boeuf bourguignon
-Croque monsieur :: France :: Croque monsieur
-Baguette :: France :: Baguette
-Tarte Tatin :: France :: Tarte Tatin
-Cassoulet :: France :: Cassoulet
-Green curry :: Thailand :: Green curry
-Massaman curry :: Thailand :: Massaman curry
-Mango sticky rice :: Thailand :: Mango sticky rice
-Gỏi cuốn :: Vietnam :: Gỏi cuốn (summer rolls)
-Bún chả :: Vietnam :: Bún chả
-Bánh xèo :: Vietnam :: Bánh xèo
-Bulgogi :: South Korea :: Bulgogi
-Tteokbokki :: South Korea :: Tteokbokki
-Korean fried chicken :: South Korea :: Korean fried chicken
-Japchae :: South Korea :: Japchae
-Samgyeopsal :: South Korea :: Samgyeopsal
-Naengmyeon :: South Korea :: Naengmyeon
-Shepherd's pie :: United Kingdom :: Shepherd's pie
-Sunday roast :: United Kingdom :: Sunday roast
-Beef Wellington :: United Kingdom :: Beef Wellington
-Cornish pasty :: United Kingdom :: Cornish pasty
-Yorkshire pudding :: United Kingdom :: Yorkshire pudding
-Welsh rarebit :: Wales :: Welsh rarebit
-Bigos :: Poland :: Bigos
-Żurek :: Poland :: Żurek
-Lángos :: Hungary :: Lángos
-Kürtőskalács :: Hungary :: Kürtőskalács (chimney cake)
-Chicken paprikash :: Hungary :: Chicken paprikash
-Gyros :: Greece :: Gyros
-Spanakopita :: Greece :: Spanakopita
-Greek salad :: Greece :: Greek salad
-Pastitsio :: Greece :: Pastitsio
-Brigadeiro :: Brazil :: Brigadeiro
-Coxinha :: Brazil :: Coxinha
-Açaí na tigela :: Brazil :: Açaí bowl
-Picanha :: Brazil :: Picanha
-Lomo saltado :: Peru :: Lomo saltado
-Pollo a la brasa :: Peru :: Pollo a la brasa
-Chimichurri :: Argentina :: Chimichurri
-Choripán :: Argentina :: Choripán
-Biltong :: South Africa :: Biltong
-Bunny chow :: South Africa :: Bunny chow
-Boerewors :: South Africa :: Boerewors
-Kitfo :: Ethiopia :: Kitfo
-Pastilla :: Morocco :: Pastilla
-Harira :: Morocco :: Harira
-Msemen :: Morocco :: Msemen
-Umm Ali :: Egypt :: Umm Ali
-Musakhan :: Palestine :: Musakhan
-Jareesh :: Saudi Arabia :: Jareesh
-Balaleet :: United Arab Emirates :: Balaleet
-Manakish :: Lebanon :: Manakish
-Fattoush :: Lebanon :: Fattoush
-Muhammara :: Syria :: Muhammara
-Masgouf :: Iraq :: Masgouf
-Chelow kabab :: Iran :: Chelow kabab
-Ghormeh sabzi :: Iran :: Ghormeh sabzi
-Tahdig :: Iran :: Tahdig
-Fesenjān :: Iran :: Fesenjan
-Saltah :: Yemen :: Saltah
-Khinkali :: Georgia :: Khinkali
-Churchkhela :: Georgia :: Churchkhela
-Panipuri :: India :: Pani puri
-Vada pav :: India :: Vada pav
-Rogan josh :: India :: Rogan josh
-Chole bhature :: India :: Chole bhature
-Idli :: India :: Idli
-Tandoori chicken :: India :: Tandoori chicken
-Dhokla :: India :: Dhokla
-Chapli kebab :: Pakistan :: Chapli kebab
-Sajji :: Pakistan :: Sajji
-Menemen (food) :: Turkey :: Menemen
-Turkish delight :: Turkey :: Turkish delight
-Kumpir :: Turkey :: Kumpir
-Simit :: Turkey :: Simit
-Kung Pao chicken :: China :: Kung Pao chicken
-Mapo tofu :: China :: Mapo tofu
-Jiaozi :: China :: Jiaozi (dumplings)
-Dan dan noodles :: China :: Dan dan noodles
-Gado-gado :: Indonesia :: Gado-gado
-Tempeh :: Indonesia :: Tempeh
-Roti canai :: Malaysia :: Roti canai
-Nasi kandar :: Malaysia :: Nasi kandar
-Chilli crab :: Singapore :: Chilli crab
-Kaya toast :: Singapore :: Kaya toast
-Sinigang :: Philippines :: Sinigang
-Halo-halo :: Philippines :: Halo-halo
-Sisig :: Philippines :: Sisig
-Buffalo wing :: United States :: Buffalo wings
-Hot dog :: United States :: Hot dog
-Cheesesteak :: United States :: Philly cheesesteak
-Gumbo :: United States :: Gumbo
-Corn dog :: United States :: Corn dog
-Chicago-style pizza :: United States :: Chicago deep-dish pizza
-Sachertorte :: Austria :: Sachertorte
-Kaiserschmarrn :: Austria :: Kaiserschmarrn
-Currywurst :: Germany :: Currywurst
-Sauerbraten :: Germany :: Sauerbraten
-Black Forest gateau :: Germany :: Black Forest cake
-Zürcher Geschnetzeltes :: Switzerland :: Zürcher Geschnetzeltes
-Poffertjes :: Netherlands :: Poffertjes
-Bitterballen :: Netherlands :: Bitterballen
-Stamppot :: Netherlands :: Stamppot
-Carbonade flamande :: Belgium :: Carbonade flamande
-Surströmming :: Sweden :: Surströmming
-Smörgåstårta :: Sweden :: Smörgåstårta
-Fårikål :: Norway :: Fårikål
-Brunost :: Norway :: Brunost (brown cheese)
-Karelian pasty :: Finland :: Karelian pasty
-Æbleskiver :: Denmark :: Æbleskiver
-Bacalhau :: Portugal :: Bacalhau
-Francesinha :: Portugal :: Francesinha
-Caldo verde :: Portugal :: Caldo verde
-Colcannon :: Ireland :: Colcannon
-Boxty :: Ireland :: Boxty
-Borscht :: Ukraine :: Borscht
-Olivier salad :: Russia :: Olivier salad
-Pabellón criollo :: Venezuela :: Pabellón criollo
-Ackee and saltfish :: Jamaica :: Ackee and saltfish
-Doubles (food) :: Trinidad and Tobago :: Doubles
-Vegemite :: Australia :: Vegemite
-Fairy bread :: Australia :: Fairy bread
-Hāngī :: New Zealand :: Hāngī
-Suya :: Nigeria :: Suya
-Kelewele :: Ghana :: Kelewele
-Waakye :: Ghana :: Waakye
-Thieboudienne :: Senegal :: Thieboudienne
-Brik :: Tunisia :: Brik
-Lablabi :: Tunisia :: Lablabi
-Chakhchoukha :: Algeria :: Chakhchoukha
-Nyama choma :: Kenya :: Nyama choma
-Buuz :: Mongolia :: Buuz
-Beshbarmak :: Kazakhstan :: Beshbarmak
-Kabuli palaw :: Afghanistan :: Kabuli palaw
-Momo (food) :: Nepal :: Momo
-Kottu :: Sri Lanka :: Kottu
-Svíčková :: Czech Republic :: Svíčková
-Mici :: Romania :: Mici
-Pljeskavica :: Serbia :: Pljeskavica
-Ćevapi :: Bosnia and Herzegovina :: Ćevapi
-Shopska salad :: Bulgaria :: Shopska salad
-Butter tart :: Canada :: Butter tart
-Nanaimo bar :: Canada :: Nanaimo bar
-Skyr :: Iceland :: Skyr
-Salteña :: Bolivia :: Salteña
-Chivito (sandwich) :: Uruguay :: Chivito
-Sopa paraguaya :: Paraguay :: Sopa paraguaya
+WAEW_DATA.food = `
+1| Sushi :: Japan :: Sushi
+1| Ramen :: Japan :: Ramen
+2| Okonomiyaki :: Japan :: Okonomiyaki
+1| Neapolitan pizza :: Italy :: Neapolitan pizza
+1| Lasagna :: Italy :: Lasagna
+1| Risotto :: Italy :: Risotto
+1| Paella :: Spain :: Paella
+1| Churro :: Spain :: Churros
+1| Taco :: Mexico :: Tacos
+3| Chiles en nogada :: Mexico :: Chiles en nogada
+1| Croissant :: France :: Croissant
+1| Ratatouille :: France :: Ratatouille
+1| Crêpe :: France :: Crêpes
+1| Pad thai :: Thailand :: Pad thai
+1| Tom yum :: Thailand :: Tom yum
+1| Phở :: Vietnam :: Phở
+2| Bánh mì :: Vietnam :: Bánh mì
+1| Kimchi :: South Korea :: Kimchi
+1| Bibimbap :: South Korea :: Bibimbap
+2| Poutine :: Canada :: Poutine
+1| Fish and chips :: United Kingdom :: Fish and chips
+1| Full breakfast :: United Kingdom :: Full English breakfast
+2| Haggis :: Scotland :: Haggis
+2| Pierogi :: Poland :: Pierogi
+2| Goulash :: Hungary :: Goulash
+2| Moussaka :: Greece :: Moussaka
+1| Souvlaki :: Greece :: Souvlaki
+2| Feijoada :: Brazil :: Feijoada
+2| Pão de queijo :: Brazil :: Pão de queijo
+2| Ceviche :: Peru :: Ceviche
+2| Asado :: Argentina :: Asado
+3| Bobotie :: South Africa :: Bobotie
+2| Injera :: Ethiopia :: Injera
+2| Tajine :: Morocco :: Tagine
+1| Koshary :: Egypt :: Koshari
+1| Ful medames :: Egypt :: Ful medames
+1| Mansaf :: Jordan :: Mansaf
+1| Kabsa :: Saudi Arabia :: Kabsa
+1| Luqaimat :: United Arab Emirates :: Luqaimat
+1| Kibbeh :: Lebanon :: Kibbeh
+1| Tabbouleh :: Lebanon :: Tabbouleh
+1| Mandi (food) :: Yemen :: Mandi
+2| Khachapuri :: Georgia :: Khachapuri
+1| Butter chicken :: India :: Butter chicken
+1| Masala dosa :: India :: Masala dosa
+2| Nihari :: Pakistan :: Nihari
+1| Döner kebab :: Turkey :: Döner kebab
+1| Iskender kebap :: Turkey :: İskender kebap
+1| Peking duck :: China :: Peking duck
+2| Xiaolongbao :: China :: Xiaolongbao
+1| Nasi goreng :: Indonesia :: Nasi goreng
+2| Rendang :: Indonesia :: Rendang
+2| Nasi lemak :: Malaysia :: Nasi lemak
+2| Hainanese chicken rice :: Singapore :: Hainanese chicken rice
+2| Philippine adobo :: Philippines :: Adobo
+1| Hamburger :: United States :: Hamburger
+2| Clam chowder :: United States :: Clam chowder
+1| Wiener schnitzel :: Austria :: Wiener schnitzel
+1| Bratwurst :: Germany :: Bratwurst
+1| Cheese fondue :: Switzerland :: Cheese fondue
+2| Rösti :: Switzerland :: Rösti
+2| Stroopwafel :: Netherlands :: Stroopwafel
+1| Belgian waffle :: Belgium :: Belgian waffle
+3| Smørrebrød :: Denmark :: Smørrebrød
+1| Pastel de nata :: Portugal :: Pastel de nata
+2| Irish stew :: Ireland :: Irish stew
+2| Pelmeni :: Russia :: Pelmeni
+2| Beef Stroganoff :: Russia :: Beef Stroganoff
+3| Bandeja paisa :: Colombia :: Bandeja paisa
+2| Arepa :: Venezuela / Colombia :: Arepa
+2| Jerk (cooking) :: Jamaica :: Jerk chicken
+2| Lamington :: Australia :: Lamington
+2| Jollof rice :: Nigeria / Ghana :: Jollof rice
+3| Ugali :: Kenya :: Ugali
+3| Pupusa :: El Salvador :: Pupusa
+3| Gallo pinto :: Costa Rica / Nicaragua :: Gallo pinto
+1| Tempura :: Japan :: Tempura
+1| Takoyaki :: Japan :: Takoyaki
+2| Tonkatsu :: Japan :: Tonkatsu
+1| Mochi :: Japan :: Mochi
+1| Udon :: Japan :: Udon
+1| Onigiri :: Japan :: Onigiri
+1| Carbonara :: Italy :: Carbonara
+1| Tiramisu :: Italy :: Tiramisu
+1| Gelato :: Italy :: Gelato
+2| Arancini :: Italy :: Arancini
+1| Cannoli :: Italy :: Cannoli
+2| Ossobuco :: Italy :: Ossobuco
+1| Focaccia :: Italy :: Focaccia
+1| Bruschetta :: Italy :: Bruschetta
+2| Cacio e pepe :: Italy :: Cacio e pepe
+1| Ravioli :: Italy :: Ravioli
+2| Gazpacho :: Spain :: Gazpacho
+2| Spanish omelette :: Spain :: Tortilla de patatas
+2| Patatas bravas :: Spain :: Patatas bravas
+2| Crema catalana :: Spain :: Crema catalana
+3| Fabada asturiana :: Spain :: Fabada asturiana
+1| Quesadilla :: Mexico :: Quesadilla
+1| Enchilada :: Mexico :: Enchiladas
+1| Guacamole :: Mexico :: Guacamole
+1| Burrito :: Mexico :: Burrito
+2| Tamale :: Mexico :: Tamales
+3| Pozole :: Mexico :: Pozole
+2| Mole (sauce) :: Mexico :: Mole
+1| Macaron :: France :: Macarons
+2| Quiche :: France :: Quiche
+2| Bouillabaisse :: France :: Bouillabaisse
+2| Coq au vin :: France :: Coq au vin
+1| Crème brûlée :: France :: Crème brûlée
+2| Beef bourguignon :: France :: Boeuf bourguignon
+1| Croque monsieur :: France :: Croque monsieur
+1| Baguette :: France :: Baguette
+2| Tarte Tatin :: France :: Tarte Tatin
+3| Cassoulet :: France :: Cassoulet
+1| Green curry :: Thailand :: Green curry
+2| Massaman curry :: Thailand :: Massaman curry
+1| Mango sticky rice :: Thailand :: Mango sticky rice
+2| Gỏi cuốn :: Vietnam :: Gỏi cuốn (summer rolls)
+2| Bún chả :: Vietnam :: Bún chả
+2| Bánh xèo :: Vietnam :: Bánh xèo
+1| Bulgogi :: South Korea :: Bulgogi
+1| Tteokbokki :: South Korea :: Tteokbokki
+1| Korean fried chicken :: South Korea :: Korean fried chicken
+2| Japchae :: South Korea :: Japchae
+2| Samgyeopsal :: South Korea :: Samgyeopsal
+3| Naengmyeon :: South Korea :: Naengmyeon
+1| Shepherd's pie :: United Kingdom :: Shepherd's pie
+1| Sunday roast :: United Kingdom :: Sunday roast
+2| Beef Wellington :: United Kingdom :: Beef Wellington
+2| Cornish pasty :: United Kingdom :: Cornish pasty
+2| Yorkshire pudding :: United Kingdom :: Yorkshire pudding
+3| Welsh rarebit :: Wales :: Welsh rarebit
+3| Bigos :: Poland :: Bigos
+3| Żurek :: Poland :: Żurek
+2| Lángos :: Hungary :: Lángos
+2| Kürtőskalács :: Hungary :: Kürtőskalács (chimney cake)
+3| Chicken paprikash :: Hungary :: Chicken paprikash
+1| Gyros :: Greece :: Gyros
+2| Spanakopita :: Greece :: Spanakopita
+1| Greek salad :: Greece :: Greek salad
+2| Pastitsio :: Greece :: Pastitsio
+2| Brigadeiro :: Brazil :: Brigadeiro
+2| Coxinha :: Brazil :: Coxinha
+1| Açaí na tigela :: Brazil :: Açaí bowl
+1| Picanha :: Brazil :: Picanha
+2| Lomo saltado :: Peru :: Lomo saltado
+3| Pollo a la brasa :: Peru :: Pollo a la brasa
+2| Chimichurri :: Argentina :: Chimichurri
+2| Choripán :: Argentina :: Choripán
+2| Biltong :: South Africa :: Biltong
+3| Bunny chow :: South Africa :: Bunny chow
+3| Boerewors :: South Africa :: Boerewors
+3| Kitfo :: Ethiopia :: Kitfo
+2| Pastilla :: Morocco :: Pastilla
+2| Harira :: Morocco :: Harira
+2| Msemen :: Morocco :: Msemen
+1| Umm Ali :: Egypt :: Umm Ali
+2| Musakhan :: Palestine :: Musakhan
+1| Balaleet :: United Arab Emirates :: Balaleet
+1| Manakish :: Lebanon :: Manakish
+1| Fattoush :: Lebanon :: Fattoush
+2| Muhammara :: Syria :: Muhammara
+2| Masgouf :: Iraq :: Masgouf
+2| Chelow kabab :: Iran :: Chelow kabab
+2| Ghormeh sabzi :: Iran :: Ghormeh sabzi
+2| Tahdig :: Iran :: Tahdig
+2| Fesenjān :: Iran :: Fesenjan
+2| Saltah :: Yemen :: Saltah
+3| Khinkali :: Georgia :: Khinkali
+3| Churchkhela :: Georgia :: Churchkhela
+1| Panipuri :: India :: Pani puri
+1| Vada pav :: India :: Vada pav
+2| Rogan josh :: India :: Rogan josh
+1| Chole bhature :: India :: Chole bhature
+1| Idli :: India :: Idli
+1| Tandoori chicken :: India :: Tandoori chicken
+1| Biryani :: India :: Biryani
+2| Dhokla :: India :: Dhokla
+2| Chapli kebab :: Pakistan :: Chapli kebab
+2| Sajji :: Pakistan :: Sajji
+2| Menemen (food) :: Turkey :: Menemen
+1| Turkish delight :: Turkey :: Turkish delight
+1| Kumpir :: Turkey :: Kumpir
+1| Simit :: Turkey :: Simit
+1| Lahmacun :: Turkey :: Lahmacun
+2| Kung Pao chicken :: China :: Kung Pao chicken
+2| Mapo tofu :: China :: Mapo tofu
+2| Jiaozi :: China :: Jiaozi (dumplings)
+1| Dim sum :: China :: Dim sum
+2| Dan dan noodles :: China :: Dan dan noodles
+3| Gado-gado :: Indonesia :: Gado-gado
+3| Tempeh :: Indonesia :: Tempeh
+2| Roti canai :: Malaysia :: Roti canai
+3| Nasi kandar :: Malaysia :: Nasi kandar
+2| Chilli crab :: Singapore :: Chilli crab
+3| Kaya toast :: Singapore :: Kaya toast
+3| Sinigang :: Philippines :: Sinigang
+2| Halo-halo :: Philippines :: Halo-halo
+3| Sisig :: Philippines :: Sisig
+1| Buffalo wing :: United States :: Buffalo wings
+1| Hot dog :: United States :: Hot dog
+2| Cheesesteak :: United States :: Philly cheesesteak
+2| Gumbo :: United States :: Gumbo
+1| Corn dog :: United States :: Corn dog
+1| Chicago-style pizza :: United States :: Chicago deep-dish pizza
+2| Sachertorte :: Austria :: Sachertorte
+2| Kaiserschmarrn :: Austria :: Kaiserschmarrn
+2| Currywurst :: Germany :: Currywurst
+3| Sauerbraten :: Germany :: Sauerbraten
+1| Black Forest gateau :: Germany :: Black Forest cake
+3| Zürcher Geschnetzeltes :: Switzerland :: Zürcher Geschnetzeltes
+3| Poffertjes :: Netherlands :: Poffertjes
+2| Bitterballen :: Netherlands :: Bitterballen
+3| Stamppot :: Netherlands :: Stamppot
+3| Carbonade flamande :: Belgium :: Carbonade flamande
+2| Surströmming :: Sweden :: Surströmming
+3| Smörgåstårta :: Sweden :: Smörgåstårta
+3| Fårikål :: Norway :: Fårikål
+3| Brunost :: Norway :: Brunost (brown cheese)
+3| Karelian pasty :: Finland :: Karelian pasty
+3| Æbleskiver :: Denmark :: Æbleskiver
+2| Bacalhau :: Portugal :: Bacalhau
+3| Francesinha :: Portugal :: Francesinha
+3| Caldo verde :: Portugal :: Caldo verde
+3| Colcannon :: Ireland :: Colcannon
+3| Boxty :: Ireland :: Boxty
+2| Borscht :: Ukraine :: Borscht
+2| Olivier salad :: Russia :: Olivier salad
+3| Pabellón criollo :: Venezuela :: Pabellón criollo
+3| Ackee and saltfish :: Jamaica :: Ackee and saltfish
+3| Doubles (food) :: Trinidad and Tobago :: Doubles
+2| Vegemite :: Australia :: Vegemite
+3| Fairy bread :: Australia :: Fairy bread
+3| Hāngī :: New Zealand :: Hāngī
+3| Suya :: Nigeria :: Suya
+3| Waakye :: Ghana :: Waakye
+3| Thieboudienne :: Senegal :: Thieboudienne
+3| Brik :: Tunisia :: Brik
+3| Nyama choma :: Kenya :: Nyama choma
+3| Buuz :: Mongolia :: Buuz
+3| Beshbarmak :: Kazakhstan :: Beshbarmak
+2| Kabuli palaw :: Afghanistan :: Kabuli palaw
+2| Momo (food) :: Nepal :: Momo
+3| Kottu :: Sri Lanka :: Kottu
+3| Svíčková :: Czech Republic :: Svíčková
+3| Mici :: Romania :: Mici
+3| Pljeskavica :: Serbia :: Pljeskavica
+2| Ćevapi :: Bosnia and Herzegovina :: Ćevapi
+3| Shopska salad :: Bulgaria :: Shopska salad
+3| Butter tart :: Canada :: Butter tart
+3| Nanaimo bar :: Canada :: Nanaimo bar
+3| Skyr :: Iceland :: Skyr
+3| Salteña :: Bolivia :: Salteña
+3| Chivito (sandwich) :: Uruguay :: Chivito
 `;
 
 WAEW_DATA.landmarks = `
-Burj Khalifa :: Dubai, UAE :: Burj Khalifa
-Burj Al Arab :: Dubai, UAE :: Burj Al Arab
-Museum of the Future :: Dubai, UAE :: Museum of the Future
-Palm Jumeirah :: Dubai, UAE :: Palm Jumeirah
-Dubai Frame :: Dubai, UAE :: Dubai Frame
-Ain Dubai :: Dubai, UAE :: Ain Dubai
-Atlantis The Palm :: Dubai, UAE :: Atlantis The Palm
-Dubai Mall :: Dubai, UAE :: The Dubai Mall
-Dubai Fountain :: Dubai, UAE :: The Dubai Fountain
-Jumeirah Mosque :: Dubai, UAE :: Jumeirah Mosque
-Al Fahidi Historical Neighbourhood :: Dubai, UAE :: Al Fahidi (Al Bastakiya)
-Emirates Towers :: Dubai, UAE :: Emirates Towers
-Cayan Tower :: Dubai, UAE :: Cayan Tower
-Sheikh Zayed Grand Mosque :: Abu Dhabi, UAE :: Sheikh Zayed Grand Mosque
-Louvre Abu Dhabi :: Abu Dhabi, UAE :: Louvre Abu Dhabi
-Qasr Al Watan :: Abu Dhabi, UAE :: Qasr Al Watan
-Emirates Palace :: Abu Dhabi, UAE :: Emirates Palace
-Ferrari World :: Abu Dhabi, UAE :: Ferrari World
-Etihad Towers :: Abu Dhabi, UAE :: Etihad Towers
-Qasr al-Hosn :: Abu Dhabi, UAE :: Qasr Al Hosn
-Jebel Jais :: Ras Al Khaimah, UAE :: Jebel Jais
-Kingdom Centre :: Riyadh, Saudi Arabia :: Kingdom Centre
-Al Faisaliyah Center :: Riyadh, Saudi Arabia :: Al Faisaliyah Center
-Masmak Fort :: Riyadh, Saudi Arabia :: Masmak Fort
-At-Turaif :: Diriyah, Saudi Arabia :: At-Turaif
-Hegra (Mada'in Salih) :: AlUla, Saudi Arabia :: Hegra
-Kaaba :: Mecca, Saudi Arabia :: The Kaaba
-Abraj Al Bait :: Mecca, Saudi Arabia :: Makkah Clock Royal Tower
-Al-Masjid an-Nabawi :: Medina, Saudi Arabia :: The Prophet's Mosque
-King Fahd's Fountain :: Jeddah, Saudi Arabia :: King Fahd's Fountain
-Museum of Islamic Art, Doha :: Doha, Qatar :: Museum of Islamic Art
-National Museum of Qatar :: Doha, Qatar :: National Museum of Qatar
-Souq Waqif :: Doha, Qatar :: Souq Waqif
-Lusail Stadium :: Lusail, Qatar :: Lusail Stadium
-Kuwait Towers :: Kuwait City, Kuwait :: Kuwait Towers
-Liberation Tower (Kuwait) :: Kuwait City, Kuwait :: Liberation Tower
-Bahrain World Trade Center :: Manama, Bahrain :: Bahrain World Trade Center
-Qal'at al-Bahrain :: Bahrain :: Bahrain Fort
-Sultan Qaboos Grand Mosque :: Muscat, Oman :: Sultan Qaboos Grand Mosque
-Royal Opera House Muscat :: Muscat, Oman :: Royal Opera House Muscat
-Nizwa Fort :: Nizwa, Oman :: Nizwa Fort
-Petra :: Petra, Jordan :: Petra
-Wadi Rum :: Wadi Rum, Jordan :: Wadi Rum
-Jerash :: Jerash, Jordan :: Jerash
-Dome of the Rock :: Jerusalem :: Dome of the Rock
-Al-Aqsa Mosque :: Jerusalem :: Al-Aqsa Mosque
-Great Pyramid of Giza :: Giza, Egypt :: Great Pyramid of Giza
-Great Sphinx of Giza :: Giza, Egypt :: Great Sphinx
-Abu Simbel :: Abu Simbel, Egypt :: Abu Simbel temples
-Karnak :: Luxor, Egypt :: Karnak Temple
-Luxor Temple :: Luxor, Egypt :: Luxor Temple
-Valley of the Kings :: Luxor, Egypt :: Valley of the Kings
-Grand Egyptian Museum :: Giza, Egypt :: Grand Egyptian Museum
-Cairo Tower :: Cairo, Egypt :: Cairo Tower
-Cairo Citadel :: Cairo, Egypt :: Citadel of Saladin
-Baalbek :: Baalbek, Lebanon :: Baalbek
-Jeita Grotto :: Lebanon :: Jeita Grotto
-Umayyad Mosque :: Damascus, Syria :: Umayyad Mosque
-Palmyra :: Palmyra, Syria :: Palmyra
-Citadel of Aleppo :: Aleppo, Syria :: Citadel of Aleppo
-Erbil Citadel :: Erbil, Iraq :: Erbil Citadel
-Ziggurat of Ur :: Iraq :: Ziggurat of Ur
-Shibam :: Shibam, Yemen :: Shibam
-Dar al-Hajar :: Sanaa, Yemen :: Dar al-Hajar
-Hagia Sophia :: Istanbul, Turkey :: Hagia Sophia
-Sultan Ahmed Mosque :: Istanbul, Turkey :: The Blue Mosque
-Galata Tower :: Istanbul, Turkey :: Galata Tower
-Topkapı Palace :: Istanbul, Turkey :: Topkapı Palace
-Cappadocia :: Cappadocia, Turkey :: Cappadocia
-Pamukkale :: Pamukkale, Turkey :: Pamukkale
-Ephesus :: Turkey :: Ephesus
-Naqsh-e Jahan Square :: Isfahan, Iran :: Naqsh-e Jahan Square
-Azadi Tower :: Tehran, Iran :: Azadi Tower
-Persepolis :: Iran :: Persepolis
-Hassan II Mosque :: Casablanca, Morocco :: Hassan II Mosque
-Koutoubia Mosque :: Marrakesh, Morocco :: Koutoubia Mosque
-Jemaa el-Fnaa :: Marrakesh, Morocco :: Jemaa el-Fnaa
-Chefchaouen :: Chefchaouen, Morocco :: Chefchaouen (the Blue City)
-Amphitheatre of El Jem :: El Jem, Tunisia :: Amphitheatre of El Jem
-Sidi Bou Said :: Sidi Bou Said, Tunisia :: Sidi Bou Said
-Eiffel Tower :: Paris, France :: Eiffel Tower
-Arc de Triomphe :: Paris, France :: Arc de Triomphe
-Louvre :: Paris, France :: The Louvre
-Notre-Dame de Paris :: Paris, France :: Notre-Dame
-Sacré-Cœur, Paris :: Paris, France :: Sacré-Cœur
-Palace of Versailles :: Versailles, France :: Palace of Versailles
-Mont-Saint-Michel :: Normandy, France :: Mont-Saint-Michel
-Colosseum :: Rome, Italy :: Colosseum
-Trevi Fountain :: Rome, Italy :: Trevi Fountain
-Pantheon, Rome :: Rome, Italy :: Pantheon
-St. Peter's Basilica :: Vatican City :: St. Peter's Basilica
-Leaning Tower of Pisa :: Pisa, Italy :: Leaning Tower of Pisa
-Milan Cathedral :: Milan, Italy :: Milan Cathedral
-Rialto Bridge :: Venice, Italy :: Rialto Bridge
-Sagrada Família :: Barcelona, Spain :: Sagrada Família
-Park Güell :: Barcelona, Spain :: Park Güell
-Alhambra :: Granada, Spain :: Alhambra
-Guggenheim Museum Bilbao :: Bilbao, Spain :: Guggenheim Museum Bilbao
-Mosque–Cathedral of Córdoba :: Córdoba, Spain :: Mosque-Cathedral of Córdoba
-Belém Tower :: Lisbon, Portugal :: Belém Tower
-Big Ben :: London, UK :: Big Ben
-Tower Bridge :: London, UK :: Tower Bridge
-Buckingham Palace :: London, UK :: Buckingham Palace
-London Eye :: London, UK :: London Eye
-The Shard :: London, UK :: The Shard
-Tower of London :: London, UK :: Tower of London
-Stonehenge :: Wiltshire, England :: Stonehenge
-Edinburgh Castle :: Edinburgh, Scotland :: Edinburgh Castle
-Brandenburg Gate :: Berlin, Germany :: Brandenburg Gate
-Fernsehturm Berlin :: Berlin, Germany :: Berlin TV Tower
-Cologne Cathedral :: Cologne, Germany :: Cologne Cathedral
-Neuschwanstein Castle :: Bavaria, Germany :: Neuschwanstein Castle
-Atomium :: Brussels, Belgium :: Atomium
-Little Mermaid (statue) :: Copenhagen, Denmark :: The Little Mermaid
-Charles Bridge :: Prague, Czech Republic :: Charles Bridge
-Prague astronomical clock :: Prague, Czech Republic :: Prague Astronomical Clock
-Hungarian Parliament Building :: Budapest, Hungary :: Hungarian Parliament Building
-Acropolis of Athens :: Athens, Greece :: The Acropolis
-Saint Basil's Cathedral :: Moscow, Russia :: Saint Basil's Cathedral
-Hallgrímskirkja :: Reykjavík, Iceland :: Hallgrímskirkja
-Statue of Liberty :: New York, USA :: Statue of Liberty
-Empire State Building :: New York, USA :: Empire State Building
-Times Square :: New York, USA :: Times Square
-Brooklyn Bridge :: New York, USA :: Brooklyn Bridge
-One World Trade Center :: New York, USA :: One World Trade Center
-Golden Gate Bridge :: San Francisco, USA :: Golden Gate Bridge
-Hollywood Sign :: Los Angeles, USA :: Hollywood Sign
-White House :: Washington, D.C., USA :: The White House
-United States Capitol :: Washington, D.C., USA :: US Capitol
-Lincoln Memorial :: Washington, D.C., USA :: Lincoln Memorial
-Space Needle :: Seattle, USA :: Space Needle
-Gateway Arch :: St. Louis, USA :: Gateway Arch
-Mount Rushmore :: South Dakota, USA :: Mount Rushmore
-Grand Canyon :: Arizona, USA :: Grand Canyon
-Las Vegas Strip :: Las Vegas, USA :: The Las Vegas Strip
-CN Tower :: Toronto, Canada :: CN Tower
-Niagara Falls :: Canada / USA :: Niagara Falls
-Chichen Itza :: Yucatán, Mexico :: Chichen Itza
-Teotihuacan :: Mexico :: Teotihuacan
-Christ the Redeemer (statue) :: Rio de Janeiro, Brazil :: Christ the Redeemer
-Sugarloaf Mountain :: Rio de Janeiro, Brazil :: Sugarloaf Mountain
-Machu Picchu :: Peru :: Machu Picchu
-Iguazu Falls :: Argentina / Brazil :: Iguazu Falls
-Angel Falls :: Venezuela :: Angel Falls
-Moai :: Easter Island, Chile :: Moai
-Taj Mahal :: Agra, India :: Taj Mahal
-Gateway of India :: Mumbai, India :: Gateway of India
-India Gate :: New Delhi, India :: India Gate
-Qutb Minar :: Delhi, India :: Qutb Minar
-Lotus Temple :: New Delhi, India :: Lotus Temple
-Golden Temple :: Amritsar, India :: Golden Temple
-Hawa Mahal :: Jaipur, India :: Hawa Mahal
-Badshahi Mosque :: Lahore, Pakistan :: Badshahi Mosque
-Faisal Mosque :: Islamabad, Pakistan :: Faisal Mosque
-Minar-e-Pakistan :: Lahore, Pakistan :: Minar-e-Pakistan
-Great Wall of China :: China :: Great Wall of China
-Forbidden City :: Beijing, China :: Forbidden City
-Terracotta Army :: Xi'an, China :: Terracotta Army
-Oriental Pearl Tower :: Shanghai, China :: Oriental Pearl Tower
-Shanghai Tower :: Shanghai, China :: Shanghai Tower
-Potala Palace :: Lhasa, Tibet, China :: Potala Palace
-Mount Fuji :: Japan :: Mount Fuji
-Tokyo Tower :: Tokyo, Japan :: Tokyo Tower
-Tokyo Skytree :: Tokyo, Japan :: Tokyo Skytree
-Fushimi Inari-taisha :: Kyoto, Japan :: Fushimi Inari Shrine
-Kinkaku-ji :: Kyoto, Japan :: Kinkaku-ji (Golden Pavilion)
-Itsukushima Shrine :: Miyajima, Japan :: Itsukushima Shrine
-Himeji Castle :: Himeji, Japan :: Himeji Castle
-Gyeongbokgung :: Seoul, South Korea :: Gyeongbokgung Palace
-Lotte World Tower :: Seoul, South Korea :: Lotte World Tower
-Taipei 101 :: Taipei, Taiwan :: Taipei 101
-Angkor Wat :: Cambodia :: Angkor Wat
-Petronas Towers :: Kuala Lumpur, Malaysia :: Petronas Towers
-Marina Bay Sands :: Singapore :: Marina Bay Sands
-Gardens by the Bay :: Singapore :: Gardens by the Bay
-Merlion :: Singapore :: The Merlion
-Borobudur :: Java, Indonesia :: Borobudur
-Wat Arun :: Bangkok, Thailand :: Wat Arun
-Grand Palace :: Bangkok, Thailand :: The Grand Palace
-Shwedagon Pagoda :: Yangon, Myanmar :: Shwedagon Pagoda
-Hạ Long Bay :: Vietnam :: Ha Long Bay
-Sydney Opera House :: Sydney, Australia :: Sydney Opera House
-Sydney Harbour Bridge :: Sydney, Australia :: Sydney Harbour Bridge
-Uluru :: Australia :: Uluru
-Table Mountain :: Cape Town, South Africa :: Table Mountain
-Victoria Falls :: Zambia / Zimbabwe :: Victoria Falls
-Mount Kilimanjaro :: Tanzania :: Mount Kilimanjaro
+1| Burj Khalifa :: Dubai, UAE :: Burj Khalifa
+1| Burj Al Arab :: Dubai, UAE :: Burj Al Arab
+1| Museum of the Future :: Dubai, UAE :: Museum of the Future
+1| Palm Jumeirah :: Dubai, UAE :: Palm Jumeirah
+1| Dubai Frame :: Dubai, UAE :: Dubai Frame
+1| Ain Dubai :: Dubai, UAE :: Ain Dubai
+1| Atlantis The Palm :: Dubai, UAE :: Atlantis The Palm
+1| Dubai Mall :: Dubai, UAE :: The Dubai Mall
+1| Dubai Fountain :: Dubai, UAE :: The Dubai Fountain
+1| Dubai Marina :: Dubai, UAE :: Dubai Marina
+1| Dubai Opera :: Dubai, UAE :: Dubai Opera
+2| Dubai Miracle Garden :: Dubai, UAE :: Dubai Miracle Garden
+2| Jumeirah Mosque :: Dubai, UAE :: Jumeirah Mosque
+2| Al Fahidi Historical Neighbourhood :: Dubai, UAE :: Al Fahidi (Al Bastakiya)
+2| Emirates Towers :: Dubai, UAE :: Emirates Towers
+2| Cayan Tower :: Dubai, UAE :: Cayan Tower
+1| Sheikh Zayed Grand Mosque :: Abu Dhabi, UAE :: Sheikh Zayed Grand Mosque
+1| Louvre Abu Dhabi :: Abu Dhabi, UAE :: Louvre Abu Dhabi
+1| Qasr Al Watan :: Abu Dhabi, UAE :: Qasr Al Watan
+1| Emirates Palace :: Abu Dhabi, UAE :: Emirates Palace
+1| Ferrari World :: Abu Dhabi, UAE :: Ferrari World
+2| Etihad Towers :: Abu Dhabi, UAE :: Etihad Towers
+2| Qasr al-Hosn :: Abu Dhabi, UAE :: Qasr Al Hosn
+2| Jebel Jais :: Ras Al Khaimah, UAE :: Jebel Jais
+1| Kingdom Centre :: Riyadh, Saudi Arabia :: Kingdom Centre
+3| Al Faisaliyah Center :: Riyadh, Saudi Arabia :: Al Faisaliyah Center
+2| Masmak Fort :: Riyadh, Saudi Arabia :: Masmak Fort
+3| At-Turaif :: Diriyah, Saudi Arabia :: At-Turaif
+2| Hegra (Mada'in Salih) :: AlUla, Saudi Arabia :: Hegra
+1| Kaaba :: Mecca, Saudi Arabia :: The Kaaba
+1| Abraj Al Bait :: Mecca, Saudi Arabia :: Makkah Clock Royal Tower
+1| Al-Masjid an-Nabawi :: Medina, Saudi Arabia :: The Prophet's Mosque
+2| King Fahd's Fountain :: Jeddah, Saudi Arabia :: King Fahd's Fountain
+2| Museum of Islamic Art, Doha :: Doha, Qatar :: Museum of Islamic Art
+2| National Museum of Qatar :: Doha, Qatar :: National Museum of Qatar
+1| Souq Waqif :: Doha, Qatar :: Souq Waqif
+2| Lusail Stadium :: Lusail, Qatar :: Lusail Stadium
+1| Kuwait Towers :: Kuwait City, Kuwait :: Kuwait Towers
+2| Liberation Tower (Kuwait) :: Kuwait City, Kuwait :: Liberation Tower
+3| Bahrain World Trade Center :: Manama, Bahrain :: Bahrain World Trade Center
+3| Qal'at al-Bahrain :: Manama, Bahrain :: Bahrain Fort
+1| Sultan Qaboos Grand Mosque :: Muscat, Oman :: Sultan Qaboos Grand Mosque
+2| Royal Opera House Muscat :: Muscat, Oman :: Royal Opera House Muscat
+3| Nizwa Fort :: Nizwa, Oman :: Nizwa Fort
+1| Petra :: Petra, Jordan :: Petra
+2| Wadi Rum :: Wadi Rum, Jordan :: Wadi Rum
+2| Jerash :: Jerash, Jordan :: Jerash
+1| Dome of the Rock :: Jerusalem :: Dome of the Rock
+1| Al-Aqsa Mosque :: Jerusalem :: Al-Aqsa Mosque
+1| Great Pyramid of Giza :: Giza, Egypt :: Great Pyramid of Giza
+1| Great Sphinx of Giza :: Giza, Egypt :: Great Sphinx
+2| Abu Simbel :: Abu Simbel, Egypt :: Abu Simbel temples
+2| Karnak :: Luxor, Egypt :: Karnak Temple
+2| Luxor Temple :: Luxor, Egypt :: Luxor Temple
+2| Valley of the Kings :: Luxor, Egypt :: Valley of the Kings
+2| Grand Egyptian Museum :: Giza, Egypt :: Grand Egyptian Museum
+2| Cairo Tower :: Cairo, Egypt :: Cairo Tower
+3| Cairo Citadel :: Cairo, Egypt :: Citadel of Saladin
+2| Baalbek :: Baalbek, Lebanon :: Baalbek
+3| Jeita Grotto :: Jeita, Lebanon :: Jeita Grotto
+3| Umayyad Mosque :: Damascus, Syria :: Umayyad Mosque
+3| Palmyra :: Palmyra, Syria :: Palmyra
+3| Citadel of Aleppo :: Aleppo, Syria :: Citadel of Aleppo
+3| Erbil Citadel :: Erbil, Iraq :: Erbil Citadel
+3| Ziggurat of Ur :: Nasiriyah, Iraq :: Ziggurat of Ur
+3| Shibam :: Shibam, Yemen :: Shibam
+3| Dar al-Hajar :: Sanaa, Yemen :: Dar al-Hajar
+1| Hagia Sophia :: Istanbul, Turkey :: Hagia Sophia
+1| Sultan Ahmed Mosque :: Istanbul, Turkey :: The Blue Mosque
+2| Galata Tower :: Istanbul, Turkey :: Galata Tower
+2| Topkapı Palace :: Istanbul, Turkey :: Topkapı Palace
+1| Cappadocia :: Cappadocia, Turkey :: Cappadocia
+2| Pamukkale :: Pamukkale, Turkey :: Pamukkale
+3| Ephesus :: Selçuk, Turkey :: Ephesus
+3| Naqsh-e Jahan Square :: Isfahan, Iran :: Naqsh-e Jahan Square
+2| Azadi Tower :: Tehran, Iran :: Azadi Tower
+2| Persepolis :: Fars Province, Iran :: Persepolis
+2| Hassan II Mosque :: Casablanca, Morocco :: Hassan II Mosque
+3| Koutoubia Mosque :: Marrakesh, Morocco :: Koutoubia Mosque
+2| Jemaa el-Fnaa :: Marrakesh, Morocco :: Jemaa el-Fnaa
+2| Chefchaouen :: Chefchaouen, Morocco :: Chefchaouen (the Blue City)
+3| Amphitheatre of El Jem :: El Jem, Tunisia :: Amphitheatre of El Jem
+3| Sidi Bou Said :: Sidi Bou Said, Tunisia :: Sidi Bou Said
+1| Eiffel Tower :: Paris, France :: Eiffel Tower
+1| Arc de Triomphe :: Paris, France :: Arc de Triomphe
+1| Louvre :: Paris, France :: The Louvre
+1| Notre-Dame de Paris :: Paris, France :: Notre-Dame
+2| Sacré-Cœur, Paris :: Paris, France :: Sacré-Cœur
+1| Palace of Versailles :: Versailles, France :: Palace of Versailles
+2| Mont-Saint-Michel :: Normandy, France :: Mont-Saint-Michel
+1| Colosseum :: Rome, Italy :: Colosseum
+1| Trevi Fountain :: Rome, Italy :: Trevi Fountain
+2| Pantheon, Rome :: Rome, Italy :: Pantheon
+2| St. Peter's Basilica :: Vatican City :: St. Peter's Basilica
+1| Leaning Tower of Pisa :: Pisa, Italy :: Leaning Tower of Pisa
+2| Milan Cathedral :: Milan, Italy :: Milan Cathedral
+2| Rialto Bridge :: Venice, Italy :: Rialto Bridge
+1| Sagrada Família :: Barcelona, Spain :: Sagrada Família
+2| Park Güell :: Barcelona, Spain :: Park Güell
+2| Alhambra :: Granada, Spain :: Alhambra
+3| Plaza de España (Seville) :: Seville, Spain :: Plaza de España
+3| Guggenheim Museum Bilbao :: Bilbao, Spain :: Guggenheim Museum Bilbao
+3| Mosque–Cathedral of Córdoba :: Córdoba, Spain :: Mosque-Cathedral of Córdoba
+3| Belém Tower :: Lisbon, Portugal :: Belém Tower
+1| Big Ben :: London, UK :: Big Ben
+1| Tower Bridge :: London, UK :: Tower Bridge
+1| Buckingham Palace :: London, UK :: Buckingham Palace
+1| London Eye :: London, UK :: London Eye
+1| The Shard :: London, UK :: The Shard
+2| Tower of London :: London, UK :: Tower of London
+1| Stonehenge :: Wiltshire, England :: Stonehenge
+2| Edinburgh Castle :: Edinburgh, Scotland :: Edinburgh Castle
+2| Brandenburg Gate :: Berlin, Germany :: Brandenburg Gate
+3| Fernsehturm Berlin :: Berlin, Germany :: Berlin TV Tower
+2| Cologne Cathedral :: Cologne, Germany :: Cologne Cathedral
+1| Neuschwanstein Castle :: Bavaria, Germany :: Neuschwanstein Castle
+3| Atomium :: Brussels, Belgium :: Atomium
+3| Little Mermaid (statue) :: Copenhagen, Denmark :: The Little Mermaid
+3| Charles Bridge :: Prague, Czech Republic :: Charles Bridge
+3| Prague astronomical clock :: Prague, Czech Republic :: Prague Astronomical Clock
+3| Hungarian Parliament Building :: Budapest, Hungary :: Hungarian Parliament Building
+1| Acropolis of Athens :: Athens, Greece :: The Acropolis
+1| Saint Basil's Cathedral :: Moscow, Russia :: Saint Basil's Cathedral
+2| Moscow Kremlin :: Moscow, Russia :: The Kremlin
+2| Matterhorn :: Zermatt, Switzerland :: Matterhorn
+3| Hallgrímskirkja :: Reykjavík, Iceland :: Hallgrímskirkja
+1| Statue of Liberty :: New York, USA :: Statue of Liberty
+1| Empire State Building :: New York, USA :: Empire State Building
+1| Times Square :: New York, USA :: Times Square
+1| Brooklyn Bridge :: New York, USA :: Brooklyn Bridge
+2| One World Trade Center :: New York, USA :: One World Trade Center
+2| Chrysler Building :: New York, USA :: Chrysler Building
+1| Golden Gate Bridge :: San Francisco, USA :: Golden Gate Bridge
+1| Hollywood Sign :: Los Angeles, USA :: Hollywood Sign
+1| White House :: Washington, D.C., USA :: The White House
+2| United States Capitol :: Washington, D.C., USA :: US Capitol
+3| Lincoln Memorial :: Washington, D.C., USA :: Lincoln Memorial
+2| Space Needle :: Seattle, USA :: Space Needle
+3| Gateway Arch :: St. Louis, USA :: Gateway Arch
+1| Mount Rushmore :: South Dakota, USA :: Mount Rushmore
+1| Grand Canyon :: Arizona, USA :: Grand Canyon
+1| Las Vegas Strip :: Las Vegas, USA :: The Las Vegas Strip
+2| CN Tower :: Toronto, Canada :: CN Tower
+1| Niagara Falls :: Canada / USA :: Niagara Falls
+2| Chichen Itza :: Yucatán, Mexico :: Chichen Itza
+3| Teotihuacan :: Teotihuacán, Mexico :: Teotihuacan
+1| Christ the Redeemer (statue) :: Rio de Janeiro, Brazil :: Christ the Redeemer
+2| Sugarloaf Mountain :: Rio de Janeiro, Brazil :: Sugarloaf Mountain
+1| Machu Picchu :: Peru :: Machu Picchu
+2| Iguazu Falls :: Argentina / Brazil :: Iguazu Falls
+3| Angel Falls :: Venezuela :: Angel Falls
+2| Moai :: Easter Island, Chile :: Moai
+1| Taj Mahal :: Agra, India :: Taj Mahal
+2| Gateway of India :: Mumbai, India :: Gateway of India
+2| India Gate :: New Delhi, India :: India Gate
+2| Qutb Minar :: Delhi, India :: Qutb Minar
+2| Lotus Temple :: New Delhi, India :: Lotus Temple
+2| Golden Temple :: Amritsar, India :: Golden Temple
+3| Hawa Mahal :: Jaipur, India :: Hawa Mahal
+2| Badshahi Mosque :: Lahore, Pakistan :: Badshahi Mosque
+2| Faisal Mosque :: Islamabad, Pakistan :: Faisal Mosque
+2| Minar-e-Pakistan :: Lahore, Pakistan :: Minar-e-Pakistan
+1| Great Wall of China :: China :: Great Wall of China
+2| Forbidden City :: Beijing, China :: Forbidden City
+2| Terracotta Army :: Xi'an, China :: Terracotta Army
+3| Oriental Pearl Tower :: Shanghai, China :: Oriental Pearl Tower
+3| Shanghai Tower :: Shanghai, China :: Shanghai Tower
+3| Potala Palace :: Lhasa, Tibet, China :: Potala Palace
+1| Mount Fuji :: Japan :: Mount Fuji
+2| Tokyo Tower :: Tokyo, Japan :: Tokyo Tower
+2| Tokyo Skytree :: Tokyo, Japan :: Tokyo Skytree
+2| Fushimi Inari-taisha :: Kyoto, Japan :: Fushimi Inari Shrine
+3| Kinkaku-ji :: Kyoto, Japan :: Kinkaku-ji (Golden Pavilion)
+3| Itsukushima Shrine :: Miyajima, Japan :: Itsukushima Shrine
+3| Himeji Castle :: Himeji, Japan :: Himeji Castle
+3| Gyeongbokgung :: Seoul, South Korea :: Gyeongbokgung Palace
+2| Lotte World Tower :: Seoul, South Korea :: Lotte World Tower
+2| Taipei 101 :: Taipei, Taiwan :: Taipei 101
+2| Angkor Wat :: Siem Reap, Cambodia :: Angkor Wat
+1| Petronas Towers :: Kuala Lumpur, Malaysia :: Petronas Towers
+1| Marina Bay Sands :: Singapore :: Marina Bay Sands
+1| Gardens by the Bay :: Singapore :: Gardens by the Bay
+2| Merlion :: Singapore :: The Merlion
+3| Borobudur :: Java, Indonesia :: Borobudur
+3| Wat Arun :: Bangkok, Thailand :: Wat Arun
+3| Grand Palace :: Bangkok, Thailand :: The Grand Palace
+3| Shwedagon Pagoda :: Yangon, Myanmar :: Shwedagon Pagoda
+2| Hạ Long Bay :: Vietnam :: Ha Long Bay
+1| Sydney Opera House :: Sydney, Australia :: Sydney Opera House
+2| Sydney Harbour Bridge :: Sydney, Australia :: Sydney Harbour Bridge
+2| Uluru :: Northern Territory, Australia :: Uluru
+3| Sky Tower (Auckland) :: Auckland, New Zealand :: Sky Tower
+2| Table Mountain :: Cape Town, South Africa :: Table Mountain
+2| Victoria Falls :: Zambia / Zimbabwe :: Victoria Falls
+2| Mount Kilimanjaro :: Tanzania :: Mount Kilimanjaro
 `;
 
 WAEW_DATA.logos = `
-Nike, Inc. :: Nike
-Adidas :: Adidas
-Puma (brand) :: Puma
-Apple Inc. :: Apple
-Google :: Google
-Microsoft :: Microsoft
-Amazon (company) :: Amazon
-Meta Platforms :: Meta
-Netflix :: Netflix
-Spotify :: Spotify
-YouTube :: YouTube
-Instagram :: Instagram
-TikTok :: TikTok
-Snapchat :: Snapchat
-WhatsApp :: WhatsApp
-Facebook :: Facebook
-Uber :: Uber
-Airbnb :: Airbnb
-PayPal :: PayPal
-Visa Inc. :: Visa
-Mastercard :: Mastercard
-American Express :: American Express
-Samsung :: Samsung
-Sony :: Sony
-LG Electronics :: LG
-Huawei :: Huawei
-Xiaomi :: Xiaomi
-Intel :: Intel
-Nvidia :: Nvidia
-AMD :: AMD
-IBM :: IBM
-Oracle Corporation :: Oracle
-Adobe Inc. :: Adobe
-OpenAI :: OpenAI
-Reddit :: Reddit
-Pinterest :: Pinterest
-LinkedIn :: LinkedIn
-Discord :: Discord
-Twitch (service) :: Twitch
-Duolingo :: Duolingo
-Canva :: Canva
-Dropbox :: Dropbox
-eBay :: eBay
-Alibaba Group :: Alibaba
-Shein :: Shein
-Roblox :: Roblox
-Nintendo :: Nintendo
-Electronic Arts :: EA
-Ubisoft :: Ubisoft
-Tesla, Inc. :: Tesla
-Toyota :: Toyota
-Honda :: Honda
-Nissan :: Nissan
-BMW :: BMW
-Mercedes-Benz :: Mercedes-Benz
-Audi :: Audi
-Volkswagen :: Volkswagen
-Porsche :: Porsche
-Ferrari :: Ferrari
-Lamborghini :: Lamborghini
-Maserati :: Maserati
-Rolls-Royce Motor Cars :: Rolls-Royce
-Ford Motor Company :: Ford
-Chevrolet :: Chevrolet
-Hyundai Motor Company :: Hyundai
-Kia :: Kia
-Lexus :: Lexus
-Jeep :: Jeep
-Land Rover :: Land Rover
-Jaguar Cars :: Jaguar
-Mitsubishi Motors :: Mitsubishi
-Subaru :: Subaru
-Mazda :: Mazda
-Peugeot :: Peugeot
-Renault :: Renault
-Alfa Romeo :: Alfa Romeo
-Aston Martin :: Aston Martin
-McLaren Automotive :: McLaren
-Bugatti Automobiles :: Bugatti
-Volvo Cars :: Volvo
-The Coca-Cola Company :: Coca-Cola
-PepsiCo :: PepsiCo
-Red Bull GmbH :: Red Bull
-Nestlé :: Nestlé
-McDonald's :: McDonald's
-Burger King :: Burger King
-KFC :: KFC
-Starbucks :: Starbucks
-Subway (restaurant) :: Subway
-Pizza Hut :: Pizza Hut
-Domino's :: Domino's
-Dunkin' :: Dunkin'
-Wendy's :: Wendy's
-Taco Bell :: Taco Bell
-Shake Shack :: Shake Shack
-Five Guys :: Five Guys
-Tim Hortons :: Tim Hortons
-Costa Coffee :: Costa Coffee
-Krispy Kreme :: Krispy Kreme
-Baskin-Robbins :: Baskin-Robbins
-Nando's :: Nando's
-Chick-fil-A :: Chick-fil-A
-Popeyes :: Popeyes
-Hardee's :: Hardee's
-Al Baik :: Al Baik
-Almarai :: Almarai
-Gucci :: Gucci
-Louis Vuitton :: Louis Vuitton
-Chanel :: Chanel
-Prada :: Prada
-Versace :: Versace
-Dior :: Dior
-Hermès :: Hermès
-Burberry :: Burberry
-Balenciaga :: Balenciaga
-Fendi :: Fendi
-Givenchy :: Givenchy
-Rolex :: Rolex
-Tiffany & Co. :: Tiffany & Co.
-Zara (retailer) :: Zara
-H&M :: H&M
-Uniqlo :: Uniqlo
-Lacoste :: Lacoste
-Levi Strauss & Co. :: Levi's
-The North Face :: The North Face
-Under Armour :: Under Armour
-New Balance :: New Balance
-Converse (shoe company) :: Converse
-Vans :: Vans
-Reebok :: Reebok
-Supreme (brand) :: Supreme
-IKEA :: IKEA
-The Lego Group :: Lego
-L'Oréal :: L'Oréal
-Sephora :: Sephora
-Carrefour :: Carrefour
-The Walt Disney Company :: Disney
-DHL :: DHL
-FedEx :: FedEx
-Shell plc :: Shell
-Emirates (airline) :: Emirates
-Etihad Airways :: Etihad Airways
-Qatar Airways :: Qatar Airways
-Saudia :: Saudia
-Flydubai :: flydubai
-Air Arabia :: Air Arabia
-Gulf Air :: Gulf Air
-Oman Air :: Oman Air
-Turkish Airlines :: Turkish Airlines
-Lufthansa :: Lufthansa
-Careem :: Careem
-Noon (company) :: Noon
-Talabat :: Talabat
-Etisalat by e& :: Etisalat (e&)
-Emirates NBD :: Emirates NBD
-First Abu Dhabi Bank :: First Abu Dhabi Bank
-Emaar Properties :: Emaar
-DP World :: DP World
-ADNOC :: ADNOC
-Saudi Aramco :: Aramco
-Saudi Telecom Company :: STC
-Ooredoo :: Ooredoo
-Anghami :: Anghami
-Deliveroo :: Deliveroo
-Al Jazeera :: Al Jazeera
-MBC Group :: MBC
-Majid Al Futtaim :: Majid Al Futtaim
+1| Apple Inc. :: Apple
+1| Nike, Inc. :: Nike
+2| File:Jumpman_logo.svg :: Air Jordan
+2| File:Under_armour_logo.svg :: Under Armour
+1| Starbucks :: Starbucks
+1| McDonald's :: McDonald's
+1| Shell plc :: Shell
+2| File:BP_Helios_logo.svg :: BP
+1| File:Mercedes-Logo.svg :: Mercedes-Benz
+1| Audi :: Audi
+1| Volkswagen :: Volkswagen
+1| File:Toyota_carlogo.svg :: Toyota
+2| File:Mitsubishi_logo.svg :: Mitsubishi
+1| File:Tesla_T_symbol.svg :: Tesla
+1| File:Scuderia_Ferrari_Logo.svg :: Ferrari
+2| File:Chanel_logo_interlocking_cs.svg :: Chanel
+3| File:Target_Corporation_logo_(vector).svg :: Target
+3| File:Lufthansa_Logo_2018.svg :: Lufthansa
+3| Unilever :: Unilever
+1| File:Olympic_rings_without_rims.svg :: Olympics
+1| File:Logo_of_Twitter.svg :: Twitter
+1| File:X_logo_2023.svg :: X (Twitter)
+1| File:Instagram_logo_2016.svg :: Instagram
+1| File:Facebook_f_logo_(2019).svg :: Facebook
+2| File:Facebook_Messenger_logo_2020.svg :: Messenger
+1| WhatsApp :: WhatsApp
+1| Snapchat :: Snapchat
+2| Telegram (software) :: Telegram
+1| File:YouTube_full-color_icon_(2017).svg :: YouTube
+1| File:Spotify_icon.svg :: Spotify
+1| File:Netflix_2015_N_logo.svg :: Netflix
+2| File:Pinterest-logo.svg :: Pinterest
+2| File:Twitch_Glitch_Logo_Purple.svg :: Twitch
+2| File:Steam_icon_logo.svg :: Steam
+2| File:Playstation_logo_colour.svg :: PlayStation
+1| File:Poké_Ball_icon.svg :: Pokémon
+1| File:Google_"G"_logo.svg :: Google
+2| File:Gmail_icon_(2020).svg :: Gmail
+2| File:Google_Maps_icon_(2020).svg :: Google Maps
+2| File:Google_Drive_icon_(2020).svg :: Google Drive
+3| File:Google_Photos_icon_(2020).svg :: Google Photos
+3| File:Google_Calendar_icon_(2020).svg :: Google Calendar
+2| File:Google_Play_2022_icon.svg :: Google Play
+1| Google Chrome :: Google Chrome
+2| Firefox :: Firefox
+2| Safari (web browser) :: Safari
+2| Microsoft Edge :: Microsoft Edge
+3| Opera (web browser) :: Opera
+2| File:App_Store_(iOS).svg :: App Store
+2| File:Android_robot.svg :: Android
+2| File:Windows_logo_-_2012.svg :: Windows
+3| File:Tux.svg :: Linux
+2| File:Microsoft_Office_Word_(2019–present).svg :: Microsoft Word
+2| File:Microsoft_Office_Excel_(2019–present).svg :: Microsoft Excel
+2| File:Microsoft_Office_PowerPoint_(2019–present).svg :: PowerPoint
+2| File:Microsoft_Office_Teams_(2018–present).svg :: Microsoft Teams
+2| File:Adobe_Photoshop_CC_icon.svg :: Photoshop
+3| File:Adobe_Illustrator_CC_icon.svg :: Illustrator
+3| File:Adobe_Premiere_Pro_CC_icon.svg :: Premiere Pro
+3| File:Figma-logo.svg :: Figma
+3| File:Visual_Studio_Code_1.35_icon.svg :: VS Code
+3| File:Python-logo-notext.svg :: Python
+3| File:Slack_icon_2019.svg :: Slack
+3| File:Octicons-mark-github.svg :: GitHub
+1| File:ChatGPT_logo.svg :: ChatGPT
+2| File:Wikipedia-logo-v2.svg :: Wikipedia
+2| File:Bitcoin.svg :: Bitcoin
+3| File:Ethereum_logo_2014.svg :: Ethereum
+3| File:Bluetooth.svg :: Bluetooth
 `;
 
 WAEW_DATA.clubs = `
-Real Madrid CF :: Real Madrid
-FC Barcelona :: Barcelona
-Atlético Madrid :: Atlético Madrid
-Sevilla FC :: Sevilla
-Valencia CF :: Valencia
-Real Betis :: Real Betis
-Athletic Bilbao :: Athletic Bilbao
-Villarreal CF :: Villarreal
-Real Sociedad :: Real Sociedad
-Manchester United F.C. :: Manchester United
-Manchester City F.C. :: Manchester City
-Liverpool F.C. :: Liverpool
-Arsenal F.C. :: Arsenal
-Chelsea F.C. :: Chelsea
-Tottenham Hotspur F.C. :: Tottenham Hotspur
-Newcastle United F.C. :: Newcastle United
-Aston Villa F.C. :: Aston Villa
-West Ham United F.C. :: West Ham United
-Everton F.C. :: Everton
-Leeds United F.C. :: Leeds United
-Leicester City F.C. :: Leicester City
-Nottingham Forest F.C. :: Nottingham Forest
-Brighton & Hove Albion F.C. :: Brighton
-Wolverhampton Wanderers F.C. :: Wolves
-Crystal Palace F.C. :: Crystal Palace
-FC Bayern Munich :: Bayern Munich
-Borussia Dortmund :: Borussia Dortmund
-Bayer 04 Leverkusen :: Bayer Leverkusen
-RB Leipzig :: RB Leipzig
-VfB Stuttgart :: Stuttgart
-Eintracht Frankfurt :: Eintracht Frankfurt
-FC Schalke 04 :: Schalke 04
-Borussia Mönchengladbach :: Borussia Mönchengladbach
-VfL Wolfsburg :: Wolfsburg
-SV Werder Bremen :: Werder Bremen
-Juventus FC :: Juventus
-AC Milan :: AC Milan
-Inter Milan :: Inter Milan
-AS Roma :: Roma
-SS Lazio :: Lazio
-SSC Napoli :: Napoli
-Atalanta BC :: Atalanta
-ACF Fiorentina :: Fiorentina
-Paris Saint-Germain F.C. :: Paris Saint-Germain
-Olympique de Marseille :: Marseille
-Olympique Lyonnais :: Lyon
-AS Monaco FC :: Monaco
-Lille OSC :: Lille
-AFC Ajax :: Ajax
-PSV Eindhoven :: PSV Eindhoven
-Feyenoord :: Feyenoord
-S.L. Benfica :: Benfica
-FC Porto :: Porto
-Sporting CP :: Sporting CP
-Celtic F.C. :: Celtic
-Rangers F.C. :: Rangers
-Galatasaray S.K. (football) :: Galatasaray
-Fenerbahçe S.K. (football) :: Fenerbahçe
-Beşiktaş J.K. :: Beşiktaş
-Club Brugge KV :: Club Brugge
-FC Shakhtar Donetsk :: Shakhtar Donetsk
-FC Dynamo Kyiv :: Dynamo Kyiv
-Red Star Belgrade :: Red Star Belgrade
-FC Zenit Saint Petersburg :: Zenit Saint Petersburg
-Olympiacos F.C. :: Olympiacos
-Al Hilal SFC :: Al Hilal
-Al Nassr FC :: Al Nassr
-Al-Ittihad Club (Jeddah) :: Al Ittihad
-Al-Ahli Saudi FC :: Al Ahli (Saudi)
-Al-Ettifaq FC :: Al Ettifaq
-Al-Shabab FC (Riyadh) :: Al Shabab (Riyadh)
-Al-Qadsiah FC :: Al Qadsiah
-Al-Taawoun FC :: Al Taawoun
-Al Ain FC :: Al Ain
-Al-Wasl F.C. :: Al Wasl
-Shabab Al-Ahli Club :: Shabab Al Ahli
-Sharjah FC :: Sharjah FC
-Al Jazira Club :: Al Jazira
-Al Sadd SC :: Al Sadd
-Al-Duhail SC :: Al Duhail
-Al Ahly SC :: Al Ahly
-Zamalek SC :: Zamalek
-Pyramids FC :: Pyramids FC
-Wydad AC :: Wydad Casablanca
-Raja CA :: Raja Casablanca
-Espérance Sportive de Tunis :: Espérance de Tunis
-Mamelodi Sundowns F.C. :: Mamelodi Sundowns
-Kaizer Chiefs F.C. :: Kaizer Chiefs
-Inter Miami CF :: Inter Miami
-LA Galaxy :: LA Galaxy
-Los Angeles FC :: LAFC
-Seattle Sounders FC :: Seattle Sounders
-Atlanta United FC :: Atlanta United
-New York City FC :: New York City FC
-Toronto FC :: Toronto FC
-Club América :: Club América
-C.D. Guadalajara :: Chivas Guadalajara
-Tigres UANL :: Tigres UANL
-CR Flamengo :: Flamengo
-SE Palmeiras :: Palmeiras
-São Paulo FC :: São Paulo
-Sport Club Corinthians Paulista :: Corinthians
-Santos FC :: Santos
-Fluminense FC :: Fluminense
-Grêmio Foot-Ball Porto Alegrense :: Grêmio
-Boca Juniors :: Boca Juniors
-Club Atlético River Plate :: River Plate
-Racing Club de Avellaneda :: Racing Club
-Club Atlético Independiente :: Independiente
-Club Nacional de Football :: Nacional (Uruguay)
-Peñarol :: Peñarol
-Al-Fateh SC :: Al Fateh
-Urawa Red Diamonds :: Urawa Red Diamonds
-Ulsan HD FC :: Ulsan HD
-Persepolis F.C. :: Persepolis
-Esteghlal F.C. :: Esteghlal
-Brentford F.C. :: Brentford
-Fulham F.C. :: Fulham
-Southampton F.C. :: Southampton
-Sunderland A.F.C. :: Sunderland
-`;
-
-WAEW_DATA.flagsMore = `
-Flag of Alabama :: Alabama
-Flag of Alaska :: Alaska
-Flag of Arizona :: Arizona
-Flag of Arkansas :: Arkansas
-Flag of California :: California
-Flag of Colorado :: Colorado
-Flag of Connecticut :: Connecticut
-Flag of Delaware :: Delaware
-Flag of Florida :: Florida
-Flag of Georgia (U.S. state) :: Georgia (US state)
-Flag of Hawaii :: Hawaii
-Flag of Idaho :: Idaho
-Flag of Illinois :: Illinois
-Flag of Indiana :: Indiana
-Flag of Iowa :: Iowa
-Flag of Kansas :: Kansas
-Flag of Kentucky :: Kentucky
-Flag of Louisiana :: Louisiana
-Flag of Maine :: Maine
-Flag of Maryland :: Maryland
-Flag of Massachusetts :: Massachusetts
-Flag of Michigan :: Michigan
-Flag of Minnesota :: Minnesota
-Flag of Mississippi :: Mississippi
-Flag of Missouri :: Missouri
-Flag of Montana :: Montana
-Flag of Nebraska :: Nebraska
-Flag of Nevada :: Nevada
-Flag of New Hampshire :: New Hampshire
-Flag of New Jersey :: New Jersey
-Flag of New Mexico :: New Mexico
-Flag of New York (state) :: New York (state)
-Flag of North Carolina :: North Carolina
-Flag of North Dakota :: North Dakota
-Flag of Ohio :: Ohio
-Flag of Oklahoma :: Oklahoma
-Flag of Oregon :: Oregon
-Flag of Pennsylvania :: Pennsylvania
-Flag of Rhode Island :: Rhode Island
-Flag of South Carolina :: South Carolina
-Flag of South Dakota :: South Dakota
-Flag of Tennessee :: Tennessee
-Flag of Texas :: Texas
-Flag of Utah :: Utah
-Flag of Vermont :: Vermont
-Flag of Virginia :: Virginia
-Flag of Washington (state) :: Washington (state)
-Flag of West Virginia :: West Virginia
-Flag of Wisconsin :: Wisconsin
-Flag of Wyoming :: Wyoming
-Flag of Washington, D.C. :: Washington, D.C.
-Flag of Puerto Rico :: Puerto Rico
-Flag of Guam :: Guam
-Flag of American Samoa :: American Samoa
-Flag of Ontario :: Ontario
-Flag of Quebec :: Quebec
-Flag of British Columbia :: British Columbia
-Flag of Alberta :: Alberta
-Flag of Saskatchewan :: Saskatchewan
-Flag of Manitoba :: Manitoba
-Flag of New Brunswick :: New Brunswick
-Flag of Nova Scotia :: Nova Scotia
-Flag of Prince Edward Island :: Prince Edward Island
-Flag of Newfoundland and Labrador :: Newfoundland and Labrador
-Flag of Yukon :: Yukon
-Flag of the Northwest Territories :: Northwest Territories
-Flag of Nunavut :: Nunavut
-Flag of New South Wales :: New South Wales
-Flag of Victoria (Australia) :: Victoria (Australia)
-Flag of Queensland :: Queensland
-Flag of South Australia :: South Australia
-Flag of Western Australia :: Western Australia
-Flag of Tasmania :: Tasmania
-Flag of the Northern Territory :: Northern Territory
-Flag of the Australian Capital Territory :: Australian Capital Territory
-Flag of England :: England
-Flag of Scotland :: Scotland
-Flag of Wales :: Wales
-Flag of Northern Ireland :: Northern Ireland
-Flag of Cornwall :: Cornwall
-Flag of the Isle of Man :: Isle of Man
-Flag of Jersey :: Jersey
-Flag of Gibraltar :: Gibraltar
-Flag of Bermuda :: Bermuda
-Flag of the Cayman Islands :: Cayman Islands
-Flag of the Falkland Islands :: Falkland Islands
-Flag of the Soviet Union :: Soviet Union
-Flag of Yugoslavia :: Yugoslavia
-Flag of Czechoslovakia :: Czechoslovakia
-Flag of East Germany :: East Germany
-Flag of Serbia and Montenegro :: Serbia and Montenegro
-Flag of the Ottoman Empire :: Ottoman Empire
-Flag of Rhodesia :: Rhodesia
-Flag of South Vietnam :: South Vietnam
-Flag of the Arab Revolt :: Arab Revolt
-Flag of the European Union :: European Union
-Olympic flag :: Olympics
-Flag of the United Nations :: United Nations
-Flag of the African Union :: African Union
-Flag of the Commonwealth of Nations :: Commonwealth of Nations
-Flag of Greenland :: Greenland
-Flag of the Faroe Islands :: Faroe Islands
-Flag of Åland :: Åland
-Flag of Hong Kong :: Hong Kong
-Flag of Macau :: Macau
-Flag of Catalonia :: Catalonia
-Flag of Bavaria :: Bavaria
-Flag of Sicily :: Sicily
-Flag of Sardinia :: Sardinia
-Flag of Corsica :: Corsica
-Flag of Brittany :: Brittany
-Flag of Kurdistan :: Kurdistan
-Flag of Tibet :: Tibet
-Flag of Somaliland :: Somaliland
-Flag of Northern Cyprus :: Northern Cyprus
-Flag of Zanzibar :: Zanzibar
-Flag of Aruba :: Aruba
-Flag of Curaçao :: Curaçao
-Flag of French Polynesia :: French Polynesia
+1| Real Madrid CF :: Real Madrid
+1| FC Barcelona :: Barcelona
+1| Atlético Madrid :: Atlético Madrid
+1| Sevilla FC :: Sevilla
+1| Valencia CF :: Valencia
+2| Real Betis :: Real Betis
+2| Athletic Bilbao :: Athletic Bilbao
+2| Villarreal CF :: Villarreal
+2| Real Sociedad :: Real Sociedad
+2| Girona FC :: Girona
+3| RC Celta de Vigo :: Celta Vigo
+3| RCD Espanyol :: Espanyol
+3| Getafe CF :: Getafe
+3| CA Osasuna :: Osasuna
+1| Manchester United F.C. :: Manchester United
+1| Manchester City F.C. :: Manchester City
+1| Liverpool F.C. :: Liverpool
+1| Arsenal F.C. :: Arsenal
+1| Chelsea F.C. :: Chelsea
+1| Tottenham Hotspur F.C. :: Tottenham Hotspur
+1| Newcastle United F.C. :: Newcastle United
+1| Aston Villa F.C. :: Aston Villa
+1| West Ham United F.C. :: West Ham United
+1| Everton F.C. :: Everton
+2| Leeds United F.C. :: Leeds United
+1| Leicester City F.C. :: Leicester City
+2| Nottingham Forest F.C. :: Nottingham Forest
+2| Brighton & Hove Albion F.C. :: Brighton
+2| Wolverhampton Wanderers F.C. :: Wolves
+2| Crystal Palace F.C. :: Crystal Palace
+2| Brentford F.C. :: Brentford
+2| Fulham F.C. :: Fulham
+2| Southampton F.C. :: Southampton
+2| Sunderland A.F.C. :: Sunderland
+2| AFC Bournemouth :: Bournemouth
+2| Burnley F.C. :: Burnley
+1| FC Bayern Munich :: Bayern Munich
+1| Borussia Dortmund :: Borussia Dortmund
+1| Bayer 04 Leverkusen :: Bayer Leverkusen
+2| RB Leipzig :: RB Leipzig
+2| VfB Stuttgart :: Stuttgart
+2| Eintracht Frankfurt :: Eintracht Frankfurt
+2| FC Schalke 04 :: Schalke 04
+2| Borussia Mönchengladbach :: Borussia Mönchengladbach
+2| VfL Wolfsburg :: Wolfsburg
+2| SV Werder Bremen :: Werder Bremen
+2| Hamburger SV :: Hamburg
+3| 1. FC Köln :: FC Köln
+3| SC Freiburg :: Freiburg
+3| 1. FC Union Berlin :: Union Berlin
+1| Juventus FC :: Juventus
+1| AC Milan :: AC Milan
+1| Inter Milan :: Inter Milan
+1| AS Roma :: Roma
+2| SS Lazio :: Lazio
+1| SSC Napoli :: Napoli
+2| Atalanta BC :: Atalanta
+2| ACF Fiorentina :: Fiorentina
+2| Bologna FC 1909 :: Bologna
+3| Torino FC :: Torino
+3| Como 1907 :: Como
+1| Paris Saint-Germain F.C. :: Paris Saint-Germain
+1| Olympique de Marseille :: Marseille
+2| Olympique Lyonnais :: Lyon
+1| AS Monaco FC :: Monaco
+2| Lille OSC :: Lille
+3| OGC Nice :: Nice
+3| RC Lens :: Lens
+3| Stade Rennais FC :: Rennes
+1| AFC Ajax :: Ajax
+2| PSV Eindhoven :: PSV Eindhoven
+2| Feyenoord :: Feyenoord
+1| S.L. Benfica :: Benfica
+1| FC Porto :: Porto
+2| Sporting CP :: Sporting CP
+3| S.C. Braga :: Braga
+1| Celtic F.C. :: Celtic
+2| Rangers F.C. :: Rangers
+1| Galatasaray S.K. (football) :: Galatasaray
+1| Fenerbahçe S.K. (football) :: Fenerbahçe
+2| Beşiktaş J.K. :: Beşiktaş
+2| Club Brugge KV :: Club Brugge
+3| R.S.C. Anderlecht :: Anderlecht
+2| FC Shakhtar Donetsk :: Shakhtar Donetsk
+3| FC Dynamo Kyiv :: Dynamo Kyiv
+3| Red Star Belgrade :: Red Star Belgrade
+3| FC Zenit Saint Petersburg :: Zenit Saint Petersburg
+2| Olympiacos F.C. :: Olympiacos
+3| Panathinaikos F.C. :: Panathinaikos
+3| PAOK FC :: PAOK
+2| FC Red Bull Salzburg :: Red Bull Salzburg
+3| FC Basel :: Basel
+3| GNK Dinamo Zagreb :: Dinamo Zagreb
+3| AC Sparta Prague :: Sparta Prague
+3| F.C. Copenhagen :: FC Copenhagen
+3| FK Bodø/Glimt :: Bodø/Glimt
+1| Al Ahly SC :: Al Ahly
+1| Inter Miami CF :: Inter Miami
+2| LA Galaxy :: LA Galaxy
+2| Club América :: Club América
+1| CR Flamengo :: Flamengo
+2| SE Palmeiras :: Palmeiras
+3| São Paulo FC :: São Paulo
+3| Sport Club Corinthians Paulista :: Corinthians
+2| Santos FC :: Santos
+1| Boca Juniors :: Boca Juniors
+1| Club Atlético River Plate :: River Plate
 `;

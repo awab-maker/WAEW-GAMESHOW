@@ -2,7 +2,7 @@
    so a wrong PIN simply fails to decrypt. Once entered it is remembered on that device. */
 (() => {
   const SCRIPTS = ['lib/peerjs.min.js', 'lib/qrcode.js', 'config.js', 'link.js', 'data.js', 'data/people.js',
-    'data/places.js', 'data/cards.js', 'data/quiz.js', 'zip.js', 'app.js', 'remote.js'];
+    'data/places.js', 'data/flags.js', 'data/cards.js', 'data/quiz.js', 'zip.js', 'app.js', 'remote.js'];
   const KEY = 'waew-site-pin';
   const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function unlock(pin) {

@@ -48,31 +48,33 @@ const S = { players: [], packs: [], lists: {}, view: 'home', fmtId: null, packId
 const listText = k => S.lists[k] ?? D[k] ?? '';
 const parseList = k => {
   const seen = new Set();
-  return listText(k).split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/\s*::\s*/))
-    .filter(r => { const key = r[0].toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; });
+  return listText(k).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).map(l => {
+    const m = l.match(/^([123])\s*\|\s*/); const r = (m ? l.slice(m[0].length) : l).split(/\s*::\s*/); r.lvl = m ? +m[1] : 0; return r;
+  }).filter(r => { const key = r[0].toLowerCase(); if (!key || seen.has(key)) return false; seen.add(key); return true; });
 };
-const flagRows = k => parseList(k).map(([n]) => ({ wiki: 'Flag of ' + n, answer: n.replace(/^the /, '').replace(/ \(country\)$/, '') }));
-const peopleRows = k => parseList(k).map(([w, a]) => ({ wiki: w, answer: a || w }));
-const wikiRows = k => parseList(k).map(([w, a, s]) => ({ wiki: w, answer: a || w, sub: s }));
+// every row carries a difficulty: 1 easy, 2 medium, 3 hard (lines start with "1| ", "2| " or "3| "; no prefix = the list's default)
+const flagRows = (k, def) => parseList(k).map(r => ({ wiki: 'Flag of ' + r[0], answer: r[0].replace(/^the /, '').replace(/ \(country\)$/, ''), lvl: r.lvl || def }));
+const peopleRows = k => parseList(k).map(r => ({ wiki: r[0], answer: r[1] || r[0], lvl: r.lvl || 2 }));
+const wikiRows = k => parseList(k).map(r => ({ wiki: r[0], answer: r[1] || r[0], sub: r[2], lvl: r.lvl || 2 }));
+const LOGO_FILE = /\.svg$|logo|symbol|emblem|icon|badge|crest|wordmark|monogram|coat_of_arms/i;
 
 const FORMATS = [
   // photo games (Wikipedia)
   { id: 'flag', g: 'Photo games', title: 'Guess the flag', blurb: 'Flags pulled from Wikipedia. Easy, hard, states and old flags.', type: 'wiki', c: 'c1',
-    opts: [{ key: 'level', label: 'Which flags', def: 'mixed', ch: [['easy', 'Easy'], ['mixed', 'All countries'], ['hard', 'Hard'], ['more', 'States & old flags'], ['all', 'Everything']] }],
-    rows: o => o.level === 'easy' ? flagRows('flagsEasy') : o.level === 'hard' ? flagRows('flagsHard') : o.level === 'more' ? wikiRows('flagsMore')
-      : o.level === 'all' ? [...flagRows('flagsEasy'), ...flagRows('flagsHard'), ...wikiRows('flagsMore')] : [...flagRows('flagsEasy'), ...flagRows('flagsHard')] },
+    opts: [{ key: 'set', label: 'Which flags', def: 'countries', ch: [['countries', 'Countries'], ['more', 'States & old flags'], ['all', 'Everything']] }], zoomable: true,
+    rows: o => { const c = [...flagRows('flagsEasy', 1), ...flagRows('flagsHard', 3)]; return o.set === 'more' ? wikiRows('flagsMore') : o.set === 'all' ? [...c, ...wikiRows('flagsMore')] : c; } },
   { id: 'who', g: 'Photo games', title: 'Guess who', blurb: 'Photos of famous people. Zoom in first for a harder round.', type: 'wiki', c: 'c2', zoomable: true,
     opts: [{ key: 'cat', label: 'Who', def: 'celebs', ch: [['celebs', 'Celebrities'], ['arabStars', 'Arab stars'], ['footballers', 'Footballers'], ['all', 'Everyone']] }],
     rows: o => o.cat === 'all' ? [...peopleRows('celebs'), ...peopleRows('arabStars'), ...peopleRows('footballers')] : peopleRows(o.cat) },
   { id: 'hair', g: 'Photo games', title: 'Guess the footballer from the hair', blurb: 'Starts zoomed on the hair, reveal zooms out to the full photo.', type: 'wiki', c: 'c0', zoomable: true, zoom: { x: .5, y: .2, z: 2.6 },
     rows: () => peopleRows('footballers') },
-  { id: 'food', g: 'Photo games', title: 'Guess the country from the food', blurb: 'Dish photos, the country is the answer.', type: 'wiki', c: 'c3',
+  { id: 'food', g: 'Photo games', title: 'Guess the country from the food', blurb: 'Dish photos, the country is the answer.', type: 'wiki', c: 'c3', zoomable: true,
     rows: () => wikiRows('food') },
   { id: 'landmark', g: 'Photo games', title: 'Guess the place', blurb: 'Famous landmarks. Say the city or country.', type: 'wiki', c: 'c1', zoomable: true,
     rows: () => wikiRows('landmarks') },
-  { id: 'logo', g: 'Photo games', title: 'Guess the logo', blurb: 'Brand logos. Zoom in to make it harder.', type: 'wiki', c: 'c4', zoomable: true, zoom: { x: .5, y: .5, z: 2.6 },
+  { id: 'logo', g: 'Photo games', title: 'Guess the logo', blurb: 'Clean brand logos, no names. Zoom in to make it harder.', type: 'wiki', c: 'c4', zoomable: true, zoom: { x: .5, y: .5, z: 2.6 }, fileFilter: LOGO_FILE,
     rows: () => wikiRows('logos') },
-  { id: 'club', g: 'Photo games', title: 'Guess the football club', blurb: 'Club crests from around the world.', type: 'wiki', c: 'c2', zoomable: true,
+  { id: 'club', g: 'Photo games', title: 'Guess the football club', blurb: 'Club crests, mostly the big European clubs.', type: 'wiki', c: 'c2', zoomable: true, fileFilter: LOGO_FILE,
     rows: () => wikiRows('clubs') },
   // quiz cards
   { id: 'trivia', g: 'Quiz cards', title: 'Question / torture challenge', blurb: 'Quick-fire trivia. Wrong answer = torture prop.', type: 'text', c: 'c1', list: 'trivia', label: 'Question' },
@@ -88,6 +90,11 @@ const FORMATS = [
   { id: 'roast', g: 'Talk & debate', title: 'Roast battle', blurb: 'Random roast prompts.', type: 'text', c: 'c4', list: 'roast', label: 'Roast', scoring: false, timer: 30 },
 ];
 const scoring = f => f.scoring !== false;
+const SPICY = new Set(['debater', 'hot', 'wyr', 'roast']);
+// difficulty option, added to every built-in game
+const diffOpt = f => SPICY.has(f.id) ? { key: 'diff', label: 'Spice level', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Mild'], ['2', 'Spicy'], ['3', 'Extra spicy']] }
+  : { key: 'diff', label: 'Difficulty', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Easy'], ['2', 'Medium'], ['3', 'Hard']] };
+const fmtOpts = f => f.type === 'pack' || !f.id ? (f.opts || []) : [diffOpt(f), ...(f.opts || [])];
 const PACK_IDEAS = [
   ['Guess the head', 'image', 'Upload head crops, and full photos named "<name>_reveal".'],
   ['Guess the celebrity from their baby photo', 'image', 'Baby photo, plus a current photo named "<name>_reveal".'],
@@ -289,8 +296,9 @@ function log(type, text) {
   const e = { t: Date.now(), type, text, round: G.phase === 'intro' ? 0 : G.idx + 1 };
   G.events.push(e); return e;
 }
-function relTime(t, base) { if (base == null) return '—'; const s = Math.max(0, (t - base) / 1000); return `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}.${Math.floor((s % 1) * 10)}`; }
-const baseTime = () => G.marks.camera ?? G.marks.game ?? G.events[0]?.t;
+// all times are VIDEO time: 0:00 = "Camera rolling" tap (or, if never tapped, the moment Start was pressed)
+const baseTime = () => G.marks.camera ?? G.startedAt;
+function vidTime(t) { const s = Math.round((t - baseTime()) / 1000), a = Math.abs(s); return (s < 0 ? '-' : '') + Math.floor(a / 60) + ':' + pad(a % 60); }
 
 function beep() {
   try { const c = audioCtx(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 1000; g.gain.value = .25; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) { }
@@ -333,7 +341,7 @@ function onShow() {
   const it = G.items[G.idx];
   it.shown = true; if (it.ukey) markUsed(G.usedKey, [it.ukey]);
   if (G.timer) { G.timer.left = G.timer.dur; G.timer.done = false; G.timer.endsAt = Date.now() + G.timer.dur; }
-  log('show', `Round ${G.idx + 1} shown — answer: ${it.answer || it.text}`);
+  log('show', `Round ${G.idx + 1} shown — answer: ${it.answer || it.text}`).key = it.key;
   if (it.kind === 'audio') playClip(it);
 }
 function reveal() {
@@ -381,18 +389,29 @@ async function finish() {
 }
 
 /* ---------- loading a game ---------- */
-async function wikiThumbs(titles, onProg) {
+// a crop is the 16:9 window shown on the TV: centre x,y (0-1 of the frame) and zoom z (window = 1/z of the frame)
+function clampCrop(c) {
+  const z = Math.max(1.2, Math.min(8, +c.z || 2)), h = 0.5 / z;
+  return { x: Math.max(h, Math.min(1 - h, +c.x)), y: Math.max(h, Math.min(1 - h, +c.y)), z };
+}
+const defaultCrop = (fmt, z) => clampCrop({ ...(fmt.zoom || { x: .5, y: .35 }), z: z || 2.6 });
+// Wikipedia article -> its main image. "File:..." lines -> that exact file. fileFilter keeps only matching file names (logos, crests).
+async function wikiThumbs(titles, fileFilter) {
   const out = new Map();
-  for (let i = 0; i < titles.length; i += 40) {
-    const chunk = titles.slice(i, i + 40);
-    const u = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1280&pilicense=any&titles=' + encodeURIComponent(chunk.join('|'));
-    const j = await (await fetch(u)).json();
-    const map = {}; chunk.forEach(t => map[t] = t);
-    const follow = t => { for (const n of (j.query.normalized || [])) if (n.from === t) t = n.to; for (const r of (j.query.redirects || [])) if (r.from === t) t = r.to; return t; };
-    const pages = Object.values(j.query.pages || {});
-    for (const t of chunk) { const real = follow(t); const p = pages.find(x => x.title === real); if (p && p.thumbnail) out.set(t, p.thumbnail.source); }
-    onProg && onProg(Math.min(titles.length, i + 40), titles.length);
-  }
+  const API = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1';
+  const files = titles.filter(t => /^(File|Image):/i.test(t)), pagesT = titles.filter(t => !files.includes(t));
+  const run = async (list, q, pick) => {
+    for (let i = 0; i < list.length; i += 40) {
+      const chunk = list.slice(i, i + 40);
+      const j = await (await fetch(API + q + '&titles=' + encodeURIComponent(chunk.join('|')))).json();
+      const follow = t => { for (const n of (j.query.normalized || [])) if (n.from === t) t = n.to; for (const r of (j.query.redirects || [])) if (r.from === t) t = r.to; return t; };
+      const pages = Object.values(j.query.pages || {});
+      for (const t of chunk) { const real = follow(t); const p = pages.find(x => x.title === real); const src = p && pick(p); if (src) out.set(t, src); }
+    }
+  };
+  await run(pagesT, '&prop=pageimages&piprop=thumbnail|name&pithumbsize=1280&pilicense=any',
+    p => p.thumbnail && (!fileFilter || fileFilter.test(p.pageimage || '')) ? p.thumbnail.source : null);
+  await run(files, '&prop=imageinfo&iiprop=url&iiurlwidth=1280', p => p.imageinfo && p.imageinfo[0] && (p.imageinfo[0].thumburl || p.imageinfo[0].url));
   return out;
 }
 async function grab(url) {
@@ -406,8 +425,22 @@ async function pickFresh(listKey, rows, n, keyOf) {
   const used = new Set(USED[listKey] || []);
   const sh = shuffle(rows);
   let fresh = sh.filter(r => !used.has(keyOf(r)));
-  if (fresh.length < n) { USED[listKey] = []; fresh = [...fresh, ...sh.filter(r => used.has(keyOf(r)))]; } // whole list played: start over
+  if (fresh.length < n) { // this pool is played out: start it over (other levels keep their memory)
+    const pool = new Set(rows.map(keyOf)); USED[listKey] = (USED[listKey] || []).filter(k => !pool.has(k));
+    fresh = [...fresh, ...sh.filter(r => used.has(keyOf(r)))];
+  }
   return fresh.slice(0, n);
+}
+// pick n rows of the chosen difficulty; if that level runs short, fill from the nearest level
+async function pickLevel(listKey, rows, n, keyOf, diff) {
+  if (!diff || diff === 'mix') return pickFresh(listKey, rows, n, keyOf);
+  const L = +diff, lv = r => r.lvl || 2;
+  const out = await pickFresh(listKey, rows.filter(r => lv(r) === L), n, keyOf);
+  for (const d of [1, 2]) {
+    if (out.length >= n) break;
+    out.push(...await pickFresh(listKey, rows.filter(r => Math.abs(lv(r) - L) === d), n - out.length, keyOf));
+  }
+  return out;
 }
 async function markUsed(listKey, keys) {
   if (!listKey || !keys.length) return;
@@ -426,16 +459,16 @@ async function startGame() {
     usedKey: fmt.type === 'pack' ? 'pack:' + su.packId : fmt.list || fmt.id + ':' + JSON.stringify(su.o || {}), lastMain: 0, media: new Map(), startedAt: Date.now(), loadMsg: 'Getting things ready…', loadPct: 0,
   };
   for (const p of players) if (p.photoId) { const b = await DB.get('blobs', p.photoId); if (b) G.media.set(p.photoId, { blob: b, url: urlForBlob(p.photoId, b) }); }
-  S.view = 'game'; render();
+  S.view = 'game'; S.console = false; render();
   try {
     const want = su.count, spares = 4;
     let items = [];
     if (fmt.type === 'text') {
-      items = (await pickFresh(G.usedKey, parseList(fmt.list), want + spares, r => r[0])).map(([t, a]) => ({ kind: 'text', text: t, answer: a || '', label: fmt.label, emoji: fmt.emoji, ukey: t }));
+      items = (await pickLevel(G.usedKey, parseList(fmt.list), want + spares, r => r[0], su.o.diff)).map(r => ({ kind: 'text', text: r[0], answer: r[1] || '', label: fmt.label, emoji: fmt.emoji, ukey: r[0], lvl: r.lvl }));
     } else if (fmt.type === 'wiki') {
-      const rows = await pickFresh(G.usedKey, fmt.rows(su.o), Math.ceil(want * 1.6) + spares + 6, r => r.wiki);
+      const rows = await pickLevel(G.usedKey, fmt.rows(su.o), Math.ceil(want * (fmt.fileFilter ? 2.2 : 1.6)) + spares + 6, r => r.wiki, su.o.diff);
       G.loadMsg = 'Finding photos on Wikipedia…'; renderGame();
-      const thumbs = await wikiThumbs(rows.map(r => r.wiki));
+      const thumbs = await wikiThumbs(rows.map(r => r.wiki), fmt.fileFilter);
       let n = 0;
       for (const r of rows) {
         if (items.length >= want + spares) break;
@@ -443,7 +476,7 @@ async function startGame() {
         G.loadMsg = `Downloading photo ${items.length + 1} of ${want}…`; G.loadPct = Math.min(1, items.length / want); renderGame();
         const m = await grab(src); const key = 'w' + (n++);
         G.media.set(key, { ...m, name: r.answer });
-        items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, crop: (su.zoom && fmt.zoomable) ? { ...(fmt.zoom || { x: .5, y: .3, z: 2.2 }), z: su.zoomLevel } : null });
+        items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, lvl: r.lvl, crop: su.zoom ? defaultCrop(fmt, su.zoomLevel) : null });
       }
       if (!items.length) throw new Error('Could not get any photos. Is the laptop online?');
     } else if (fmt.type === 'pack') {
@@ -460,7 +493,7 @@ async function startGame() {
         G.media.set(it.mediaId, m);
         if (it.revealId) { const rb = await DB.get('blobs', it.revealId); if (rb) G.media.set(it.revealId, { blob: rb, url: urlForBlob(it.revealId, rb) }); }
         const isAudio = (b.type || '').startsWith('audio');
-        items.push({ ukey: it.id, kind: isAudio ? 'audio' : 'image', mediaKey: it.mediaId, revealKey: it.revealId && G.media.has(it.revealId) ? it.revealId : null, mediaType: b.type, answer: it.answer, sub: it.note, start: it.start, end: it.end, crop: (!isAudio && su.zoom) ? { x: it.cx ?? .5, y: it.cy ?? .5, z: su.zoomLevel } : null });
+        items.push({ ukey: it.id, kind: isAudio ? 'audio' : 'image', mediaKey: it.mediaId, revealKey: it.revealId && G.media.has(it.revealId) ? it.revealId : null, mediaType: b.type, answer: it.answer, sub: it.note, start: it.start, end: it.end, crop: (!isAudio && su.zoom) ? clampCrop({ x: it.cx ?? .5, y: it.cy ?? .5, z: su.zoomLevel }) : null });
       }
     }
     items.forEach((it, i) => it.key = 'k' + i + uid());
@@ -502,7 +535,7 @@ function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcT
 async function zoomPNG(blob, crop) {
   const img = await loadImg(URL.createObjectURL(blob));
   return canvasCard((x, W, H) => {
-    x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#fff9ec'; x.fillRect(0, 0, W, H);
     const s = Math.min(W / img.naturalWidth, H / img.naturalHeight); const w = img.naturalWidth * s, h = img.naturalHeight * s;
     x.translate(W / 2, H / 2); x.scale(crop.z, crop.z); x.translate(-crop.x * W, -crop.y * H);
     x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
@@ -513,7 +546,7 @@ async function scorePNG() {
   return canvasCard((x, W, H) => {
     x.fillStyle = '#f3c33b'; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.fillStyle = '#161616';
     x.font = '110px "Bowlby One", Impact, sans-serif'; x.fillText(G.title.toUpperCase().slice(0, 28), W / 2, 200);
-    x.font = '700 40px Montserrat, sans-serif'; x.fillText('FINAL SCORES', W / 2, 270);
+    x.font = '700 40px Montserrat, sans-serif'; x.fillText(ps.length ? 'FINAL SCORES' : "THAT'S A WRAP", W / 2, 270);
     const rowH = Math.min(120, 640 / Math.max(1, ps.length));
     ps.forEach((p, i) => {
       const y = 330 + i * rowH; x.fillStyle = i === 0 ? '#c1262f' : '#fff9ec'; roundRect(x, 460, y, 1000, rowH - 20, 20); x.fill();
@@ -525,40 +558,57 @@ async function scorePNG() {
   });
 }
 const extOf = t => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' }[t] || 'bin');
+// the zip: the images that were on screen, the final card, and a timeline PNG in video time
 async function buildExport() {
-  const files = []; const enc = new TextEncoder();
+  const files = [];
   const add = async (name, blob) => files.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
   const d = new Date(G.startedAt); const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const folder = `${day}_${slug(G.title)}_${pad(d.getHours())}${pad(d.getMinutes())}`;
   G.zipName = folder + '.zip';
   const used = G.items.filter(it => it.shown);
   for (let i = 0; i < used.length; i++) {
-    const it = used[i]; const n = pad(G.items.indexOf(it) + 1); const nm = `${n}_${slug(it.answer || it.text)}`;
-    if (it.kind === 'text') { await add(`media/${nm}.png`, await textCardPNG(it, i)); continue; }
+    const it = used[i]; const shownAt = G.events.find(e => e.type === 'show' && e.key === it.key);
+    const nm = `${pad(i + 1)}_${shownAt ? vidTime(shownAt.t).replace(':', 'm').replace('-', 'minus') + 's_' : ''}${slug(it.answer || it.text)}`;
+    if (it.kind === 'text') { await add(`${nm}.png`, await textCardPNG(it, i)); continue; }
     const m = G.media.get(it.mediaKey);
     if (m && m.blob) {
-      await add(`media/${nm}.${extOf(m.blob.type)}`, m.blob);
-      if (it.crop) try { await add(`media/${nm}_zoomed.png`, await zoomPNG(m.blob, it.crop)); } catch (e) { }
-      if (it.kind === 'audio' && m.buffer && (it.start || it.end)) await add(`media/${nm}_clip.wav`, WAEWZip.wavFromBuffer(m.buffer, +it.start || 0, it.end ? +it.end : m.buffer.duration));
-    } else if (m) files.push({ name: `media/${nm}_LINK.txt`, data: enc.encode(m.url) });
+      if (it.crop) try { await add(`${nm}_1_zoomed.png`, await zoomPNG(m.blob, it.crop)); } catch (e) { }
+      if (it.kind !== 'audio') await add(`${nm}${it.crop ? '_2_full' : ''}.${extOf(m.blob.type)}`, m.blob);
+    }
     const r = it.revealKey && G.media.get(it.revealKey);
-    if (r && r.blob) await add(`media/${nm}_reveal.${extOf(r.blob.type)}`, r.blob);
+    if (r && r.blob) await add(`${nm}_reveal.${extOf(r.blob.type)}`, r.blob);
   }
-  if (G.players.length) await add('final_scores.png', await scorePNG());
-  const cam = G.marks.camera, game = G.marks.game ?? G.events.find(e => e.type === 'show')?.t;
-  const clock = t => new Date(t).toLocaleTimeString();
-  const head = [`WAEW Game Show — ${G.title}`, `Date: ${d.toLocaleString()}`, `Players: ${G.players.map(p => p.name).join(', ')}`,
-    `Final scores: ${G.players.slice().sort((a, b) => b.score - a.score).map(p => `${p.name} ${p.score}`).join(' · ')}`,
-    cam ? `Camera mark at ${clock(cam)} (screen flashed white + beep on this frame).` : 'No camera mark was pressed. CAM times are blank, use GAME times.', ''];
-  const lines = G.events.map(e => `[CAM ${relTime(e.t, cam)} | GAME ${relTime(e.t, game)}]  ${e.undone ? '(undone) ' : ''}${e.text}`);
-  files.push({ name: 'timeline.txt', data: enc.encode(head.concat(lines).join('\n')) });
-  const csvq = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
-  files.push({ name: 'timeline.csv', data: enc.encode(['camera_time,game_time,clock,round,event,detail', ...G.events.map(e => [relTime(e.t, cam), relTime(e.t, game), clock(e.t), e.round, e.type, e.text].map(csvq).join(','))].join('\n')) });
-  files.push({ name: 'items.csv', data: enc.encode(['round,answer,detail,shown,got_it', ...G.items.map((it, i) => [i + 1, it.answer || it.text, it.sub || '', it.shown ? 'yes' : 'no', (it.got || []).map(i => G.players[i]?.name).join(' & ')].map(csvq).join(','))].join('\n')) });
-  const base = cam ?? game;
-  const srtT = ms => { const s = Math.max(0, ms) / 1000; return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(Math.floor(s % 60))},${String(Math.floor((s % 1) * 1000)).padStart(3, '0')}`; };
-  files.push({ name: `markers_${cam ? 'from_camera_mark' : 'from_game_start'}.srt`, data: enc.encode(G.events.filter(e => e.t >= base).map((e, i) => `${i + 1}\n${srtT(e.t - base)} --> ${srtT(e.t - base + 2000)}\n${e.text}\n`).join('\n')) });
+  await add('final_card.png', await scorePNG());
+  await add('timeline.png', await timelinePNG());
   return WAEWZip.makeZip(files.map(f => ({ ...f, name: folder + '/' + f.name })));
+}
+const EV_STYLE = { camera: ['CAMERA', '#161616', '#f3c33b'], start: ['START', '#2456b1', '#fff9ec'], show: ['ON SCREEN', '#e3692f', '#161616'], reveal: ['REVEAL', '#f3c33b', '#161616'],
+  award: ['POINT', '#1c8c7a', '#fff9ec'], wrong: ['WRONG', '#c1262f', '#fff9ec'], skip: ['SKIPPED', '#888', '#fff9ec'], mark: ['MARKER', '#f7d6de', '#161616'],
+  timer: ["TIME'S UP", '#c1262f', '#fff9ec'], replay: ['REPLAY', '#9cc3ff', '#161616'], end: ['END', '#161616', '#f3c33b'] };
+async function timelinePNG() {
+  const evs = G.events.filter(e => !e.undone && EV_STYLE[e.type] && (e.type !== 'timer' || e.text === "Time's up"));
+  const W = 1600, top = 300, rowH = 74, H = top + Math.max(1, evs.length) * rowH + 120;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  try { await document.fonts.load('80px "Bowlby One"'); await document.fonts.load('800 30px Montserrat'); } catch (e) { }
+  x.fillStyle = '#fff9ec'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#f3c33b'; x.fillRect(0, 0, W, top - 40); x.fillStyle = '#161616'; x.fillRect(0, top - 46, W, 6);
+  x.fillStyle = '#161616'; x.font = '84px "Bowlby One", Impact, sans-serif'; x.textAlign = 'left'; x.fillText(G.title.slice(0, 26), 60, 120);
+  x.font = '700 30px Montserrat, sans-serif';
+  x.fillText(new Date(G.startedAt).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (G.players.length ? '   ·   ' + G.players.map(p => `${p.name} ${p.score}`).join('  ·  ') : ''), 60, 175);
+  x.font = '800 26px Montserrat, sans-serif'; x.fillStyle = G.marks.camera ? '#161616' : '#c1262f';
+  x.fillText(G.marks.camera ? 'TIMES = VIDEO TIME.  0:00 = "Camera rolling" (the screen flashed white + beep on that frame).' : 'No "Camera rolling" tap, so 0:00 = when Start was pressed. Line it up with the start of your clip.', 60, 225);
+  x.textAlign = 'right'; x.font = '60px "Bowlby One", Impact, sans-serif'; x.fillStyle = '#161616'; x.fillText('WAEW.', W - 60, 120); x.textAlign = 'left';
+  evs.forEach((e, i) => {
+    const y = top + i * rowH; const [tag, bg, fg] = EV_STYLE[e.type];
+    if (i % 2) { x.fillStyle = '#f6ecd6'; x.fillRect(0, y, W, rowH); }
+    x.fillStyle = '#161616'; x.font = '44px "Bowlby One", Impact, sans-serif'; x.fillText(vidTime(e.t), 60, y + 54);
+    x.font = '800 22px Montserrat, sans-serif'; const tw = x.measureText(tag).width + 36;
+    x.fillStyle = bg; roundRect(x, 250, y + 16, tw, 42, 21); x.fill(); x.fillStyle = fg; x.fillText(tag, 268, y + 45);
+    x.fillStyle = '#161616'; x.font = '600 28px Montserrat, sans-serif';
+    const txt = (e.round ? `#${e.round}  ` : '') + e.text.replace(/^Round \d+ shown — answer: /, '').replace(/^Revealed: /, '');
+    x.fillText(txt.length > 70 ? txt.slice(0, 68) + '…' : txt, 250 + tw + 24, y + 47);
+  });
+  return new Promise(r => c.toBlob(r, 'image/png'));
 }
 function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 
@@ -626,11 +676,11 @@ function setupView() {
   <div class="setup"><div class="card opts">
     <label class="f">Title on screen<input type="text" data-bind="title" value="${esc(su.title)}"></label>
     <div><b>How many items</b>${seg('count', [[5, '5'], [8, '8'], [10, '10'], [15, '15'], [20, '20']], su.count)}</div>
-    ${(f.opts || []).map(o => `<div><b>${esc(o.label)}</b>${seg('o.' + o.key, o.ch, su.o[o.key])}</div>`).join('')}
+    ${fmtOpts(f).map(o => `<div><b>${esc(o.label)}</b>${seg('o.' + o.key, o.ch, su.o[o.key])}</div>`).join('')}
     ${f.type === 'text' ? `<div><b>Countdown timer</b> <span class="muted">starts when each card is shown</span>${seg('timer', [[0, 'Off'], [30, '30s'], [45, '45s'], [60, '1 min'], [90, '1:30'], [120, '2 min']], su.timer)}</div>` : ''}
     ${!scoring(f) ? `<div><b>Keep score?</b> <span class="muted">off = no players, just the cards</span>${seg('keepScore', [[0, 'No'], [1, 'Yes']], su.keepScore ? 1 : 0)}</div>` : ''}
     ${withPlayers(su) ? `<div><b>Points per correct answer</b>${seg('points', [[1, '1'], [2, '2'], [5, '5'], [10, '10']], su.points)}</div>` : ''}
-    ${zoomOK ? `<div><b>Start zoomed in</b> <span class="muted">reveal zooms out. You can move the zoom point before each one.</span>${seg('zoom', [[0, 'Off'], [1, 'On']], su.zoom ? 1 : 0)}
+    ${zoomOK ? `<div><b>Start zoomed in</b> <span class="muted">reveal zooms out. On your phone you can move and resize the zoom box, or turn it off, for each photo before it goes on screen.</span>${seg('zoom', [[0, 'Off'], [1, 'On']], su.zoom ? 1 : 0)}
       ${su.zoom ? seg('zoomLevel', [[1.8, 'A bit'], [2.6, 'Close'], [4, 'Very close']], su.zoomLevel) : ''}</div>` : ''}
     <div><b>Round cards</b> <span class="muted">"Round 3" screen between items, while you read the answer</span>${seg('roundCards', [[1, 'On'], [0, 'Off']], su.roundCards ? 1 : 0)}</div>
     ${withPlayers(su) ? `<div><b>Tapping a player also reveals the answer</b>${seg('autoReveal', [[1, 'Yes'], [0, 'No']], su.autoReveal ? 1 : 0)}</div>` : ''}
@@ -698,14 +748,23 @@ function curNextItem() {
 }
 const MAIN_LABELS = () => {
   const last = G.idx >= G.items.length - 1, it = G.items[G.idx];
-  return { intro: G.noScore && !G.roundCards ? 'Show the first card' : 'Go to item 1', ready: 'Show it',
+  return { intro: G.roundCards ? 'Start: show "Round 1"' : G.noScore ? 'Start: show the first card' : 'Start: show item 1', ready: `Show item ${G.idx + 1}`,
     shown: hasAnswer(it) ? 'Reveal' : (last ? 'Finish' : 'Next card'), revealed: last ? 'Finish game' : 'Next item', end: '' };
 };
-function setPeek(x, y) {
-  const it = curNextItem(); if (!it || !it.crop) return;
-  it.crop = { ...it.crop, x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
-  renderGame(); if (it === G.items[G.idx]) pushStage();
+// the photo the host can still set the zoom for: the one about to go on screen (or the one on screen, live, before its reveal)
+function zoomTarget() {
+  const it = curNextItem(); if (!it || it.kind !== 'image' || G.phase === 'end') return null;
+  if (it === G.items[G.idx] && G.phase === 'revealed') return null;
+  return it;
 }
+function setCrop(c) {
+  const it = zoomTarget(); if (!it) return;
+  it.crop = c ? clampCrop({ ...(it.crop || defaultCrop(S.setup?.fmt || {}, S.setup?.zoomLevel)), ...c }) : null;
+  renderGame(); if (it === G.items[G.idx]) pushStage(); else syncRemote();
+}
+const zboxStyle = c => `left:${(c.x - .5 / c.z) * 100}%;top:${(c.y - .5 / c.z) * 100}%;width:${100 / c.z}%;height:${100 / c.z}%`;
+function setPeek(x, y) { const it = zoomTarget(); if (it && it.crop) setCrop({ x, y }); }
+document.addEventListener('fullscreenchange', () => { if (G && S.view === 'game' && !S.console) fillShowbar(); });
 function toggleFS() {
   if (document.fullscreenElement) return document.exitFullscreen();
   const el = S.console ? $('.stagebox') : document.documentElement;
@@ -738,6 +797,7 @@ function fillShowbar() {
   const needSound = G.items.some(i => i.kind === 'audio') && (!actx || actx.state !== 'running');
   bar.innerHTML = `<div class="sb-left">${n ? `<span class="sb-ok"><span class="r-dot connected"></span>Phone remote connected</span>` : `<button class="btn y sm" data-act="linkmodal">Connect your phone · PIN ${esc(PIN)}</button>`}
       ${needSound ? '<span class="sb-warn">Click this screen once so the sound can play</span>' : ''}</div>
+    ${G.phase === 'intro' && !document.fullscreenElement ? '<span class="sb-warn">Click the screen to go full screen. Nothing is shown until you press "Show" on the phone.</span>' : ''}
     ${G.phase === 'end' ? `<div class="sb-mid"><button class="btn y sm" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip again</button><button class="btn w sm" data-act="again">Play again</button><button class="btn w sm" data-act="nav" data-v="home">New game</button></div>`
       : `<span class="sb-keys"><kbd>Space</kbd> next · <kbd>1</kbd>–<kbd>9</kbd> point · <kbd>U</kbd> undo · <kbd>F</kbd> full screen</span>`}
     <div class="sb-right"><button class="btn w sm" data-act="console">Host controls here</button><button class="btn w sm" data-act="fs">Full screen</button>${G.phase === 'end' ? '' : '<button class="btn r sm" data-act="exitgame">Exit</button>'}</div>`;
@@ -755,16 +815,16 @@ function fillConsole() {
   const ab = $('#awardbar');
   ab.innerHTML = G.players.map((p, i) => `<div class="pbtn" data-act="award" data-i="${i}" role="button" tabindex="0">${avHTML(p, gameURL(p.photoId), 'avatar')}<div><div class="nm">${esc(p.name)}</div><div class="key">key ${i + 1}</div></div><div class="sc">${p.score}</div>
     <button class="wrong" data-act="wrong" data-i="${i}">Wrong answer</button></div>`).join('');
-  const peekIt = nextIt && nextIt.kind === 'image' && G.phase !== 'end' ? nextIt : null;
+  const peekIt = zoomTarget();
   const recent = G.events.slice(-40).reverse();
   $('#host').innerHTML = `
-    <div class="marks"><button class="mark ${G.marks.camera ? 'set' : ''}" data-act="cam">Camera rolling<span>${G.marks.camera ? 'Marked ' + new Date(G.marks.camera).toLocaleTimeString() + ' · tap to re-mark' : 'Tap when you hit record (screen flashes)'}</span></button>
-      <button class="mark ${G.marks.game ? 'set' : ''}" data-act="gamemark">Game started<span>${G.marks.game ? 'Marked ' + new Date(G.marks.game).toLocaleTimeString() : 'Tap when you actually begin'}</span></button></div>
+    <div class="marks"><button class="mark ${G.marks.camera ? 'set' : ''}" data-act="cam">Camera rolling<span>${G.marks.camera ? 'Video 0:00 · tap to re-mark' : 'Tap when you hit record (screen flashes)'}</span></button>
+      <button class="mark ${G.marks.game ? 'set' : ''}" data-act="gamemark">Game started<span>${G.marks.game ? 'At ' + vidTime(G.marks.game) + ' of the video' : 'Tap when you actually begin'}</span></button></div>
     ${G.phase === 'end' ? `<div class="card"><h2 style="font-size:28px">Game over</h2><p>${G.zip ? 'Zip downloaded and saved to History.' : 'Building your export…'}</p>
       <div class="row"><button class="btn y" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip</button><button class="btn w" data-act="again">Play again</button><button class="btn w" data-act="nav" data-v="home">New game</button></div></div>` : `
     <div class="answer"><small>${G.phase === 'intro' ? 'First up' : G.phase === 'revealed' ? 'Up next' : 'Answer · round ' + (G.idx + 1) + ' of ' + G.items.length}</small>
       ${nextIt ? `<div class="a">${esc(nextIt.answer || nextIt.text)}</div>${nextIt.sub ? `<div class="s">${esc(nextIt.sub)}</div>` : ''}${nextIt.kind === 'text' && nextIt.answer ? `<div class="s">Q: ${esc(nextIt.text)}</div>` : ''}` : '<div class="a">That was the last one</div>'}
-      ${peekIt ? `<div class="peek" data-act="peek" title="${peekIt.crop ? 'Click to move the zoom point' : ''}"><img src="${esc(gameURL(peekIt.mediaKey))}" alt="">${peekIt.crop ? `<span class="dot" style="left:${peekIt.crop.x * 100}%;top:${peekIt.crop.y * 100}%"></span>` : ''}</div>` : ''}
+      ${peekIt ? `<div class="peek" data-act="peek" title="${peekIt.crop ? 'Click to move the zoom point' : ''}"><img src="${esc(gameURL(peekIt.mediaKey))}" alt="">${peekIt.crop ? `<span class="zbox" style="${zboxStyle(peekIt.crop)}"></span>` : ''}</div>` : ''}
     </div>
     <button class="btn y big" data-act="main">${MAIN_LABELS()[G.phase]}</button>
     <div class="row"><button class="btn w sm" data-act="replay" ${it && it.kind === 'audio' && G.phase !== 'intro' ? '' : 'disabled'}>Replay audio</button>
@@ -773,12 +833,12 @@ function fillConsole() {
     ${G.timer ? `<div class="row"><b>Timer</b><button class="btn b sm" data-act="timer" data-sub="toggle">${G.timer.endsAt ? 'Pause' : 'Start'}</button><button class="btn w sm" data-act="timer" data-sub="plus">+15s</button><button class="btn w sm" data-act="timer" data-sub="reset">Reset</button></div>` : ''}
     <div class="row"><button class="btn b sm" data-act="console">Hide controls</button><button class="btn b sm" data-act="screen">Open player screen</button><button class="btn b sm" data-act="fs">Full-screen stage</button>
       <button class="btn r sm" data-act="endnow">End game now</button></div>`}
-    <div class="card"><b>Timeline</b> <span class="muted">${G.marks.camera ? 'times from camera mark' : 'times from first event'}</span>
-      <div class="log">${recent.map(e => `<div><time>${relTime(e.t, baseTime())}</time><span>${e.undone ? '<s>' : ''}${esc(e.text)}${e.undone ? '</s>' : ''}</span></div>`).join('') || '<p class="muted">Nothing yet.</p>'}</div></div>`;
+    <div class="card"><b>Timeline</b> <span class="muted">${G.marks.camera ? 'video time, 0:00 = camera rolling' : 'time since Start (tap Camera rolling to sync with the video)'}</span>
+      <div class="log">${recent.map(e => `<div><time>${vidTime(e.t)}</time><span>${e.undone ? '<s>' : ''}${esc(e.text)}${e.undone ? '</s>' : ''}</span></div>`).join('') || '<p class="muted">Nothing yet.</p>'}</div></div>`;
 }
 
 /* ---------- phone remote link (laptop side) ---------- */
-let PIN = '', LINK = null, syncT = null, lastThumbKey = null;
+let PIN = '', LINK = null, syncT = null;
 const AVS = {}; const THUMBS = new Map();
 async function toDataURL(blob, max) {
   const u = URL.createObjectURL(blob);
@@ -831,19 +891,26 @@ function openLinkModal() {
   document.body.append(m);
 }
 function phoneGame() {
-  const it = G.items[G.idx]; const nx = curNextItem();
-  const peek = nx && nx.kind === 'image' && G.phase !== 'end' ? nx : null;
-  const onScreen = { intro: 'Title card', ready: G.roundCards ? `"Round ${G.idx + 1}" card` : 'The question', shown: it && it.kind === 'audio' ? 'Listen! (audio playing)' : 'The question', revealed: 'The answer', end: 'The winner' }[G.phase];
+  const it = G.items[G.idx]; const nx = curNextItem(); const zt = zoomTarget();
+  const live = (G.phase === 'shown' || G.phase === 'revealed') && it;
+  const rev = G.phase === 'revealed';
+  // what the TV is showing right now, so the phone can mirror it
+  const tv = G.phase === 'intro' ? { mode: 'title', text: 'Title card: "' + G.title + '". Nothing shown yet.' }
+    : G.phase === 'ready' ? { mode: 'card', text: `"Round ${G.idx + 1}" card. Item hidden.` }
+    : live ? { mode: it.kind, text: it.kind === 'text' ? it.text : it.kind === 'audio' ? (rev ? 'Answer revealed' : 'Listen! Audio playing') : '', emoji: it.emoji,
+      thumbKey: it.kind === 'image' ? it.mediaKey : null, crop: !rev && it.crop ? it.crop : null, revealed: rev, answer: rev ? (it.answer || '') : '' } : { mode: 'none', text: '' };
+  const showNow = live && !rev; // host is looking at the item that is on screen
+  const ans = showNow ? it : nx;
   return {
-    phase: G.phase, title: G.title, round: G.idx + 1, total: G.items.length, mainLabel: MAIN_LABELS()[G.phase] || '', onScreen,
-    answerLabel: G.phase === 'intro' ? 'First up' : G.phase === 'revealed' ? (nx ? 'Up next' : 'Last one done') : hasAnswer(nx) ? `Answer · round ${G.idx + 1} of ${G.items.length}` : `On screen · card ${G.idx + 1} of ${G.items.length}`,
-    answer: nx ? (nx.answer || nx.text) : 'That was the last one', sub: nx ? nx.sub || '' : '', question: nx && nx.kind === 'text' && nx.answer ? nx.text : '',
-    thumbKey: peek ? peek.mediaKey : null, crop: peek ? peek.crop : null,
+    phase: G.phase, title: G.title, round: G.idx + 1, total: G.items.length, mainLabel: MAIN_LABELS()[G.phase] || '', tv,
+    answerLabel: showNow ? (hasAnswer(it) ? `Answer · on screen now · ${G.idx + 1}/${G.items.length}` : `Card ${G.idx + 1}/${G.items.length}`) : ans ? `Up next · not on screen yet · ${G.items.indexOf(ans) + 1}/${G.items.length}` : 'That was the last one',
+    answer: ans ? (ans.answer || ans.text) : 'That was the last one', sub: ans ? ans.sub || '' : '', question: ans && ans.kind === 'text' && ans.answer ? ans.text : '',
+    zoom: zt ? { thumbKey: zt.mediaKey, crop: zt.crop, live: zt === it && G.phase === 'shown' } : null,
     players: G.players.map(p => ({ name: p.name, color: p.color, score: p.score, av: p.photoId })),
-    marks: { camera: G.marks.camera ? new Date(G.marks.camera).toLocaleTimeString() : '', game: G.marks.game ? new Date(G.marks.game).toLocaleTimeString() : '' },
+    marks: { camera: G.marks.camera ? 'Video 0:00' : '', game: G.marks.game ? 'at ' + vidTime(G.marks.game) : '' }, elapsed: Date.now() - baseTime(), camSet: !!G.marks.camera,
     canSkip: G.phase === 'ready' || G.phase === 'shown', canReplay: !!(it && it.kind === 'audio' && G.phase !== 'intro' && G.phase !== 'end'),
     timer: timerView(), hasTimer: !!G.timer,
-    recent: G.events.slice(-4).reverse().map(e => ({ time: relTime(e.t, baseTime()), text: (e.undone ? '(undone) ' : '') + e.text })), saved: !!G.saved,
+    recent: G.events.slice(-4).reverse().map(e => ({ time: vidTime(e.t), text: (e.undone ? '(undone) ' : '') + e.text })), saved: !!G.saved,
   };
 }
 function remoteMsg() {
@@ -852,7 +919,7 @@ function remoteMsg() {
   if (G) return { ...base, view: 'game', game: phoneGame() };
   return {
     ...base, view: 'lobby', catalog: {
-      formats: FORMATS.map(f => ({ id: f.id, g: f.g, title: f.title, c: f.c, opts: f.opts || [], zoomable: !!f.zoomable, scoring: scoring(f), timer: f.timer || 0, text: f.type === 'text' })),
+      formats: FORMATS.map(f => ({ id: f.id, g: f.g, title: f.title, c: f.c, opts: fmtOpts(f), zoomable: !!f.zoomable, scoring: scoring(f), timer: f.timer || 0, text: f.type === 'text' })),
       packs: S.packs.map(p => ({ id: p.id, title: p.title, mode: p.mode, n: p.items.length })),
       players: S.players.map(p => ({ id: p.id, name: p.name, color: p.color, av: p.photoId })),
     },
@@ -865,13 +932,14 @@ async function thumbFor(key) {
   try { data = m.blob ? await toDataURL(m.blob, 640) : null; } catch (e) { }
   if (data) THUMBS.set(key, data); return data;
 }
+const SENT_THUMBS = new Set();
+const msgThumbKeys = msg => msg.game ? [msg.game.tv && msg.game.tv.thumbKey, msg.game.zoom && msg.game.zoom.thumbKey].filter(Boolean) : [];
 function syncRemote() {
   if (!LINK || !LINK.count) return;
   clearTimeout(syncT);
   syncT = setTimeout(async () => {
     const msg = remoteMsg(); LINK.send(msg);
-    const k = msg.game && msg.game.thumbKey;
-    if (k && k !== lastThumbKey) { const d = await thumbFor(k); if (d) { lastThumbKey = k; LINK.send({ t: 'thumb', key: k, data: d }); } }
+    for (const k of msgThumbKeys(msg)) if (!SENT_THUMBS.has(k)) { const d = await thumbFor(k); if (d) { SENT_THUMBS.add(k); LINK.send({ t: 'thumb', key: k, data: d }); } }
   }, 30);
 }
 async function onRemote(m, rid) {
@@ -879,7 +947,7 @@ async function onRemote(m, rid) {
   if (m.t === 'ping') return LINK.sendTo(rid, { t: 'pong' });
   if (m.t === 'hello') {
     LINK.sendTo(rid, { t: 'avatars', map: AVS }); const msg = remoteMsg(); LINK.sendTo(rid, msg);
-    const k = msg.game && msg.game.thumbKey; if (k) { const d = await thumbFor(k); if (d) LINK.sendTo(rid, { t: 'thumb', key: k, data: d }); }
+    for (const k of msgThumbKeys(msg)) { const d = await thumbFor(k); if (d) LINK.sendTo(rid, { t: 'thumb', key: k, data: d }); }
     return;
   }
   if (m.t === 'start') {
@@ -910,6 +978,8 @@ async function onRemote(m, rid) {
   else if (a === 'replay') { const it = G.items[G.idx]; if (it && it.kind === 'audio' && G.phase !== 'intro') { playClip(it); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
   else if (a === 'endnow') { if (G.phase !== 'end') finish(); }
   else if (a === 'peek') setPeek(+m.x, +m.y);
+  else if (a === 'crop') setCrop({ x: +m.x, y: +m.y, z: +m.z });
+  else if (a === 'zoom') setCrop(m.on ? {} : null);
   else if (a === 'timer') timerCmd(m.sub);
   else if (a === 'again') { if (G.phase === 'end') { G = null; startGame(); } }
 }
@@ -926,7 +996,7 @@ function openSetup(fmtId, packId) {
   const prevPlayers = S.setup?.players?.filter(p => !p.guest && S.players.some(x => x.id === p.id)) || [];
   S.setup = {
     fmt, packId, packMode: packId ? S.packs.find(x => x.id === packId).mode : null, title, count: 10, points: 1, autoReveal: true,
-    zoom: fmt.id === 'hair', zoomLevel: 2.6, timer: fmt.timer || 0, keepScore: false, roundCards: scoring(fmt), o: Object.fromEntries((fmt.opts || []).map(o => [o.key, o.def])),
+    zoom: fmt.id === 'hair', zoomLevel: 2.6, timer: fmt.timer || 0, keepScore: false, roundCards: scoring(fmt), o: Object.fromEntries(fmtOpts(fmt).map(o => [o.key, o.def])),
     players: prevPlayers.length ? prevPlayers : S.players.slice(0, 4).map(p => ({ ...p })),
   };
   S.view = 'setup'; render(); scrollTo(0, 0);
@@ -934,6 +1004,7 @@ function openSetup(fmtId, packId) {
 
 document.addEventListener('click', async e => {
   if (SCREEN) return;
+  if (S.view === 'game' && !S.console && e.target.closest('#show .stagebox') && !document.fullscreenElement) { toggleFS(); return; }
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act;
   if (el.tagName === 'INPUT') return; // file inputs handled on change
@@ -954,7 +1025,7 @@ document.addEventListener('click', async e => {
     render();
   }
   else if (a === 'dropGuest') { S.setup.players = S.setup.players.filter(p => p.id !== el.dataset.id); render(); }
-  else if (a === 'start') { audioCtx().resume(); startGame(); }
+  else if (a === 'start') { audioCtx().resume(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); startGame(); }
   else if (a === 'delplayer') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Sure?'; return; } S.players = S.players.filter(p => p.id !== el.dataset.id); await savePlayers(); render(); }
   else if (a === 'newpack') {
     const p = { id: uid(), title: el.dataset.t, mode: el.dataset.m, items: [] };

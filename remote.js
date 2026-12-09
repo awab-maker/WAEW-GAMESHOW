@@ -16,7 +16,7 @@ if (location.hash.startsWith('#remote')) {
     R.link = WAEWLink.remote(pin, {
       onStatus: (s) => { if (R.status !== s) { R.status = s; draw(); } },
       onMessage: m => {
-        if (m.t === 'state') { R.st = m; draw(); }
+        if (m.t === 'state') { R.st = m; R.at = Date.now(); draw(); }
         else if (m.t === 'thumb') { R.thumbs[m.key] = m.data; draw(); }
         else if (m.t === 'avatars') { Object.assign(R.avs, m.map); draw(); }
       },
@@ -27,6 +27,26 @@ if (location.hash.startsWith('#remote')) {
   let wl = null;
   async function wake() { try { if (!wl && navigator.wakeLock) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => wl = null); } } catch (e) { } }
 
+  const cropCSS = c => c ? `transform-origin:${c.x * 100}% ${c.y * 100}%;transform:translate(${(0.5 - c.x) * 100}%,${(0.5 - c.y) * 100}%) scale(${c.z})` : '';
+  const zbox = c => `left:${(c.x - .5 / c.z) * 100}%;top:${(c.y - .5 / c.z) * 100}%;width:${100 / c.z}%;height:${100 / c.z}%`;
+  const clampC = c => { const zz = Math.max(1.2, Math.min(8, c.z)), h = .5 / zz; return { x: Math.max(h, Math.min(1 - h, c.x)), y: Math.max(h, Math.min(1 - h, c.y)), z: zz }; };
+  const fmtT = ms => { const s = Math.round(ms / 1000), a = Math.abs(s); return (s < 0 ? '-' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); };
+  setInterval(() => { const el = document.querySelector('[data-vt]'); const g = R.st && R.st.game; if (el && g) el.textContent = fmtT(g.elapsed + (Date.now() - R.at)); }, 500);
+  // zoom box: drag on the photo to move it (sent to the laptop ~8 times a second)
+  let lastSend = 0;
+  const sendCrop = force => { const now = Date.now(); if (!force && now - lastSend < 120) return; lastSend = now; R.link && R.link.send({ t: 'cmd', a: 'crop', ...R.zc }); };
+  const moveBox = e => {
+    const box = document.querySelector('[data-zoom]'); if (!box || !R.zc) return;
+    const r = box.getBoundingClientRect(); R.zc = clampC({ ...R.zc, x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height });
+    const i = box.querySelector('.zbox'); if (i) i.setAttribute('style', zbox(R.zc)); sendCrop();
+  };
+  document.addEventListener('pointerdown', e => {
+    const box = e.target.closest('[data-zoom]'); const z = R.st && R.st.game && R.st.game.zoom; if (!box || !z || !z.crop) return;
+    e.preventDefault(); R.drag = true; R.zc = { ...z.crop }; box.setPointerCapture?.(e.pointerId); moveBox(e);
+  });
+  document.addEventListener('pointermove', e => { if (R.drag) { e.preventDefault(); moveBox(e); } });
+  const endDrag = () => { if (!R.drag) return; R.drag = false; sendCrop(true); R.lastHTML = ''; draw(); };
+  document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
   const av = p => `<span class="avatar" style="background:${esc(p.color)}">${R.avs[p.av] ? `<img src="${R.avs[p.av]}" alt="">` : esc(initials(p.name))}</span>`;
   const statusText = { idle: 'Not connected', connecting: 'Connecting…', connected: 'Connected', lost: 'Reconnecting…', noscreen: 'No screen with this PIN yet', error: 'Link failed' };
 
@@ -39,6 +59,7 @@ if (location.hash.startsWith('#remote')) {
     else if (R.st.view === 'error') h += `<div class="r-card"><h2>Problem</h2><p>${esc(R.st.loadMsg)}</p><button class="btn y big" data-a="exit">Back to games</button></div>`;
     else h += gameView();
     h += '</main>';
+    if (R.drag) return; // don't redraw under the finger while the zoom box is being dragged
     if (h !== R.lastHTML) { R.lastHTML = h; app.innerHTML = h; }
   }
   function joinView() {
@@ -81,12 +102,22 @@ if (location.hash.startsWith('#remote')) {
         <p>${g.saved ? 'Zip downloaded on the laptop, and saved in its History tab.' : 'Saving on the laptop…'}</p>
         <div class="r-grid2"><button class="btn y big" data-a="again">Play again</button><button class="btn w big" data-a="exit">New game</button></div></div>`;
     }
-    const thumb = g.thumbKey && R.thumbs[g.thumbKey];
-    return `<div class="r-marks"><button class="mark ${g.marks.camera ? 'set' : ''}" data-a="cam">Camera rolling<span>${g.marks.camera ? 'Marked ' + esc(g.marks.camera) : 'Tap when you hit record'}</span></button>
-      <button class="mark ${g.marks.game ? 'set' : ''}" data-a="gamemark">Game started<span>${g.marks.game ? 'Marked ' + esc(g.marks.game) : 'Tap when you begin'}</span></button></div>
-    <div class="answer"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}
-      ${thumb ? `<div class="peek" data-a="peek">${`<img src="${thumb}" alt="">`}${g.crop ? `<span class="dot" style="left:${g.crop.x * 100}%;top:${g.crop.y * 100}%"></span>` : ''}</div>${g.crop ? '<p class="r-hint">Tap the photo to move the zoom point</p>' : ''}` : ''}
-      <div class="r-stage">On screen: <b>${esc(g.onScreen)}</b></div></div>
+    const tv = g.tv || {}; const z = g.zoom; const zc = R.drag ? R.zc : z && z.crop;
+    const tvImg = tv.thumbKey && R.thumbs[tv.thumbKey];
+    const mirror = tv.mode === 'image' ? `<div class="r-mirror">${tvImg ? `<img src="${tvImg}" alt="" style="${cropCSS(tv.crop)}">` : '<span>Loading photo…</span>'}${tv.revealed && tv.answer ? `<b class="r-mban">${esc(tv.answer)}</b>` : ''}</div>`
+      : tv.mode === 'text' ? `<div class="r-mirror r-mtext ${tv.emoji ? 'emoji' : ''}"><span>${esc(tv.text)}</span>${tv.revealed && tv.answer ? `<b class="r-mban">${esc(tv.answer)}</b>` : ''}</div>`
+      : `<div class="r-mirror r-mtext dim"><span>${esc(tv.text || '')}</span></div>`;
+    const zImg = z && R.thumbs[z.thumbKey];
+    const zoomUI = z ? `<div class="r-zoomcard ${z.live ? 'live' : ''}"><div class="r-zhead"><span class="r-badge ${z.live ? 'red' : 'ink'}">${z.live ? 'LIVE · moves on the TV' : 'NOT ON TV YET'}</span><b>Zoom for ${z.live ? 'this photo' : 'the next photo'}</b></div>
+        <div class="r-zoom" data-zoom>${zImg ? `<img src="${zImg}" alt="">` : '<span>Loading photo…</span>'}${zc ? `<i class="zbox" style="${zbox(zc)}"></i>` : ''}</div>
+        <div class="r-zbtns">${zc ? `<button class="btn w" data-a="zout">− Wider</button><button class="btn w" data-a="zin">+ Closer</button><button class="btn r" data-a="zoff">Show whole photo</button><span class="r-hint">Drag on the photo to move the box. The TV shows exactly what's inside it.</span>`
+          : `<button class="btn b" data-a="zon">Zoom in on part of it</button><span class="r-hint">Zoom is off: the whole photo will show.</span>`}</div></div>` : '';
+    return `<div class="r-vt">${g.camSet ? 'Video time' : 'Since start'} <b data-vt>${fmtT(g.elapsed + (Date.now() - R.at))}</b>${g.camSet ? '' : '<small>Tap "Camera rolling" when you hit record</small>'}</div>
+      <div class="r-marks"><button class="mark ${g.marks.camera ? 'set' : ''}" data-a="cam">Camera rolling<span>${g.marks.camera ? esc(g.marks.camera) + ' · tap to re-mark' : 'Tap when you hit record'}</span></button>
+      <button class="mark ${g.marks.game ? 'set' : ''}" data-a="gamemark">Game started<span>${g.marks.game ? esc(g.marks.game) : 'Tap when you begin'}</span></button></div>
+    <div class="r-tv"><div class="r-zhead"><span class="r-badge red">ON TV NOW</span><b>${esc(g.title)}${g.phase === "intro" ? "" : ` · ${g.round}/${g.total}`}</b></div>${mirror}</div>
+    <div class="answer ${/not on screen/.test(g.answerLabel) ? 'next' : ''}"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}</div>
+    ${zoomUI}
     <button class="btn y r-main-btn" data-a="main">${esc(g.mainLabel)}</button>
     ${g.hasTimer ? `<div class="r-timer"><span class="r-time ${g.timer && g.timer.done ? 'done' : ''}">${g.timer ? (g.timer.done ? "Time's up" : Math.floor(g.timer.sec / 60) + ':' + String(g.timer.sec % 60).padStart(2, '0')) : 'Timer'}</span>
       <button class="btn b" data-a="timer" data-sub="toggle" ${g.timer ? '' : 'disabled'}>${g.timer && g.timer.running ? 'Pause' : 'Start'}</button><button class="btn w" data-a="timer" data-sub="plus" ${g.timer ? '' : 'disabled'}>+15s</button><button class="btn w" data-a="timer" data-sub="reset" ${g.timer ? '' : 'disabled'}>Reset</button></div>` : ''}
@@ -118,7 +149,8 @@ if (location.hash.startsWith('#remote')) {
       R.link.send({ t: 'start', setup: R.cfg }); wake(); R.cfg = null; return;
     }
     if (a === 'endnow') { if (R.confirm !== 'endnow') { R.confirm = 'endnow'; draw(); setTimeout(() => { R.confirm = null; draw(); }, 3000); return; } R.confirm = null; }
-    if (a === 'peek') { const r = el.getBoundingClientRect(); send('peek', { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }); return; }
+    if (a === 'zin' || a === 'zout') { const z = R.st.game.zoom; if (z && z.crop) { R.zc = clampC({ ...z.crop, z: z.crop.z * (a === 'zin' ? 1.3 : 1 / 1.3) }); sendCrop(true); } return; }
+    if (a === 'zon' || a === 'zoff') { send('zoom', { on: a === 'zon' }); return; }
     if (a === 'exit') R.cfg = null;
     send(a, el.dataset.i != null ? { i: +el.dataset.i } : el.dataset.sub ? { sub: el.dataset.sub } : {});
   });

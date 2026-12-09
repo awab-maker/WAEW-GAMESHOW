@@ -38,6 +38,17 @@ AFTER
   in Premiere / CapCut / Resolve to see every moment), items.csv and a final scores image.
   The History tab keeps every game.
 
+NEW IN THIS VERSION
+  - Pressing Start shows a "Get ready" title card. Nothing is shown until you press the big button on the phone.
+    Click the laptop screen once to go full screen (clicking never moves the game on).
+  - Difficulty for every game: Mix / Easy / Medium / Hard (talk games: Mild / Spicy / Extra spicy).
+  - Zoom box: with "Start zoomed in" on, the phone shows the next photo with a yellow box. Drag to move it,
+    + Closer / - Wider to resize, or "Show whole photo". The TV shows exactly what's inside the box.
+  - The phone shows "ON TV NOW" (a live copy of the screen) and the answer card says if it's on screen yet.
+  - Video time: 0:00 = when you tap "Camera rolling" (or when you pressed Start, if you never tap it).
+  - The download zip has only: the images that were on screen (named with their video time),
+    final_card.png and timeline.png.
+
 GAMES WITHOUT PLAYERS
   Master debater, Hot takes, Would you rather and Roast battle need no players and no points.
   The big button just goes to the next card. Turn on "Keep score" in setup if you want winners.
