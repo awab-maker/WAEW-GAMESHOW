@@ -45,7 +45,7 @@ const LISTS = {
   landmarks: 'Landmarks', logos: 'Logos', clubs: 'Football club crests', flagsMore: 'Flags (states & more)',
 };
 const S = { players: [], packs: [], lists: {}, view: 'home', fmtId: null, packId: null, listKey: null, setup: null };
-const listText = k => S.lists[k] ?? D[k] ?? '';
+const listText = k => D[k] ?? '';
 const parseList = k => {
   const seen = new Set();
   return listText(k).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).map(l => {
@@ -693,11 +693,10 @@ function setupView() {
     <p class="muted">${f.type === 'wiki' ? 'Needs internet: photos come from Wikipedia when you press start.' : ''}</p></div></div>`;
 }
 function libraryView() {
-  return `<section class="hero"><span class="pill">The library</span><h1>Your packs & lists</h1><p>Packs are your own photos and audio. Lists are the built-in questions, people and dishes, and you can edit all of them.</p></section>
+  return `<section class="hero"><span class="pill">The library</span><h1>Your packs</h1><p>Packs are your own photos and audio clips: baby photos, Dubai close-ups, car sounds, songs and so on.</p></section>
   <section class="sec"><h2>Make a pack</h2><div class="grid">${PACK_IDEAS.map(([t, m, d], i) => `<button class="fmt c${i % 5}" data-act="newpack" data-t="${esc(t)}" data-m="${m}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="tag">${m === 'audio' ? 'Audio pack' : 'Image pack'}</span></button>`).join('')}
     <button class="fmt c0" data-act="newpack" data-t="New pack" data-m="image"><h3>Blank pack</h3><p>Anything else.</p><span class="tag">Image pack</span></button></div></section>
-  ${S.packs.length ? `<section class="sec"><h2>Your packs</h2><div class="card"><table class="tbl">${S.packs.map(p => `<tr><td><b>${esc(p.title)}</b></td><td>${p.items.length} items</td><td style="text-align:right"><button class="btn sm w" data-act="editpack" data-id="${esc(p.id)}">Edit</button> <button class="btn sm" data-act="setup" data-pack="${esc(p.id)}">Play</button></td></tr>`).join('')}</table></div></section>` : ''}
-  <section class="sec"><h2>Built-in lists</h2><div class="card"><table class="tbl">${Object.entries(LISTS).map(([k, l]) => `<tr><td><b>${esc(l)}</b>${S.lists[k] != null ? ' <span class="muted">(edited)</span>' : ''}</td><td>${parseList(k).length} lines</td><td style="text-align:right"><button class="btn sm w adm" data-act="editlist" data-k="${k}">Edit list</button></td></tr>`).join('')}</table></div></section>`;
+  ${S.packs.length ? `<section class="sec"><h2>Your packs</h2><div class="card"><table class="tbl">${S.packs.map(p => `<tr><td><b>${esc(p.title)}</b></td><td>${p.items.length} items</td><td style="text-align:right"><button class="btn sm w" data-act="editpack" data-id="${esc(p.id)}">Edit</button> <button class="btn sm" data-act="setup" data-pack="${esc(p.id)}">Play</button></td></tr>`).join('')}</table></div></section>` : ''}`;
 }
 function packView() {
   const p = S.packs.find(x => x.id === S.packId); if (!p) return '<p>Pack not found.</p>';
