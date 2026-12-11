@@ -43,7 +43,7 @@ window.WAEWLink = (() => {
 
   // ---------- tiny MQTT 3.1.1 client over WebSocket (QoS 0 only) ----------
   function mqtt(url, subs, onMsg, onState) {
-    let ws = null, buf = new Uint8Array(0), up = false, pingT = null, wait = 2000, pid = 1;
+    let ws = null, buf = new Uint8Array(0), up = false, pingT = null, wait = 2000, pid = 1, dead = false;
     const str = s => { const b = enc.encode(s); const o = new Uint8Array(2 + b.length); o[0] = b.length >> 8; o[1] = b.length & 255; o.set(b, 2); return o; };
     const cat = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), o = new Uint8Array(n); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
     const len = n => { const o = []; do { let d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 128; o.push(d); } while (n > 0); return new Uint8Array(o); };
@@ -62,7 +62,7 @@ window.WAEWLink = (() => {
         later();
       };
     }
-    function later() { setTimeout(open, wait); wait = Math.min(wait * 1.6, 6000); }
+    function later() { if (dead) return; setTimeout(open, wait); wait = Math.min(wait * 1.6, 6000); }
     function parse() {
       for (;;) {
         if (buf.length < 2) return;
@@ -86,6 +86,7 @@ window.WAEWLink = (() => {
     return {
       get up() { return up; },
       pub(topic, payload) { if (up) raw(pkt(0x30, cat(str(topic), payload))); },
+      stop() { dead = true; clearInterval(pingT); try { ws && ws.close(); } catch (e) { } },
     };
   }
 
@@ -100,11 +101,11 @@ window.WAEWLink = (() => {
         () => { onState(conns.some(x => x.up)); queue.splice(0).forEach(([t, m]) => pub(t, m)); }));
     }).catch(() => { });
     async function pub(t, m) {
-      if (!c || !conns.some(x => x.up)) { if (queue.length < 5) queue.push([t, m]); return; }
+      if (!c || !conns.some(x => x.up)) { if (queue.length < 3 && m && m.msg && m.msg.t === 'hello') queue.push([t, m]); return; }
       let bytes; try { bytes = await c.seal(m); } catch (e) { return; }
       conns.forEach(x => x.pub(c.topic + '/' + t, bytes));
     }
-    return { pub, get up() { return conns.some(x => x.up); } };
+    return { pub, get up() { return conns.some(x => x.up); }, close() { conns.forEach(x => x.stop()); } };
   }
 
   // numbering so copies arriving on several routes count once
@@ -123,6 +124,7 @@ window.WAEWLink = (() => {
   function host(pin, h) {
     const remotes = new Map(); // id -> {seen, routes: {name: fn}}
     let peer = null, peerOn = false, relayOn = false, error = null, n = 0;
+    const sid = Math.random().toString(36).slice(2, 10); // new id each page load, so phones don't mistake fresh messages for repeats
     const fresh = deduper();
     const emit = () => h.onStatus({ count: remotes.size, online: peerOn || relayOn, error: (peerOn || relayOn) ? null : error });
     const drop = id => { if (remotes.delete(id)) emit(); };
@@ -165,8 +167,8 @@ window.WAEWLink = (() => {
     setInterval(() => { const now = Date.now(); for (const [id, r] of remotes) if (now - r.seen > 15000) drop(id); }, 5000);
     const deliver = (r, env) => { for (const k in r.routes) try { r.routes[k](env); } catch (e) { } };
     return {
-      send: m => { const env = { n: ++n, msg: m }; remotes.forEach(r => deliver(r, env)); },
-      sendTo: (id, m) => { const r = remotes.get(id); if (r) deliver(r, { n: ++n, msg: m }); },
+      send: m => { const env = { s: sid, n: ++n, msg: m }; remotes.forEach(r => deliver(r, env)); },
+      sendTo: (id, m) => { const r = remotes.get(id); if (r) deliver(r, { s: sid, n: ++n, msg: m }); },
       get count() { return remotes.size; },
     };
   }
@@ -174,13 +176,14 @@ window.WAEWLink = (() => {
   // ---------- PHONE side ----------
   function remote(pin, h) {
     const me = 'r' + Math.random().toString(36).slice(2, 9);
-    let peer = null, conn = null, last = 0, retryT = null, openT = null, n = 0, connected = false, bcSeen = false, relayUp = false;
+    let peer = null, conn = null, last = 0, retryT = null, openT = null, n = 0, connected = false, bcSeen = false, relayUp = false, hostSid = null, closed = false;
     const fresh = deduper();
     const got = env => {
-      if (!env || !env.msg) return;
+      if (closed || !env || !env.msg) return;
       last = Date.now();
       if (!connected) { connected = true; h.onStatus('connected'); }
-      if (fresh('host', env.n)) h.onMessage(env.msg);
+      if (env.s && env.s !== hostSid) { const was = hostSid; hostSid = env.s; if (was) send({ t: 'hello' }); }
+      if (fresh('host:' + (env.s || ''), env.n)) h.onMessage(env.msg);
     };
 
     const bc = chan(pin);
@@ -199,7 +202,7 @@ window.WAEWLink = (() => {
 
     // direct line: a bonus when the network allows it
     function startPeer() {
-      if (!USE_PEER || bcSeen || !window.Peer) return;
+      if (closed || !USE_PEER || bcSeen || !window.Peer) return;
       peer = new Peer(OPTS);
       peer.on('open', connect);
       peer.on('error', e => retry(e.type !== 'peer-unavailable'));
@@ -228,14 +231,22 @@ window.WAEWLink = (() => {
     send({ t: 'hello' });
     setTimeout(startPeer, bc ? 700 : 0);
     const born = Date.now();
-    setInterval(() => {
+    const tick = setInterval(() => {
       send(connected ? { t: 'ping' } : { t: 'hello' });
       const quiet = Date.now() - (last || born);
       if (connected && quiet > 12000) { connected = false; h.onStatus('lost'); }
       else if (!connected && quiet > 12000) { last = Date.now(); h.onStatus('lost', relayUp ? 'noreply' : 'server'); }
     }, 3000);
-    addEventListener('pagehide', () => send({ t: 'bye' }));
-    return { send };
+    const bye = () => send({ t: 'bye' });
+    addEventListener('pagehide', bye);
+    return {
+      send: m => { if (!closed) send(m); },
+      close() {
+        if (closed) return; bye(); closed = true; clearInterval(tick); clearTimeout(retryT); clearTimeout(openT);
+        removeEventListener('pagehide', bye); rl.close();
+        try { bc && bc.close(); } catch (e) { } try { peer && peer.destroy(); } catch (e) { }
+      },
+    };
   }
   return { host, remote };
 })();

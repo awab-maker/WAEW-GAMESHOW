@@ -1,0 +1,204 @@
+# level | answer | simple-icons title (or File:... on Commons)
+1|Apple|Apple
+1|Nike|Nike
+1|Adidas|Adidas
+2|Puma|Puma
+2|Air Jordan|Jordan
+2|Under Armour|Under Armour
+1|Starbucks|Starbucks
+1|McDonald's|McDonald's
+2|Burger King|Burger King
+1|KFC|KFC
+1|Red Bull|Red Bull
+1|Shell|Shell
+1|Mercedes-Benz|Mercedes
+1|Audi|Audi
+1|Volkswagen|Volkswagen
+1|BMW|BMW
+1|Toyota|Toyota
+2|Mitsubishi|Mitsubishi
+1|Tesla|Tesla
+1|Ferrari|Ferrari
+1|Lamborghini|Lamborghini
+1|Porsche|Porsche
+2|Honda|Honda
+2|Hyundai|Hyundai
+2|Kia|Kia
+2|Nissan|Nissan
+2|Mazda|Mazda
+2|Subaru|Subaru
+2|Peugeot|Peugeot
+2|Renault|Renault
+2|Citroën|Citroen
+2|Fiat|Fiat
+2|Maserati|Maserati
+2|Bentley|Bentley
+2|Rolls-Royce|Rolls-Royce
+2|Aston Martin|Aston Martin
+3|Bugatti|Bugatti
+2|McLaren|McLaren
+1|Chevrolet|Chevrolet
+2|Cadillac|Cadillac
+2|Volvo|Volvo
+3|Opel|Opel
+3|SEAT|SEAT
+3|Infiniti|INFINITI
+3|Chrysler|Chrysler
+2|Mini|Mini
+3|Polestar|Polestar
+3|Dacia|Dacia
+2|Suzuki|Suzuki
+2|Ducati|Ducati
+3|Vespa|Vespa
+3|Lufthansa|Lufthansa
+1|Emirates|Emirates
+2|Qatar Airways|Qatar Airways
+2|Etihad Airways|Etihad Airways
+2|Turkish Airlines|Turkish Airlines
+3|Air France|Air France
+3|KLM|KLM
+2|British Airways|British Airways
+3|Delta Air Lines|Delta
+3|American Airlines|American Airlines
+3|United Airlines|United Airlines
+3|Singapore Airlines|Singapore Airlines
+3|Saudia|Saudia
+3|Qantas|Qantas
+3|Ryanair|Ryanair
+1|Airbnb|Airbnb
+2|Uber|Uber
+3|Booking.com|Booking.com
+3|Tripadvisor|Tripadvisor
+1|X (Twitter)|X
+1|Instagram|Instagram
+1|Facebook|Facebook
+2|Messenger|Messenger
+1|WhatsApp|WhatsApp
+1|Snapchat|Snapchat
+2|Telegram|Telegram
+1|TikTok|TikTok
+1|YouTube|YouTube
+1|Spotify|Spotify
+1|Netflix|Netflix
+2|Pinterest|Pinterest
+2|Twitch|Twitch
+2|Steam|Steam
+1|PlayStation|PlayStation
+1|Google|Google
+2|Gmail|Gmail
+2|Google Maps|Google Maps
+3|Google Drive|Google Drive
+3|Google Photos|Google Photos
+2|Google Play|Google Play
+1|Google Chrome|Google Chrome
+2|Firefox|Firefox
+2|Safari|Safari
+3|Opera|Opera
+2|App Store|App Store
+2|Android|Android
+3|Linux|Linux
+3|Python|Python
+3|GitHub|GitHub
+2|Wikipedia|Wikipedia
+1|Bitcoin|Bitcoin
+3|Ethereum|Ethereum
+2|Bluetooth|Bluetooth
+2|Discord|Discord
+2|Reddit|Reddit
+2|Threads|Threads
+2|Tinder|Tinder
+3|Zoom|Zoom
+3|Dropbox|Dropbox
+2|Shazam|Shazam
+3|SoundCloud|SoundCloud
+2|Apple Music|Apple Music
+3|Deezer|Deezer
+1|Visa|Visa
+1|Mastercard|MasterCard
+2|PayPal|PayPal
+3|American Express|American Express
+3|Revolut|Revolut
+2|Samsung|Samsung
+2|Huawei|Huawei
+3|Xiaomi|Xiaomi
+3|LG|LG
+2|Intel|Intel
+3|AMD|AMD
+2|NVIDIA|NVIDIA
+3|Dell|Dell
+2|HP|HP
+3|Lenovo|Lenovo
+3|ASUS|ASUS
+3|DJI|DJI
+2|Beats|Beats
+3|JBL|JBL
+3|Bosch|Bosch
+3|Shopify|Shopify
+3|WordPress|WordPress
+3|Notion|Notion
+2|Duolingo|Duolingo
+3|Strava|Strava
+3|Garmin|Garmin
+3|Ubisoft|Ubisoft
+2|EA|EA
+3|Epic Games|Epic Games
+2|Fortnite|Fortnite
+2|Roblox|Roblox
+2|Rockstar Games|Rockstar Games
+3|Riot Games|Riot Games
+3|Valorant|Valorant
+3|League of Legends|League of Legends
+3|Sega|Sega
+3|Atari|Atari
+2|Premier League|Premier League
+1|NBA|NBA
+2|New Balance|New Balance
+3|Reebok|Reebok
+3|The North Face|The North Face
+3|Taco Bell|Taco Bell
+2|Target|Target
+1|Meta|Meta
+2|Monster Energy|Monster
+3|Mozilla|Mozilla
+2|NASA|NASA
+2|DHL|DHL
+3|FedEx|FedEx
+3|UPS|UPS
+3|Airbus|Airbus
+3|Boeing|Boeing
+3|Raspberry Pi|Raspberry Pi
+3|Unity|Unity
+3|Ubuntu|Ubuntu
+3|Razer|Razer
+3|Binance|Binance
+3|Dogecoin|Dogecoin
+3|Solana|Solana
+3|Signal|Signal
+3|WeChat|WeChat
+3|Google Meet|Google Meet
+3|Uber Eats|Uber Eats
+3|Hilton|Hilton
+3|Counter-Strike|Counter-Strike
+3|PUBG|PUBG
+3|IMDb|IMDb
+3|Lidl|Lidl
+3|Carrefour|Carrefour
+3|Tesco|Tesco
+2|Coca-Cola|Coca-Cola
+3|Etsy|Etsy
+1|Pepsi|File:Pepsi logo 2014.svg
+1|Microsoft Windows|File:Windows logo - 2012.svg
+1|Xbox|File:Xbox one logo.svg
+1|Chanel|File:Chanel logo interlocking cs.svg
+2|Louis Vuitton|File:Louis Vuitton LV logo.png
+2|Gucci|File:Gucci logo.svg
+1|Olympics|File:Olympic rings without rims.svg
+1|Pokémon|File:Poké Ball icon.svg
+1|ChatGPT|File:ChatGPT logo.svg
+2|LinkedIn|File:LinkedIn icon.svg
+2|Jaguar|File:Jaguar 2012 logo.svg
+2|Lacoste|File:Lacoste logo.svg
+3|Michelin|File:Michelin C Gwhite.png
+2|Converse|File:Converse logo.svg
+2|Microsoft|File:Microsoft logo.svg
+2|Amazon|File:Amazon icon.svg

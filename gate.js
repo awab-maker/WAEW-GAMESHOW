@@ -2,7 +2,7 @@
    so a wrong PIN simply fails to decrypt. Once entered it is remembered on that device. */
 (() => {
   const SCRIPTS = ['lib/peerjs.min.js', 'lib/qrcode.js', 'config.js', 'link.js', 'data.js', 'data/people.js',
-    'data/places.js', 'data/flags.js', 'data/cards.js', 'data/quiz.js', 'zip.js', 'app.js', 'remote.js'];
+    'data/places.js', 'data/flags.js', 'data/cards.js', 'data/quiz.js', 'data/marvel.js', 'data/images.js', 'zip.js', 'app.js', 'remote.js'];
   const KEY = 'waew-site-pin';
   const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function unlock(pin) {
@@ -17,14 +17,13 @@
   const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src + '?v=' + V; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
   async function start(team) {
     window.WAEW_TEAM = team;
-    document.getElementById('app').innerHTML = '<p style="padding:40px;font:700 18px sans-serif">Loading WAEW Game Show…</p>';
+    document.getElementById('app').innerHTML = '<p style="padding:40px;font:700 18px sans-serif">Loading…</p>';
     for (const s of SCRIPTS) await load(s);
   }
   function ask(msg) {
     const remote = location.hash.startsWith('#remote');
     document.getElementById('app').innerHTML = `
       <div class="gate${remote ? ' gate-phone' : ''}"><form class="gate-card">
-        <div class="logo">WA<br>EW</div>
         <h1>Team only</h1>
         <p>Enter the team PIN to open the game show.</p>
         <input type="password" inputmode="text" autocomplete="current-password" placeholder="Team PIN" autofocus>

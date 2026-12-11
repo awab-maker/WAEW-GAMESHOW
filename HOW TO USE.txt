@@ -1,87 +1,41 @@
-WAEW GAME SHOW — quick start
-============================
-How it works (like Kahoot):
-  LAPTOP / TV = the screen everyone sees (and the camera films).
-  YOUR PHONE  = the host remote. It shows you the answers and has all the buttons.
+GAME SHOW — quick start
+=======================
+LAPTOP / TV = the screen everyone sees (and the camera films).
+YOUR PHONE  = the host remote. It shows you the answers and has all the buttons.
 
-STEP 1 — PUT IT ONLINE (one time, about 2 minutes, free)
-  The phone has to be able to open the app, so it needs a web link.
-  1. Go to https://app.netlify.com/drop and make a free account.
-  2. Drag this whole folder (waew-game-show) onto that page.
-  3. You get a link like https://something.netlify.app. Bookmark it.
-  To update later, drag the new folder onto the same site under "Deploys".
-
-STEP 2 — EVERY SHOOT
-  1. On the laptop, open your link in Chrome.
-  2. Click "Phone remote · PIN" in the top bar. Scan the QR code with your phone.
-     (Or open the same link on the phone, add #remote to the end, and type the PIN.)
-  3. On the phone: pick the game, how many items and the players, then "Start on the screen".
-  4. Press F on the laptop for full screen. Then just use the phone.
-  The PIN never changes on that laptop. After the first time, the phone reconnects by itself.
+EVERY SHOOT
+  1. On the laptop open https://awab-maker.github.io/WAEW-GAMESHOW/ in Chrome and enter the team PIN.
+  2. Click "Phone remote · PIN" in the top bar and scan the QR code with your phone.
+     The phone and laptop can be on any network: Wi-Fi, 4G/5G, different networks, all fine.
+  3. On the phone: pick the game, how many items, the difficulty and the players, then "Start on the screen".
+  4. Click the laptop screen once for full screen (clicking never moves the game on). Then just use the phone.
 
 ON THE PHONE DURING THE GAME
-  - "Camera rolling": tap it when you hit record. The laptop flashes white and beeps,
-    so the editor can find that exact frame. "Game started": tap it when you actually begin.
-  - The black card shows you the answer BEFORE it goes on screen.
-    For zoom games, tap the photo to choose where it zooms in.
+  - "ON TV NOW" is a live copy of the screen. The answer card shows the answer, and says if it's on screen yet.
   - Big yellow button = next step (round card, show, reveal, next).
-  - Tap a player = +1 point (and it reveals). "Wrong" logs a wrong guess, no penalty.
+  - Tap a player = points (1, 2, 5 or 10, set in "More options"). "Wrong" logs a wrong guess, no penalty.
   - Undo, Skip, Replay audio, Marker (funny moment), End game.
+  - Zoom games: the phone shows the next photo with a yellow box. Drag it, "+ Closer" / "- Wider",
+    or "Show whole photo". The TV shows exactly what's inside the box. Reveal zooms out.
 
 LAPTOP KEYS (backup if the phone isn't there)
-  Space next · 1-9 points · U undo · S skip · R replay · M marker · C camera mark
-  F full screen · H show/hide host controls on the laptop
+  Space next · 1-9 points · U undo · S skip · R replay · M marker · F full screen · H show/hide host controls
 
 AFTER
-  When the game ends, the laptop downloads a zip with every image, clip and card used
-  (numbered in order), timeline.txt / .csv, a markers .srt file (import it as captions
-  in Premiere / CapCut / Resolve to see every moment), items.csv and a final scores image.
+  When the game ends the laptop downloads a zip with:
+    - every image that was on screen (named with the time it appeared, counted from Start = 0:00)
+    - final_card.png (the scores)
+    - timeline.png (everything that happened, with times)
   The History tab keeps every game.
 
-NEW IN THIS VERSION
-  - Pressing Start shows a "Get ready" title card. Nothing is shown until you press the big button on the phone.
-    Click the laptop screen once to go full screen (clicking never moves the game on).
-  - Difficulty for every game: Mix / Easy / Medium / Hard (talk games: Mild / Spicy / Extra spicy).
-  - Zoom box: with "Start zoomed in" on, the phone shows the next photo with a yellow box. Drag to move it,
-    + Closer / - Wider to resize, or "Show whole photo". The TV shows exactly what's inside the box.
-  - The phone shows "ON TV NOW" (a live copy of the screen) and the answer card says if it's on screen yet.
-  - Video time: 0:00 = when you tap "Camera rolling" (or when you pressed Start, if you never tap it).
-  - The download zip has only: the images that were on screen (named with their video time),
-    final_card.png and timeline.png.
+PHOTOS
+  Every photo, flag, logo and crest is picked and checked in advance and stored in the site,
+  so nothing is fetched at game time and no random pictures show up.
 
 GAMES WITHOUT PLAYERS
-  Master debater, Hot takes, Would you rather and Roast battle need no players and no points.
-  The big button just goes to the next card. Turn on "Keep score" in setup if you want winners.
-  Card games can have a countdown timer (Master debater: 1 min). It starts when the card shows;
-  pause / +15s / reset from the phone, or T on the laptop. It beeps 3 times at zero.
+  Master debater, Hot takes, Would you rather, Roast battle and Doomsday draft need no players.
+  The big button just goes to the next card. Want winners? Open "More options" and turn on "Keep score".
+  Card games can have a countdown timer. Pause / +15s / reset from the phone, or T on the laptop.
 
 NO REPEATS
-  The app remembers what was already shown on this laptop and won't show it again
-  until most of that list has been played.
-
-ADMIN
-  Delete buttons and list editing are hidden until you press "Admin" in the top bar.
-  Temporary admin password: waew-admin (change it in config.js). This only protects
-  this laptop for now; the real admin login comes with the shared online library.
-
-TEAM PIN
-  The site asks for the team PIN once per device (laptop and each phone), then remembers it.
-  The PIN is not written anywhere in the code: it unlocks the encrypted team photos.
-
-TEAM ROSTER
-  Put a photo named after the person in the team folder (e.g. team/Rokaia.jpg),
-  then run: python3 tools/build_team.py YOUR-TEAM-PIN  (or send the photos to Claude).
-  Upload the new team.js to GitHub. Never upload the team folder itself (raw photos).
-  The team then appears in Players on every laptop automatically.
-
-YOUR OWN CONTENT (on the laptop)
-  Players tab: add the crew and their photos.
-  Library tab: make packs (baby photos, Dubai close-ups, car sounds, songs...).
-  The file name becomes the answer. "Messi_reveal.jpg" becomes the reveal photo for "Messi.jpg".
-  Built-in lists (questions, celebrities, food...) can all be edited there.
-  Everything is saved in Chrome on that laptop.
-
-IF THE PHONE WON'T CONNECT
-  - Both devices need internet. Venue Wi-Fi sometimes blocks the link: try the phone on mobile data.
-  - Only open the game in ONE laptop tab (two tabs fight over the same PIN).
-  - You can always run it from the laptop alone: press H for the host controls.
+  The laptop remembers what was already shown and won't show it again until most of that list has been played.

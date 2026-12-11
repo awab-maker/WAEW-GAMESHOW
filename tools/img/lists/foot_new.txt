@@ -1,0 +1,224 @@
+1|Neymar
+1|Luis Suárez
+1|Antoine Griezmann
+1|Robert Lewandowski
+1|Son Heung-min
+2|Casemiro
+2|Thiago Silva
+1|Sergio Ramos
+2|Hugo Lloris
+2|Raheem Sterling
+3|Jordan Henderson
+2|Mason Mount
+2|Jadon Sancho
+3|Kieran Trippier
+2|Harry Maguire
+2|John Stones
+2|Reece James
+3|Anthony Gordon
+3|Morgan Rogers
+3|Elliot Anderson
+3|Adam Wharton
+3|Curtis Jones
+3|Dominic Solanke
+3|Dominic Calvert-Lewin
+3|Morgan Gibbs-White
+3|Noni Madueke
+3|Pedro Neto
+3|Nicolas Jackson
+3|João Pedro (footballer, born 2001)
+2|Estêvão Willian
+3|Liam Delap
+2|Luis Díaz
+2|Federico Chiesa
+2|Andrew Robertson
+2|Ibrahima Konaté
+3|Ryan Gravenberch
+3|Wataru Endo
+3|Milos Kerkez
+3|Ben White
+3|Leandro Trossard
+3|Jurriën Timber
+3|Riccardo Calafiori
+3|David Raya
+3|Mikel Merino
+3|Ethan Nwaneri
+3|Myles Lewis-Skelly
+2|Bernardo Silva
+3|Mateo Kovačić
+3|Manuel Akanji
+3|Nathan Aké
+3|Savinho
+2|Ederson
+3|Amad Diallo
+3|Manuel Ugarte
+3|Leny Yoro
+3|André Onana
+2|Christian Eriksen
+3|Levi Colwill
+2|Dani Carvajal
+2|Antonio Rüdiger
+3|David Alaba
+3|Ferland Mendy
+3|Franco Mastantuono
+2|Endrick
+2|Marc-André ter Stegen
+3|Joan García
+2|Koke
+3|Conor Gallagher
+2|Rodrigo De Paul
+2|Thomas Müller
+3|Karim Adeyemi
+3|Julian Brandt
+3|Gregor Kobel
+3|Nico Schlotterbeck
+3|Patrik Schick
+3|Victor Boniface
+2|Vitinha
+2|João Neves
+2|Nuno Mendes
+3|Fabián Ruiz
+3|Lucas Chevalier
+3|Federico Dimarco
+3|Yann Sommer
+3|Henrikh Mkhitaryan
+3|Denzel Dumfries
+2|Dušan Vlahović
+3|Teun Koopmeiners
+3|Gleison Bremer
+3|Giovanni Di Lorenzo
+2|Paulo Dybala
+3|Lorenzo Pellegrini
+3|Ciro Immobile
+3|Charles De Ketelaere
+2|Ángel Di María
+3|Nicolás Otamendi
+2|Fernando Hierro
+2|David Silva
+3|Juan Mata
+3|Santi Cazorla
+3|Fernando Morientes
+2|Clarence Seedorf
+2|Edgar Davids
+3|Patrick Kluivert
+3|Frank Rijkaard
+3|Jaap Stam
+3|Edwin van der Sar
+2|Wesley Sneijder
+3|Rafael van der Vaart
+3|Dirk Kuyt
+3|Didier Deschamps
+3|Marcel Desailly
+3|Lilian Thuram
+3|Robert Pires
+2|Claude Makélélé
+3|David Trezeguet
+2|Michel Platini
+3|Lothar Matthäus
+3|Jürgen Klinsmann
+2|Michael Ballack
+2|Philipp Lahm
+3|Mario Götze
+3|Lukas Podolski
+3|Gerd Müller
+2|Alessandro Nesta
+3|Christian Vieri
+3|Filippo Inzaghi
+3|Daniele De Rossi
+2|Giorgio Chiellini
+3|Leonardo Bonucci
+3|Marco Materazzi
+2|Mario Balotelli
+3|Javier Zanetti
+3|Hernán Crespo
+2|Juan Román Riquelme
+3|Javier Mascherano
+3|Gonzalo Higuaín
+2|Romário
+3|Bebeto
+3|Adriano (footballer, born 1982)
+3|Robinho
+3|Zico
+3|Sócrates (footballer)
+2|Hulk (footballer)
+3|Willian (footballer)
+2|David Luiz
+2|Philippe Coutinho
+2|Gabriel Jesus
+3|Deco
+3|Rui Costa
+2|Eusébio
+3|Nani (footballer)
+3|Ricardo Quaresma
+2|George Best
+2|Bobby Charlton
+3|Bobby Moore
+2|Gary Lineker
+3|Paul Gascoigne
+2|Ryan Giggs
+2|Roy Keane
+3|Sol Campbell
+3|Ashley Cole
+3|Gary Neville
+3|Jamie Carragher
+3|Jermain Defoe
+2|Ian Wright
+3|Robbie Fowler
+3|David Seaman
+3|Kenny Dalglish
+3|Ian Rush
+3|Nicolas Anelka
+3|Emmanuel Adebayor
+3|Nwankwo Kanu
+2|George Weah
+3|Roger Milla
+3|Kolo Touré
+3|Asamoah Gyan
+3|Park Ji-sung
+3|Shinji Kagawa
+3|Tim Cahill
+3|Landon Donovan
+3|Hristo Stoichkov
+3|Dimitar Berbatov
+3|Gheorghe Hagi
+3|Pavel Nedvěd
+3|Davor Šuker
+3|Ivan Rakitić
+3|Mario Mandžukić
+3|Ivan Perišić
+3|Nemanja Vidić
+3|Edin Džeko
+3|Henrik Larsson
+3|Freddie Ljungberg
+2|Peter Schmeichel
+3|Michael Laudrup
+2|Ole Gunnar Solskjær
+3|Sami Hyypiä
+3|Hakan Şükür
+3|Arda Turan
+3|Lev Yashin
+3|Oleksandr Zinchenko
+2|Vincent Kompany
+3|Dries Mertens
+2|Pep Guardiola
+1|José Mourinho
+1|Jürgen Klopp
+2|Carlo Ancelotti
+2|Arsène Wenger
+1|Alex Ferguson
+2|Diego Simeone
+2|Mikel Arteta
+3|Luis Enrique
+2|Alex Morgan
+2|Megan Rapinoe
+3|Marta (footballer)
+3|Lucy Bronze
+3|Leah Williamson
+3|Mary Earps
+3|Chloe Kelly
+3|Ada Hegerberg
+3|Vivianne Miedema
+3|Wendie Renard
+3|Lauren James
+3|Alessia Russo
+3|Salma Paralluelo

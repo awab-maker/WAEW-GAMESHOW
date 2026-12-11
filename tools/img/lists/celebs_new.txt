@@ -1,0 +1,306 @@
+2|Jake Gyllenhaal
+2|Keira Knightley
+2|Orlando Bloom
+2|Kate Winslet
+2|Cate Blanchett
+2|Charlize Theron
+2|Reese Witherspoon
+2|Cameron Diaz
+2|Gwyneth Paltrow
+2|Jessica Alba
+2|Megan Fox
+2|Mila Kunis
+2|Ashton Kutcher
+1|Bradley Cooper
+1|Matthew McConaughey
+2|Owen Wilson
+2|Seth Rogen
+2|Jonah Hill
+2|Paul Rudd
+2|Jeff Goldblum
+3|Jim Parsons
+2|Jennifer Coolidge
+2|Melissa McCarthy
+3|Rebel Wilson
+3|Tina Fey
+2|Ellen DeGeneres
+2|Jimmy Kimmel
+3|Conan O'Brien
+2|James Corden
+3|Stephen Colbert
+2|Ricky Gervais
+2|Sacha Baron Cohen
+3|Kevin Bacon
+2|Kevin Costner
+2|Bruce Willis
+2|Mel Gibson
+2|Russell Crowe
+2|Anthony Hopkins
+3|Gary Oldman
+3|Ralph Fiennes
+2|Michael Caine
+2|Ian McKellen
+2|Patrick Stewart
+2|Helen Mirren
+3|Judi Dench
+3|Emma Thompson
+2|Hugh Grant
+3|Colin Firth
+2|Jude Law
+2|Ewan McGregor
+3|James McAvoy
+3|Michael Fassbender
+2|Eddie Redmayne
+3|Martin Freeman
+3|Andrew Scott
+3|Daniel Kaluuya
+3|John Boyega
+3|Saoirse Ronan
+3|Carey Mulligan
+2|Rachel McAdams
+3|Chris Pine
+3|Oscar Isaac
+2|Adam Driver
+3|Daisy Ridley
+2|Mark Hamill
+3|Viggo Mortensen
+2|Elijah Wood
+2|Kit Harington
+1|Emilia Clarke
+2|Peter Dinklage
+2|Sophie Turner
+3|Maisie Williams
+2|Bryan Cranston
+3|Aaron Paul
+3|Bob Odenkirk
+3|Jon Hamm
+2|Danny DeVito
+3|Charlie Sheen
+2|Jennifer Garner
+3|Hilary Swank
+2|Zoë Kravitz
+2|Lenny Kravitz
+3|Tessa Thompson
+3|Octavia Spencer
+3|Taraji P. Henson
+3|Tiffany Haddish
+2|Ice Cube
+3|Jada Pinkett Smith
+2|Jaden Smith
+3|Willow Smith
+3|Queen Latifah
+2|Whoopi Goldberg
+3|Chris Tucker
+2|Jet Li
+3|Donnie Yen
+1|Bruce Lee
+3|Zhang Ziyi
+3|Ken Watanabe
+3|Song Kang-ho
+3|Ma Dong-seok
+3|Hyun Bin
+3|Lee Byung-hun
+2|IU (singer)
+3|Gong Yoo
+2|Penélope Cruz
+3|Javier Bardem
+2|Antonio Banderas
+2|Salma Hayek
+1|Sofía Vergara
+3|Eva Mendes
+3|Diego Luna
+2|Monica Bellucci
+2|Audrey Hepburn
+1|Marilyn Monroe
+1|Elvis Presley
+1|Charlie Chaplin
+1|Albert Einstein
+2|Marlon Brando
+3|James Dean
+2|Clint Eastwood
+2|Jack Nicholson
+3|Dustin Hoffman
+2|Robin Williams
+2|Heath Ledger
+2|Paul Walker
+2|Matthew Perry
+2|Courteney Cox
+3|Lisa Kudrow
+3|Matt LeBlanc
+3|David Schwimmer
+3|Sarah Jessica Parker
+2|Blake Lively
+3|Penn Badgley
+2|Demi Lovato
+2|Nick Jonas
+3|Joe Jonas
+3|Vanessa Hudgens
+3|Hilary Duff
+3|Lindsay Lohan
+3|Amanda Seyfried
+3|Lily Collins
+3|Noah Centineo
+3|Finn Wolfhard
+3|Sadie Sink
+3|Winona Ryder
+3|David Harbour
+3|Jason Bateman
+2|Lewis Capaldi
+2|Sam Smith
+3|Ellie Goulding
+2|Rita Ora
+3|Jessie J
+2|Zayn Malik
+3|Niall Horan
+3|Louis Tomlinson
+3|Robbie Williams
+1|Elton John
+2|Paul McCartney
+2|Mick Jagger
+3|Bono
+3|Sting (musician)
+1|Bob Marley
+2|Stevie Wonder
+2|Prince (musician)
+2|David Bowie
+2|John Lennon
+3|Kurt Cobain
+3|Ozzy Osbourne
+2|Dolly Parton
+3|Shania Twain
+3|Morgan Wallen
+3|Zach Bryan
+3|Hozier
+3|Gracie Abrams
+2|Lizzo
+3|Halsey
+3|Lorde
+3|Raye (singer)
+3|Dave (rapper)
+3|Skepta
+1|Kanye West
+2|Lil Wayne
+3|Nas
+3|Busta Rhymes
+3|Lil Uzi Vert
+3|Playboi Carti
+2|Tyler, the Creator
+2|Donald Glover
+3|Frank Ocean
+2|Chris Brown
+3|Ne-Yo
+2|John Legend
+3|Mary J. Blige
+3|Janet Jackson
+3|Jennifer Hudson
+3|Missy Elliott
+2|Rema (singer)
+3|Davido
+3|Tems
+3|Asake
+3|Black Coffee (DJ)
+3|Peso Pluma
+2|Anitta (singer)
+2|Maluma
+3|Ozuna
+3|Feid
+3|Becky G
+3|Juanes
+2|Luis Fonsi
+3|Marc Anthony
+3|Gloria Estefan
+2|Andrea Bocelli
+3|Stromae
+3|Aya Nakamura
+3|Gims (rapper)
+2|Avicii
+3|Kygo
+3|Martin Garrix
+3|Tiësto
+3|Alan Walker (music producer)
+3|Skrillex
+3|Diplo
+3|Steve Aoki
+3|Jackson Wang
+2|Michelle Obama
+1|Donald Trump
+2|Joe Biden
+2|Emmanuel Macron
+2|Narendra Modi
+2|Volodymyr Zelenskyy
+2|Pope Francis
+2|Pope Leo XIV
+1|Elizabeth II
+2|Prince Harry, Duke of Sussex
+2|Meghan, Duchess of Sussex
+3|Greta Thunberg
+3|Neil deGrasse Tyson
+2|Stephen Hawking
+2|Conor McGregor
+1|Mike Tyson
+2|Floyd Mayweather Jr.
+3|Ronda Rousey
+3|Jon Jones
+3|Alex Pereira
+3|Oleksandr Usyk
+3|Manny Pacquiao
+3|Kyrie Irving
+3|James Harden
+3|Anthony Edwards (basketball)
+3|Nikola Jokić
+3|Jayson Tatum
+3|Dennis Rodman
+2|Magic Johnson
+3|Kareem Abdul-Jabbar
+3|Maria Sharapova
+3|Venus Williams
+3|Andy Murray
+3|Iga Świątek
+3|Aryna Sabalenka
+2|Ayrton Senna
+3|Sebastian Vettel
+3|George Russell (racing driver)
+3|Carlos Sainz Jr.
+3|Daniel Ricciardo
+3|Mo Farah
+3|Noah Lyles
+3|Wasim Akram
+3|Shahid Afridi
+3|Shoaib Akhtar
+3|Jasprit Bumrah
+3|Rory McIlroy
+3|Tony Hawk
+2|Hulk Hogan
+2|Stone Cold Steve Austin
+3|Randy Orton
+3|Brock Lesnar
+3|Rey Mysterio
+3|Cody Rhodes
+3|Markiplier
+3|Ninja (gamer)
+3|Pokimane
+3|Emma Chamberlain
+3|James Charles
+3|Mark Rober
+3|Casey Neistat
+2|Salt Bae
+2|Jamie Oliver
+3|Martha Stewart
+3|Guy Fieri
+3|Anthony Bourdain
+2|Bear Grylls
+2|Steve Irwin
+2|Piers Morgan
+2|Joe Rogan
+3|Kate Moss
+3|Tyra Banks
+3|Heidi Klum
+3|Adriana Lima
+3|Gisele Bündchen
+3|Irina Shayk
+3|Winnie Harlow
+2|Gal Gadot
+2|Zoe Saldaña
+2|Dakota Johnson
+3|Kirsten Dunst
+2|Tobey Maguire

@@ -1,0 +1,444 @@
+1|Lionel Messi|Lionel Messi
+1|Cristiano Ronaldo|Cristiano Ronaldo
+1|Kylian Mbappé|Kylian Mbappé
+1|Erling Haaland|Erling Haaland
+1|Mohamed Salah|Mohamed Salah
+1|Vinícius Júnior|Vinícius Júnior
+1|Jude Bellingham|Jude Bellingham
+1|Harry Kane|Harry Kane
+1|Lamine Yamal|Lamine Yamal
+1|Kevin De Bruyne|Kevin De Bruyne
+1|Luka Modrić|Luka Modrić
+1|Virgil van Dijk|Virgil van Dijk
+1|Zlatan Ibrahimović|Zlatan Ibrahimović
+1|Paul Pogba|Paul Pogba
+1|Marcus Rashford|Marcus Rashford
+1|Bukayo Saka|Bukayo Saka
+1|Phil Foden|Phil Foden
+1|Achraf Hakimi|Achraf Hakimi
+1|Ronaldinho|Ronaldinho
+1|Zinedine Zidane|Zinedine Zidane
+1|David Beckham|David Beckham
+1|Thierry Henry|Thierry Henry
+1|Kaká|Kaká
+1|Wayne Rooney|Wayne Rooney
+1|Gianluigi Buffon|Gianluigi Buffon
+1|Manuel Neuer|Manuel Neuer
+1|Toni Kroos|Toni Kroos
+1|Thibaut Courtois|Thibaut Courtois
+1|Gareth Bale|Gareth Bale
+1|Mesut Özil|Mesut Özil
+1|Andrés Iniesta|Andrés Iniesta
+1|Ronaldo Nazário|Ronaldo (Brazilian footballer)
+1|Pelé|Pelé
+1|Diego Maradona|Diego Maradona
+1|Jack Grealish|Jack Grealish
+1|Pedri|Pedri
+1|Cole Palmer|Cole Palmer
+1|Bruno Fernandes|Bruno Fernandes
+1|Rodri|Rodri (footballer, born 1996)
+1|Jamal Musiala|Jamal Musiala
+1|Federico Valverde|Federico Valverde
+1|Trent Alexander-Arnold|Trent Alexander-Arnold
+1|Declan Rice|Declan Rice
+1|Ousmane Dembélé|Ousmane Dembélé
+1|Kvaratskhelia|Khvicha Kvaratskhelia
+1|Victor Osimhen|Victor Osimhen
+1|Lautaro Martínez|Lautaro Martínez
+1|Rafael Leão|Rafael Leão
+1|Romelu Lukaku|Romelu Lukaku
+1|Raphinha|Raphinha
+1|Gavi|Gavi (footballer)
+1|Alisson|Alisson Becker
+1|Martin Ødegaard|Martin Ødegaard
+1|Alexander Isak|Alexander Isak
+1|Florian Wirtz|Florian Wirtz
+1|Arda Güler|Arda Güler
+1|Rodrygo|Rodrygo
+1|Eduardo Camavinga|Eduardo Camavinga
+1|Iker Casillas|Iker Casillas
+1|Fernando Torres|Fernando Torres
+1|Steven Gerrard|Steven Gerrard
+1|Didier Drogba|Didier Drogba
+1|Sergio Agüero|Sergio Agüero
+1|Carles Puyol|Carles Puyol
+1|Eden Hazard|Eden Hazard
+1|Andrea Pirlo|Andrea Pirlo
+1|Xavi|Xavi
+1|Gerard Piqué|Gerard Piqué
+1|Marcelo|Marcelo (footballer, born 1988)
+1|Paolo Maldini|Paolo Maldini
+1|Francesco Totti|Francesco Totti
+1|Roberto Carlos|Roberto Carlos
+2|Frenkie de Jong|Frenkie de Jong
+2|Jules Koundé|Jules Koundé
+2|Dani Olmo|Dani Olmo
+2|Ronald Araújo|Ronald Araújo
+2|Nico Williams|Nico Williams
+2|Joshua Kimmich|Joshua Kimmich
+2|Leroy Sané|Leroy Sané
+2|Michael Olise|Michael Olise
+2|Alphonso Davies|Alphonso Davies
+2|Bruno Guimarães|Bruno Guimarães
+2|Rasmus Højlund|Rasmus Højlund
+2|Alejandro Garnacho|Alejandro Garnacho
+2|Kobbie Mainoo|Kobbie Mainoo
+2|Lisandro Martínez|Lisandro Martínez
+2|Joško Gvardiol|Joško Gvardiol
+2|İlkay Gündoğan|İlkay Gündoğan
+2|Christian Pulisic|Christian Pulisic
+2|Gianluigi Donnarumma|Gianluigi Donnarumma
+2|Nicolò Barella|Nicolò Barella
+2|Marquinhos|Marquinhos
+2|Viktor Gyökeres|Viktor Gyökeres
+2|Mohammed Kudus|Mohammed Kudus
+2|Julián Álvarez|Julián Álvarez
+2|Rúben Dias|Rúben Dias
+2|Kyle Walker|Kyle Walker
+2|Ollie Watkins|Ollie Watkins
+2|Cody Gakpo|Cody Gakpo
+2|Alexis Mac Allister|Alexis Mac Allister
+2|Enzo Fernández|Enzo Fernández
+2|Moisés Caicedo|Moisés Caicedo
+2|Gabriel Martinelli|Gabriel Martinelli
+2|William Saliba|William Saliba
+2|Kai Havertz|Kai Havertz
+2|Éder Militão|Éder Militão
+2|Aurélien Tchouaméni|Aurélien Tchouaméni
+2|Dominik Szoboszlai|Dominik Szoboszlai
+2|Antony|Antony (footballer, born 2000)
+2|Omar Marmoush|Omar Marmoush
+2|Brahim Díaz|Brahim Díaz
+2|Jérémy Doku|Jérémy Doku
+2|Marc Cucurella|Marc Cucurella
+2|Richarlison|Richarlison
+2|Emiliano Martínez|Emiliano Martínez
+2|Jordan Pickford|Jordan Pickford
+2|Scott McTominay|Scott McTominay
+2|Marcus Thuram|Marcus Thuram
+2|Hakan Çalhanoğlu|Hakan Çalhanoğlu
+2|Kenan Yıldız|Kenan Yıldız
+2|Mike Maignan|Mike Maignan
+2|Jan Oblak|Jan Oblak
+2|Désiré Doué|Désiré Doué
+2|Hugo Ekitike|Hugo Ekitike
+2|Eberechi Eze|Eberechi Eze
+2|Kim Min-jae|Kim Min-jae
+2|Jeremie Frimpong|Jeremie Frimpong
+2|Dean Huijsen|Dean Huijsen
+2|Pau Cubarsí|Pau Cubarsí
+2|Olivier Giroud|Olivier Giroud
+2|David de Gea|David de Gea
+2|Marco Asensio|Marco Asensio
+2|Raphaël Varane|Raphaël Varane
+2|Pepe|Pepe (footballer, born 1983)
+2|Mats Hummels|Mats Hummels
+2|Cesc Fàbregas|Cesc Fàbregas
+2|Sergio Busquets|Sergio Busquets
+2|Arjen Robben|Arjen Robben
+2|Franck Ribéry|Franck Ribéry
+2|Robin van Persie|Robin van Persie
+2|Rio Ferdinand|Rio Ferdinand
+2|John Terry|John Terry
+2|Frank Lampard|Frank Lampard
+2|Eric Cantona|Eric Cantona
+2|Peter Crouch|Peter Crouch
+2|Jamie Vardy|Jamie Vardy
+2|Petr Čech|Petr Čech
+2|Ruud Gullit|Ruud Gullit
+2|Carlos Valderrama|Carlos Valderrama
+2|Samuel Eto'o|Samuel Eto'o
+2|Yaya Touré|Yaya Touré
+2|Luís Figo|Luís Figo
+2|Rivaldo|Rivaldo
+2|Cafu|Cafu
+2|Alessandro Del Piero|Alessandro Del Piero
+2|Fabio Cannavaro|Fabio Cannavaro
+2|Xabi Alonso|Xabi Alonso
+2|Paul Scholes|Paul Scholes
+2|Michael Owen|Michael Owen
+2|Patrick Vieira|Patrick Vieira
+2|Bradley Barcola|Bradley Barcola
+2|Granit Xhaka|Granit Xhaka
+2|Xavi Simons|Xavi Simons
+2|Ansu Fati|Ansu Fati
+2|Marouane Fellaini|Marouane Fellaini
+3|Ferran Torres|Ferran Torres
+3|Fermín López|Fermín López
+3|Alejandro Balde|Alejandro Balde
+3|Iñaki Williams|Iñaki Williams
+3|Takefusa Kubo|Takefusa Kubo
+3|Alexander Sørloth|Alexander Sørloth
+3|Giuliano Simeone|Giuliano Simeone
+3|Dayot Upamecano|Dayot Upamecano
+3|Serge Gnabry|Serge Gnabry
+3|Serhou Guirassy|Serhou Guirassy
+3|Alessandro Bastoni|Alessandro Bastoni
+3|Stanislav Lobotka|Stanislav Lobotka
+3|Ademola Lookman|Ademola Lookman
+3|Nico Paz|Nico Paz
+3|Jonathan David|Jonathan David
+3|Adrien Rabiot|Adrien Rabiot
+3|Lee Kang-in|Lee Kang-in
+3|Warren Zaïre-Emery|Warren Zaïre-Emery
+3|Micky van de Ven|Micky van de Ven
+3|James Maddison|James Maddison
+3|Dejan Kulusevski|Dejan Kulusevski
+3|Sandro Tonali|Sandro Tonali
+3|Joelinton|Joelinton
+3|Jarrod Bowen|Jarrod Bowen
+3|Kaoru Mitoma|Kaoru Mitoma
+3|Jean-Philippe Mateta|Jean-Philippe Mateta
+3|Bryan Mbeumo|Bryan Mbeumo
+3|Matheus Cunha|Matheus Cunha
+3|Benjamin Šeško|Benjamin Šeško
+3|Gabriel Magalhães|Gabriel Magalhães
+3|Martín Zubimendi|Martín Zubimendi
+3|Rayan Cherki|Rayan Cherki
+3|Tijjani Reijnders|Tijjani Reijnders
+3|Isco|Isco
+3|Ruud van Nistelrooy|Ruud van Nistelrooy
+3|Marco van Basten|Marco van Basten
+3|Johan Cruyff|Johan Cruyff
+3|Franz Beckenbauer|Franz Beckenbauer
+3|Gabriel Batistuta|Gabriel Batistuta
+3|Carlos Tevez|Carlos Tevez
+3|Miroslav Klose|Miroslav Klose
+3|Bastian Schweinsteiger|Bastian Schweinsteiger
+3|Dennis Bergkamp|Dennis Bergkamp
+3|Andriy Shevchenko|Andriy Shevchenko
+3|Alan Shearer|Alan Shearer
+3|David Villa|David Villa
+3|Jay-Jay Okocha|Jay-Jay Okocha
+3|Michael Essien|Michael Essien
+3|Roberto Baggio|Roberto Baggio
+3|Alexia Putellas|Alexia Putellas
+3|Aitana Bonmatí|Aitana Bonmatí
+3|Sam Kerr|Sam Kerr
+3|Oliver Kahn|Oliver Kahn
+3|Gennaro Gattuso|Gennaro Gattuso
+3|Raúl|Raúl (footballer)
+1|Neymar|Neymar
+1|Luis Suárez|Luis Suárez
+1|Antoine Griezmann|Antoine Griezmann
+1|Robert Lewandowski|Robert Lewandowski
+1|Son Heung-min|Son Heung-min
+2|Casemiro|Casemiro
+2|Thiago Silva|Thiago Silva
+1|Sergio Ramos|Sergio Ramos
+2|Hugo Lloris|Hugo Lloris
+2|Raheem Sterling|Raheem Sterling
+3|Jordan Henderson|Jordan Henderson
+2|Mason Mount|Mason Mount
+2|Jadon Sancho|Jadon Sancho
+3|Kieran Trippier|Kieran Trippier
+2|Harry Maguire|Harry Maguire
+2|John Stones|John Stones
+2|Reece James|Reece James
+3|Anthony Gordon|Anthony Gordon
+3|Morgan Rogers|Morgan Rogers
+3|Elliot Anderson|Elliot Anderson
+3|Adam Wharton|Adam Wharton
+3|Curtis Jones|Curtis Jones
+3|Dominic Solanke|Dominic Solanke
+3|Dominic Calvert-Lewin|Dominic Calvert-Lewin
+3|Morgan Gibbs-White|Morgan Gibbs-White
+3|Noni Madueke|Noni Madueke
+3|Pedro Neto|Pedro Neto
+3|Nicolas Jackson|Nicolas Jackson
+3|João Pedro|João Pedro (footballer, born 2001)
+2|Estêvão Willian|Estêvão Willian
+3|Liam Delap|Liam Delap
+2|Luis Díaz|Luis Díaz
+2|Federico Chiesa|Federico Chiesa
+2|Andrew Robertson|Andrew Robertson
+2|Ibrahima Konaté|Ibrahima Konaté
+3|Ryan Gravenberch|Ryan Gravenberch
+3|Wataru Endo|Wataru Endo
+3|Milos Kerkez|Milos Kerkez
+3|Ben White|Ben White
+3|Leandro Trossard|Leandro Trossard
+3|Jurriën Timber|Jurriën Timber
+3|Riccardo Calafiori|Riccardo Calafiori
+3|David Raya|David Raya
+3|Mikel Merino|Mikel Merino
+3|Ethan Nwaneri|Ethan Nwaneri
+3|Myles Lewis-Skelly|Myles Lewis-Skelly
+2|Bernardo Silva|Bernardo Silva
+3|Mateo Kovačić|Mateo Kovačić
+3|Manuel Akanji|Manuel Akanji
+3|Nathan Aké|Nathan Aké
+3|Savinho|Savinho
+2|Ederson|Ederson
+3|Amad Diallo|Amad Diallo
+3|Manuel Ugarte|Manuel Ugarte
+3|Leny Yoro|Leny Yoro
+3|André Onana|André Onana
+2|Christian Eriksen|Christian Eriksen
+3|Levi Colwill|Levi Colwill
+2|Dani Carvajal|Dani Carvajal
+2|Antonio Rüdiger|Antonio Rüdiger
+3|David Alaba|David Alaba
+3|Ferland Mendy|Ferland Mendy
+3|Franco Mastantuono|Franco Mastantuono
+2|Endrick|Endrick
+2|Marc-André ter Stegen|Marc-André ter Stegen
+3|Joan García|Joan García
+2|Koke|Koke
+3|Conor Gallagher|Conor Gallagher
+2|Rodrigo De Paul|Rodrigo De Paul
+2|Thomas Müller|Thomas Müller
+3|Karim Adeyemi|Karim Adeyemi
+3|Julian Brandt|Julian Brandt
+3|Gregor Kobel|Gregor Kobel
+3|Nico Schlotterbeck|Nico Schlotterbeck
+3|Patrik Schick|Patrik Schick
+3|Victor Boniface|Victor Boniface
+2|Vitinha|Vitinha
+2|João Neves|João Neves
+2|Nuno Mendes|Nuno Mendes
+3|Fabián Ruiz|Fabián Ruiz
+3|Lucas Chevalier|Lucas Chevalier
+3|Federico Dimarco|Federico Dimarco
+3|Yann Sommer|Yann Sommer
+3|Henrikh Mkhitaryan|Henrikh Mkhitaryan
+3|Denzel Dumfries|Denzel Dumfries
+2|Dušan Vlahović|Dušan Vlahović
+3|Teun Koopmeiners|Teun Koopmeiners
+3|Gleison Bremer|Gleison Bremer
+3|Giovanni Di Lorenzo|Giovanni Di Lorenzo
+2|Paulo Dybala|Paulo Dybala
+3|Lorenzo Pellegrini|Lorenzo Pellegrini
+3|Ciro Immobile|Ciro Immobile
+3|Charles De Ketelaere|Charles De Ketelaere
+2|Ángel Di María|Ángel Di María
+3|Nicolás Otamendi|Nicolás Otamendi
+2|Fernando Hierro|Fernando Hierro
+2|David Silva|David Silva
+3|Juan Mata|Juan Mata
+3|Santi Cazorla|Santi Cazorla
+3|Fernando Morientes|Fernando Morientes
+2|Clarence Seedorf|Clarence Seedorf
+2|Edgar Davids|Edgar Davids
+3|Patrick Kluivert|Patrick Kluivert
+3|Frank Rijkaard|Frank Rijkaard
+3|Jaap Stam|Jaap Stam
+3|Edwin van der Sar|Edwin van der Sar
+2|Wesley Sneijder|Wesley Sneijder
+3|Rafael van der Vaart|Rafael van der Vaart
+3|Dirk Kuyt|Dirk Kuyt
+3|Didier Deschamps|Didier Deschamps
+3|Marcel Desailly|Marcel Desailly
+3|Lilian Thuram|Lilian Thuram
+3|Robert Pires|Robert Pires
+2|Claude Makélélé|Claude Makélélé
+3|David Trezeguet|David Trezeguet
+2|Michel Platini|Michel Platini
+3|Lothar Matthäus|Lothar Matthäus
+3|Jürgen Klinsmann|Jürgen Klinsmann
+2|Michael Ballack|Michael Ballack
+2|Philipp Lahm|Philipp Lahm
+3|Mario Götze|Mario Götze
+3|Lukas Podolski|Lukas Podolski
+3|Gerd Müller|Gerd Müller
+2|Alessandro Nesta|Alessandro Nesta
+3|Christian Vieri|Christian Vieri
+3|Filippo Inzaghi|Filippo Inzaghi
+3|Daniele De Rossi|Daniele De Rossi
+2|Giorgio Chiellini|Giorgio Chiellini
+3|Leonardo Bonucci|Leonardo Bonucci
+3|Marco Materazzi|Marco Materazzi
+2|Mario Balotelli|Mario Balotelli
+3|Javier Zanetti|Javier Zanetti
+3|Hernán Crespo|Hernán Crespo
+2|Juan Román Riquelme|Juan Román Riquelme
+3|Javier Mascherano|Javier Mascherano
+3|Gonzalo Higuaín|Gonzalo Higuaín
+2|Romário|Romário
+3|Bebeto|Bebeto
+3|Adriano|Adriano (footballer, born 1982)
+3|Robinho|Robinho
+3|Zico|Zico
+3|Sócrates|Sócrates (footballer)
+2|Hulk|Hulk (footballer)
+3|Willian|Willian (footballer)
+2|David Luiz|David Luiz
+2|Philippe Coutinho|Philippe Coutinho
+2|Gabriel Jesus|Gabriel Jesus
+3|Deco|Deco
+3|Rui Costa|Rui Costa
+2|Eusébio|Eusébio
+3|Nani|Nani (footballer)
+3|Ricardo Quaresma|Ricardo Quaresma
+2|George Best|George Best
+2|Bobby Charlton|Bobby Charlton
+3|Bobby Moore|Bobby Moore
+2|Gary Lineker|Gary Lineker
+3|Paul Gascoigne|Paul Gascoigne
+2|Ryan Giggs|Ryan Giggs
+2|Roy Keane|Roy Keane
+3|Sol Campbell|Sol Campbell
+3|Ashley Cole|Ashley Cole
+3|Gary Neville|Gary Neville
+3|Jamie Carragher|Jamie Carragher
+3|Jermain Defoe|Jermain Defoe
+2|Ian Wright|Ian Wright
+3|Robbie Fowler|Robbie Fowler
+3|David Seaman|David Seaman
+3|Kenny Dalglish|Kenny Dalglish
+3|Ian Rush|Ian Rush
+3|Nicolas Anelka|Nicolas Anelka
+3|Emmanuel Adebayor|Emmanuel Adebayor
+3|Nwankwo Kanu|Nwankwo Kanu
+2|George Weah|George Weah
+3|Roger Milla|Roger Milla
+3|Kolo Touré|Kolo Touré
+3|Asamoah Gyan|Asamoah Gyan
+3|Park Ji-sung|Park Ji-sung
+3|Shinji Kagawa|Shinji Kagawa
+3|Tim Cahill|Tim Cahill
+3|Landon Donovan|Landon Donovan
+3|Hristo Stoichkov|Hristo Stoichkov
+3|Dimitar Berbatov|Dimitar Berbatov
+3|Gheorghe Hagi|Gheorghe Hagi
+3|Pavel Nedvěd|Pavel Nedvěd
+3|Davor Šuker|Davor Šuker
+3|Ivan Rakitić|Ivan Rakitić
+3|Mario Mandžukić|Mario Mandžukić
+3|Ivan Perišić|Ivan Perišić
+3|Nemanja Vidić|Nemanja Vidić
+3|Edin Džeko|Edin Džeko
+3|Henrik Larsson|Henrik Larsson
+3|Freddie Ljungberg|Freddie Ljungberg
+2|Peter Schmeichel|Peter Schmeichel
+3|Michael Laudrup|Michael Laudrup
+2|Ole Gunnar Solskjær|Ole Gunnar Solskjær
+3|Sami Hyypiä|Sami Hyypiä
+3|Hakan Şükür|Hakan Şükür
+3|Arda Turan|Arda Turan
+3|Lev Yashin|Lev Yashin
+3|Oleksandr Zinchenko|Oleksandr Zinchenko
+2|Vincent Kompany|Vincent Kompany
+3|Dries Mertens|Dries Mertens
+2|Pep Guardiola|Pep Guardiola
+1|José Mourinho|José Mourinho
+1|Jürgen Klopp|Jürgen Klopp
+2|Carlo Ancelotti|Carlo Ancelotti
+2|Arsène Wenger|Arsène Wenger
+1|Alex Ferguson|Alex Ferguson
+2|Diego Simeone|Diego Simeone
+2|Mikel Arteta|Mikel Arteta
+3|Luis Enrique|Luis Enrique
+2|Alex Morgan|Alex Morgan
+2|Megan Rapinoe|Megan Rapinoe
+3|Marta|Marta (footballer)
+3|Lucy Bronze|Lucy Bronze
+3|Leah Williamson|Leah Williamson
+3|Mary Earps|Mary Earps
+3|Chloe Kelly|Chloe Kelly
+3|Ada Hegerberg|Ada Hegerberg
+3|Vivianne Miedema|Vivianne Miedema
+3|Wendie Renard|Wendie Renard
+3|Lauren James|Lauren James
+3|Alessia Russo|Alessia Russo
+3|Salma Paralluelo|Salma Paralluelo

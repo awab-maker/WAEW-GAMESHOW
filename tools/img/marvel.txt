@@ -1,0 +1,66 @@
+1|Doctor Doom|Robert Downey Jr.|Robert Downey Jr.
+1|Thor|Chris Hemsworth|Chris Hemsworth
+1|Captain America (Steve Rogers)|Chris Evans|Chris Evans
+1|Captain America (Sam Wilson)|Anthony Mackie|Anthony Mackie
+1|Loki|Tom Hiddleston|Tom Hiddleston
+1|Ant-Man|Paul Rudd|Paul Rudd
+1|Mister Fantastic (Reed Richards)|Pedro Pascal|Pedro Pascal
+2|Invisible Woman (Sue Storm)|Vanessa Kirby|Vanessa Kirby
+2|Human Torch (Johnny Storm)|Joseph Quinn|Joseph Quinn
+2|The Thing (Ben Grimm)|Ebon Moss-Bachrach|Ebon Moss-Bachrach
+2|Bucky Barnes / Winter Soldier|Sebastian Stan|Sebastian Stan
+2|Shuri / Black Panther|Letitia Wright|Letitia Wright
+2|Yelena Belova|Florence Pugh|Florence Pugh
+2|Shang-Chi|Simu Liu|Simu Liu
+3|Namor|Tenoch Huerta|Tenoch Huerta
+3|U.S. Agent (John Walker)|Wyatt Russell|Wyatt Russell
+3|Sentry (Bob)|Lewis Pullman|Lewis Pullman
+3|Falcon (Joaquin Torres)|Danny Ramirez|Danny Ramirez
+2|Red Guardian|David Harbour|David Harbour
+3|M'Baku|Winston Duke|Winston Duke
+3|Ghost|Hannah John-Kamen|Hannah John-Kamen
+2|Gambit|Channing Tatum|Channing Tatum
+1|Professor X|Patrick Stewart|Patrick Stewart
+1|Magneto|Ian McKellen|Ian McKellen
+3|Nightcrawler|Alan Cumming|Alan Cumming
+2|Mystique|Rebecca Romijn|Rebecca Romijn
+3|Cyclops|James Marsden|James Marsden
+3|Beast|Kelsey Grammer|Kelsey Grammer
+1|Spider-Man|Tom Holland|Tom Holland
+1|Doctor Strange|Benedict Cumberbatch|Benedict Cumberbatch
+1|Hulk|Mark Ruffalo|Mark Ruffalo
+1|Black Widow|Scarlett Johansson|Scarlett Johansson
+2|Hawkeye|Jeremy Renner|Jeremy Renner
+2|Gamora|Zoe Saldaña|Zoe Saldaña
+1|Star-Lord|Chris Pratt|Chris Pratt
+2|Drax|Dave Bautista|Dave Bautista
+2|Captain Marvel|Brie Larson|Brie Larson
+1|Scarlet Witch|Elizabeth Olsen|Elizabeth Olsen
+2|Vision|Paul Bettany|Paul Bettany
+1|Thanos|Josh Brolin|Josh Brolin
+1|Nick Fury|Samuel L. Jackson|Samuel L. Jackson
+1|Black Panther (T'Challa)|Chadwick Boseman|Chadwick Boseman
+3|War Machine|Don Cheadle|Don Cheadle
+2|Nebula|Karen Gillan|Karen Gillan
+3|Mantis|Pom Klementieff|Pom Klementieff
+1|Deadpool|Ryan Reynolds|Ryan Reynolds
+1|Wolverine|Hugh Jackman|Hugh Jackman
+3|Moon Knight|Oscar Isaac|Oscar Isaac
+3|Ms. Marvel|Iman Vellani|Iman Vellani
+3|Kate Bishop|Hailee Steinfeld|Hailee Steinfeld
+3|Agatha Harkness|Kathryn Hahn|Kathryn Hahn
+3|She-Hulk|Tatiana Maslany|Tatiana Maslany
+2|Pepper Potts|Gwyneth Paltrow|Gwyneth Paltrow
+2|MJ|Zendaya|Zendaya
+3|Wong|Benedict Wong|Benedict Wong
+2|Hela|Cate Blanchett|Cate Blanchett
+3|Valkyrie|Tessa Thompson|Tessa Thompson
+2|Killmonger|Michael B. Jordan|Michael B. Jordan
+3|Okoye|Danai Gurira|Danai Gurira
+3|Nakia|Lupita Nyong'o|Lupita Nyong'o
+2|Daredevil|Charlie Cox|Charlie Cox
+3|Kingpin|Vincent D'Onofrio|Vincent D'Onofrio
+3|The Punisher|Jon Bernthal|Jon Bernthal
+3|Thena|Angelina Jolie|Angelina Jolie
+3|Jane Foster / Mighty Thor|Natalie Portman|Natalie Portman
+3|Ajak|Salma Hayek|Salma Hayek

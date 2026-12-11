@@ -6,13 +6,14 @@ if (location.hash.startsWith('#remote')) {
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
 
   document.body.className = 'remote';
-  document.title = 'WAEW — Host remote';
+  document.title = 'Game Show — Host remote';
   const app = $('#app');
   const R = { pin: (location.hash.match(/#remote-(\d{6})/) || [])[1] || store.get('waew-pin') || '', status: 'idle', st: null, thumbs: {}, avs: {}, cfg: null, link: null, confirm: null, lastHTML: '' };
 
   function connect(pin) {
     R.pin = pin; store.set('waew-pin', pin); R.status = 'connecting';
     history.replaceState(null, '', '#remote-' + pin);
+    try { R.link && R.link.close(); } catch (e) { }
     R.link = WAEWLink.remote(pin, {
       onStatus: (s, why) => { if (s === 'connected') R.why = ''; else if (why) R.why = why; if (R.status !== s || why) { R.status = s; draw(); } },
       onMessage: m => {
@@ -103,10 +104,12 @@ if (location.hash.startsWith('#remote')) {
     const g = R.st.game;
     if (g.phase === 'end') {
       const s = g.players.slice().sort((a, b) => b.score - a.score);
-      return `<div class="r-card"><span class="pill">Game over</span><h1 style="margin-top:10px">${esc(s[0] && s[0].score > 0 ? s[0].name + ' wins' : 'Game over')}</h1>
+      const top = s.length && s[0].score > 0 ? s.filter(p => p.score === s[0].score) : [];
+      const head = top.length > 1 ? top.map(p => p.name).join(' & ') + ' tie!' : top.length ? top[0].name + ' wins' : 'Game over';
+      return `<div class="r-card"><span class="pill">Game over</span><h1 style="margin-top:10px">${esc(head)}</h1>
         <div class="r-scores">${s.map(p => `<div>${av(p)}<b>${esc(p.name)}</b><span>${p.score}</span></div>`).join('')}</div>
         <p>${g.saved ? 'Zip downloaded on the laptop, and saved in its History tab.' : 'Saving on the laptop…'}</p>
-        <div class="r-grid2"><button class="btn y big" data-a="again">Play again</button><button class="btn w big" data-a="exit">New game</button></div></div>`;
+        ${g.saved ? `<div class="r-grid2"><button class="btn y big" data-a="again">Play again</button><button class="btn w big" data-a="exit">New game</button></div>` : ''}</div>`;
     }
     const tv = g.tv || {}; const z = g.zoom; const zc = R.drag ? R.zc : z && z.crop;
     const tvImg = tv.thumbKey && R.thumbs[tv.thumbKey];
@@ -118,10 +121,7 @@ if (location.hash.startsWith('#remote')) {
         <div class="r-zoom" data-zoom>${zImg ? `<img src="${zImg}" alt="">` : '<span>Loading photo…</span>'}${zc ? `<i class="zbox" style="${zbox(zc)}"></i>` : ''}</div>
         <div class="r-zbtns">${zc ? `<button class="btn w" data-a="zout">− Wider</button><button class="btn w" data-a="zin">+ Closer</button><button class="btn r" data-a="zoff">Show whole photo</button><span class="r-hint">Drag on the photo to move the box. The TV shows exactly what's inside it.</span>`
           : `<button class="btn b" data-a="zon">Zoom in on part of it</button><span class="r-hint">Zoom is off: the whole photo will show.</span>`}</div></div>` : '';
-    return `<div class="r-vt">${g.camSet ? 'Video time' : 'Since start'} <b data-vt>${fmtT(g.elapsed + (Date.now() - R.at))}</b>${g.camSet ? '' : '<small>Tap "Camera rolling" when you hit record</small>'}</div>
-      <div class="r-marks"><button class="mark ${g.marks.camera ? 'set' : ''}" data-a="cam">Camera rolling<span>${g.marks.camera ? esc(g.marks.camera) + ' · tap to re-mark' : 'Tap when you hit record'}</span></button>
-      <button class="mark ${g.marks.game ? 'set' : ''}" data-a="gamemark">Game started<span>${g.marks.game ? esc(g.marks.game) : 'Tap when you begin'}</span></button></div>
-    <div class="r-tv"><div class="r-zhead"><span class="r-badge red">ON TV NOW</span><b>${esc(g.title)}${g.phase === "intro" ? "" : ` · ${g.round}/${g.total}`}</b></div>${mirror}</div>
+    return `    <div class="r-tv"><div class="r-zhead"><span class="r-badge red">ON TV NOW</span><b>${esc(g.title)}${g.phase === "intro" ? "" : ` · ${g.round}/${g.total}`}</b></div>${mirror}</div>
     <div class="answer ${/not on screen/.test(g.answerLabel) ? 'next' : ''}"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}</div>
     ${zoomUI}
     <button class="btn y r-main-btn" data-a="main">${esc(g.mainLabel)}</button>
@@ -137,11 +137,11 @@ if (location.hash.startsWith('#remote')) {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-a]'); if (!el) return;
     const a = el.dataset.a; const c = R.st && R.st.catalog;
-    if (a === 'changepin') { R.pin = ''; R.status = 'idle'; R.st = null; draw(); return; }
+    if (a === 'changepin') { try { R.link && R.link.close(); } catch (e) { } R.link = null; R.pin = ''; R.status = 'idle'; R.st = null; draw(); return; }
     if (a === 'pick') {
       const prev = JSON.parse(store.get('waew-cfg-players') || '[]').filter(id => c.players.some(p => p.id === id));
       const f = c.formats.find(x => x.id === el.dataset.fmt);
-      R.cfg = { fmt: el.dataset.fmt, pack: el.dataset.pack, count: 10, points: 1, zoom: el.dataset.fmt === 'hair', timer: (f && f.timer) || 0, keepScore: false, o: Object.fromEntries(((f && f.opts) || []).map(o => [o.key, o.def])), players: prev.length ? prev : c.players.slice(0, 6).map(p => p.id), guests: [] };
+      R.cfg = { fmt: el.dataset.fmt, pack: el.dataset.pack, count: 10, points: 1, zoom: el.dataset.fmt === 'hair' || el.dataset.fmt === 'marvelfilm', timer: (f && f.timer) || 0, keepScore: false, o: Object.fromEntries(((f && f.opts) || []).map(o => [o.key, o.def])), players: prev.length ? prev : (c.last || []).filter(id => c.players.some(p => p.id === id)), guests: [] };
       draw(); scrollTo(0, 0); return;
     }
     if (a === 'cfgback') { R.cfg = null; draw(); return; }

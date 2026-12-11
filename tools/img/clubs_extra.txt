@@ -1,0 +1,120 @@
+2|Rayo Vallecano|Rayo Vallecano
+3|Mallorca|RCD Mallorca
+3|Las Palmas|UD Las Palmas
+3|Deportivo Alavés|Deportivo Alavés
+2|Real Zaragoza|Real Zaragoza
+2|Deportivo La Coruña|Deportivo de La Coruña
+3|Real Valladolid|Real Valladolid
+3|Leganés|CD Leganés
+2|Ipswich Town|Ipswich Town
+2|Sheffield United|Sheffield United
+2|Sheffield Wednesday|Sheffield Wednesday
+2|Norwich City|Norwich City
+2|Watford|Watford
+2|West Bromwich Albion|West Bromwich Albion
+2|Stoke City|Stoke City
+2|Middlesbrough|Middlesbrough
+2|Blackburn Rovers|Blackburn Rovers
+2|Queens Park Rangers|Queens Park Rangers
+3|Coventry City|Coventry City
+2|Wrexham|Wrexham AFC
+2|Swansea City|Swansea City
+2|Cardiff City|Cardiff City
+3|Luton Town|Luton Town
+3|Hull City|Hull City
+3|Derby County|Derby County
+3|Bolton Wanderers|Bolton Wanderers
+3|Portsmouth|Portsmouth FC
+3|Birmingham City|Birmingham City
+3|Millwall|Millwall FC
+2|Hoffenheim|TSG 1899 Hoffenheim
+3|Mainz 05|1. FSV Mainz 05
+3|Augsburg|FC Augsburg
+3|Hertha Berlin|Hertha BSC
+3|St. Pauli|FC St. Pauli
+3|Heidenheim|1. FC Heidenheim
+3|Fortuna Düsseldorf|Fortuna Düsseldorf
+3|Hannover 96|Hannover 96
+3|1. FC Nürnberg|1. FC Nürnberg
+3|Kaiserslautern|1. FC Kaiserslautern
+2|Sampdoria|UC Sampdoria
+2|Genoa|Genoa CFC
+3|Udinese|Udinese Calcio
+3|Hellas Verona|Hellas Verona
+2|Parma|Parma Calcio 1913
+3|Cagliari|Cagliari Calcio
+3|Sassuolo|US Sassuolo
+2|Palermo|Palermo FC
+3|Lecce|US Lecce
+3|Empoli|Empoli FC
+3|Venezia|Venezia FC
+3|Brescia|Brescia Calcio
+3|Strasbourg|RC Strasbourg Alsace
+3|Nantes|FC Nantes
+3|Montpellier|Montpellier HSC
+3|Bordeaux|FC Girondins de Bordeaux
+3|Saint-Étienne|AS Saint-Étienne
+3|Toulouse|Toulouse FC
+3|Reims|Stade de Reims
+3|Brest|Stade Brestois 29
+3|AZ Alkmaar|AZ Alkmaar
+3|FC Twente|FC Twente
+3|FC Utrecht|FC Utrecht
+3|Vitória de Guimarães|Vitória S.C.
+3|Hearts|Heart of Midlothian F.C.
+3|Aberdeen|Aberdeen F.C.
+3|Hibernian|Hibernian F.C.
+3|Trabzonspor|Trabzonspor
+3|Başakşehir|İstanbul Başakşehir F.K.
+3|Standard Liège|Standard Liège
+3|Genk|K.R.C. Genk
+3|Young Boys|BSC Young Boys
+3|FC Zürich|FC Zürich
+3|Rapid Vienna|SK Rapid Wien
+3|Slavia Prague|SK Slavia Prague
+3|Ferencváros|Ferencvárosi TC
+3|Legia Warsaw|Legia Warsaw
+3|Malmö FF|Malmö FF
+3|Rosenborg|Rosenborg BK
+3|Spartak Moscow|FC Spartak Moscow
+3|CSKA Moscow|PFC CSKA Moscow
+3|Steaua Bucharest (FCSB)|FCSB
+3|Partizan Belgrade|FK Partizan
+3|AEK Athens|AEK Athens F.C.
+3|Hajduk Split|HNK Hajduk Split
+2|LAFC|Los Angeles FC
+3|Seattle Sounders|Seattle Sounders FC
+3|New York City FC|New York City FC
+3|Atlanta United|Atlanta United FC
+3|Toronto FC|Toronto FC
+2|Chivas Guadalajara|C.D. Guadalajara
+3|Cruz Azul|Cruz Azul
+3|Tigres UANL|Tigres UANL
+3|Monterrey|C.F. Monterrey
+2|Fluminense|Fluminense FC
+2|Vasco da Gama|CR Vasco da Gama
+3|Botafogo|Botafogo de Futebol e Regatas
+3|Grêmio|Grêmio Foot-Ball Porto Alegrense
+3|Internacional|Sport Club Internacional
+3|Cruzeiro|Cruzeiro Esporte Clube
+3|Atlético Mineiro|Clube Atlético Mineiro
+3|Racing Club|Racing Club de Avellaneda
+3|Independiente|Club Atlético Independiente
+3|San Lorenzo|San Lorenzo de Almagro
+3|Peñarol|Peñarol
+3|Nacional (Uruguay)|Club Nacional de Football
+3|Colo-Colo|Colo-Colo
+2|Al Hilal|Al Hilal SFC
+2|Al Nassr|Al Nassr FC
+2|Al Ittihad|Al-Ittihad Club
+3|Al Ahli (Saudi)|Al-Ahli Saudi FC
+2|Zamalek|Zamalek SC
+3|Al Ain|Al Ain FC
+3|Shabab Al Ahli|Shabab Al Ahli Club
+3|Wydad Casablanca|Wydad AC
+3|Raja Casablanca|Raja CA
+3|Espérance de Tunis|Espérance Sportive de Tunis
+3|Kaizer Chiefs|Kaizer Chiefs F.C.
+3|Mamelodi Sundowns|Mamelodi Sundowns F.C.
+3|Urawa Red Diamonds|Urawa Red Diamonds
+3|Melbourne Victory|Melbourne Victory FC

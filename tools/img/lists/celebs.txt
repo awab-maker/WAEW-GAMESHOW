@@ -1,0 +1,615 @@
+1|Taylor Swift|Taylor Swift
+1|Beyoncé|Beyoncé
+1|Rihanna|Rihanna
+1|Drake|Drake (musician)
+1|The Rock|Dwayne Johnson
+1|Zendaya|Zendaya
+1|Tom Holland|Tom Holland
+1|Kim Kardashian|Kim Kardashian
+1|Kylie Jenner|Kylie Jenner
+1|Kendall Jenner|Kendall Jenner
+1|Elon Musk|Elon Musk
+1|MrBeast|MrBeast
+1|Ed Sheeran|Ed Sheeran
+1|Billie Eilish|Billie Eilish
+2|Bad Bunny|Bad Bunny
+1|The Weeknd|The Weeknd
+1|Selena Gomez|Selena Gomez
+1|Ariana Grande|Ariana Grande
+1|Justin Bieber|Justin Bieber
+1|Will Smith|Will Smith
+1|Leonardo DiCaprio|Leonardo DiCaprio
+1|Brad Pitt|Brad Pitt
+2|Jennifer Lopez|Jennifer Lopez
+1|Shakira|Shakira
+1|Lady Gaga|Lady Gaga
+1|Keanu Reeves|Keanu Reeves
+1|Tom Cruise|Tom Cruise
+1|Johnny Depp|Johnny Depp
+1|Margot Robbie|Margot Robbie
+1|Ryan Reynolds|Ryan Reynolds
+1|Ryan Gosling|Ryan Gosling
+1|Timothée Chalamet|Timothée Chalamet
+1|Jason Momoa|Jason Momoa
+1|Chris Hemsworth|Chris Hemsworth
+1|Robert Downey Jr.|Robert Downey Jr.
+1|Scarlett Johansson|Scarlett Johansson
+1|Emma Watson|Emma Watson
+1|Daniel Radcliffe|Daniel Radcliffe
+2|Oprah Winfrey|Oprah Winfrey
+1|Mark Zuckerberg|Mark Zuckerberg
+1|Bill Gates|Bill Gates
+1|Jeff Bezos|Jeff Bezos
+1|Snoop Dogg|Snoop Dogg
+1|Eminem|Eminem
+1|Post Malone|Post Malone
+1|Dua Lipa|Dua Lipa
+1|Harry Styles|Harry Styles
+1|Adele|Adele
+1|Bruno Mars|Bruno Mars
+1|Travis Scott|Travis Scott
+1|Gigi Hadid|Gigi Hadid
+1|Bella Hadid|Bella Hadid
+1|Usain Bolt|Usain Bolt
+1|Serena Williams|Serena Williams
+1|LeBron James|LeBron James
+1|Michael Jordan|Michael Jordan
+1|Khabib Nurmagomedov|Khabib Nurmagomedov
+1|Lewis Hamilton|Lewis Hamilton
+1|Jackie Chan|Jackie Chan
+1|Shah Rukh Khan|Shah Rukh Khan
+1|Priyanka Chopra|Priyanka Chopra
+1|Salman Khan|Salman Khan
+1|Gordon Ramsay|Gordon Ramsay
+1|Rowan Atkinson (Mr. Bean)|Rowan Atkinson
+1|Jim Carrey|Jim Carrey
+1|Adam Sandler|Adam Sandler
+1|Kevin Hart|Kevin Hart
+1|Vin Diesel|Vin Diesel
+1|Jason Statham|Jason Statham
+1|Morgan Freeman|Morgan Freeman
+1|Samuel L. Jackson|Samuel L. Jackson
+1|Denzel Washington|Denzel Washington
+1|Angelina Jolie|Angelina Jolie
+1|Jennifer Aniston|Jennifer Aniston
+1|Nicki Minaj|Nicki Minaj
+1|Cardi B|Cardi B
+2|Doja Cat|Doja Cat
+2|Olivia Rodrigo|Olivia Rodrigo
+2|Sabrina Carpenter|Sabrina Carpenter
+2|Pedro Pascal|Pedro Pascal
+2|Cillian Murphy|Cillian Murphy
+1|Henry Cavill|Henry Cavill
+2|Tom Hardy|Tom Hardy
+2|Anne Hathaway|Anne Hathaway
+1|Hugh Jackman|Hugh Jackman
+1|Zac Efron|Zac Efron
+2|Pharrell Williams|Pharrell Williams
+2|Jay-Z|Jay-Z
+2|Rami Malek|Rami Malek
+3|Mena Massoud|Mena Massoud
+3|Ramy Youssef|Ramy Youssef
+1|Khaby Lame|Khaby Lame
+1|IShowSpeed|IShowSpeed
+1|KSI|KSI
+1|Logan Paul|Logan Paul
+2|Jake Paul|Jake Paul
+1|Barack Obama|Barack Obama
+1|King Charles|Charles III
+1|Tom Hanks|Tom Hanks
+2|Meryl Streep|Meryl Streep
+2|Julia Roberts|Julia Roberts
+2|Nicole Kidman|Nicole Kidman
+2|Sandra Bullock|Sandra Bullock
+2|Emma Stone|Emma Stone
+2|Jennifer Lawrence|Jennifer Lawrence
+1|Chris Evans|Chris Evans (actor)
+2|Chris Pratt|Chris Pratt
+2|Mark Ruffalo|Mark Ruffalo
+2|Benedict Cumberbatch|Benedict Cumberbatch
+2|Tom Hiddleston|Tom Hiddleston
+2|Florence Pugh|Florence Pugh
+2|Sydney Sweeney|Sydney Sweeney
+2|Jenna Ortega|Jenna Ortega
+2|Millie Bobby Brown|Millie Bobby Brown
+2|Austin Butler|Austin Butler
+2|Jacob Elordi|Jacob Elordi
+3|Glen Powell|Glen Powell
+2|Andrew Garfield|Andrew Garfield
+2|Robert Pattinson|Robert Pattinson
+2|Kristen Stewart|Kristen Stewart
+2|Matt Damon|Matt Damon
+2|Ben Affleck|Ben Affleck
+2|George Clooney|George Clooney
+2|Al Pacino|Al Pacino
+2|Robert De Niro|Robert De Niro
+2|Christian Bale|Christian Bale
+2|Joaquin Phoenix|Joaquin Phoenix
+2|Ana de Armas|Ana de Armas
+3|Anya Taylor-Joy|Anya Taylor-Joy
+3|Emily Blunt|Emily Blunt
+2|Natalie Portman|Natalie Portman
+3|Viola Davis|Viola Davis
+2|Halle Berry|Halle Berry
+2|Eddie Murphy|Eddie Murphy
+2|Jamie Foxx|Jamie Foxx
+2|Idris Elba|Idris Elba
+2|Michael B. Jordan|Michael B. Jordan
+2|Chadwick Boseman|Chadwick Boseman
+2|Dev Patel|Dev Patel
+2|Steve Carell|Steve Carell
+2|Jack Black|Jack Black
+2|Channing Tatum|Channing Tatum
+2|Mark Wahlberg|Mark Wahlberg
+1|Sylvester Stallone|Sylvester Stallone
+1|Arnold Schwarzenegger|Arnold Schwarzenegger
+2|Liam Neeson|Liam Neeson
+2|Nicolas Cage|Nicolas Cage
+2|Harrison Ford|Harrison Ford
+2|Daniel Craig|Daniel Craig
+3|Michelle Yeoh|Michelle Yeoh
+3|Lupita Nyong'o|Lupita Nyong'o
+2|Justin Timberlake|Justin Timberlake
+1|Katy Perry|Katy Perry
+1|Miley Cyrus|Miley Cyrus
+2|Shawn Mendes|Shawn Mendes
+2|Camila Cabello|Camila Cabello
+3|Charlie Puth|Charlie Puth
+2|Chris Martin (Coldplay)|Chris Martin
+3|Sia|Sia (musician)
+3|Lana Del Rey|Lana Del Rey
+2|SZA|SZA
+2|Kendrick Lamar|Kendrick Lamar
+3|J. Cole|J. Cole
+2|Future|Future (rapper)
+2|21 Savage|21 Savage
+2|50 Cent|50 Cent
+3|Dr. Dre|Dr. Dre
+3|Ice Spice|Ice Spice
+2|Megan Thee Stallion|Megan Thee Stallion
+3|Khalid|Khalid (singer)
+2|Calvin Harris|Calvin Harris
+2|David Guetta|David Guetta
+2|Marshmello|Marshmello
+1|DJ Khaled|DJ Khaled
+1|Pitbull|Pitbull (rapper)
+2|Daddy Yankee|Daddy Yankee
+3|J Balvin|J Balvin
+3|Karol G|Karol G
+3|Rosalía|Rosalía
+2|Enrique Iglesias|Enrique Iglesias
+3|Ricky Martin|Ricky Martin
+1|Michael Jackson|Michael Jackson
+2|Freddie Mercury|Freddie Mercury
+2|Madonna|Madonna
+2|Britney Spears|Britney Spears
+3|Christina Aguilera|Christina Aguilera
+2|Mariah Carey|Mariah Carey
+3|Whitney Houston|Whitney Houston
+2|Celine Dion|Celine Dion
+3|Alicia Keys|Alicia Keys
+2|Usher|Usher (musician)
+2|Akon|Akon
+2|Wiz Khalifa|Wiz Khalifa
+2|Central Cee|Central Cee
+3|Stormzy|Stormzy
+3|Burna Boy|Burna Boy
+3|Wizkid|Wizkid
+3|Tyla|Tyla (singer)
+2|Lil Nas X|Lil Nas X
+3|Charli XCX|Charli XCX
+1|Jungkook (BTS)|Jungkook
+2|V (BTS)|V (singer)
+2|Jimin (BTS)|Jimin (singer)
+3|Suga (BTS)|Suga (rapper)
+3|RM (BTS)|RM (rapper)
+3|Jin (BTS)|Jin (singer)
+3|J-Hope (BTS)|J-Hope
+1|Lisa (Blackpink)|Lisa (rapper)
+2|Jennie (Blackpink)|Jennie (singer)
+2|Rosé (Blackpink)|Rosé (singer)
+3|Jisoo (Blackpink)|Jisoo
+3|G-Dragon|G-Dragon
+2|Psy|Psy
+2|Aamir Khan|Aamir Khan
+2|Ranveer Singh|Ranveer Singh
+2|Deepika Padukone|Deepika Padukone
+2|Alia Bhatt|Alia Bhatt
+2|Ranbir Kapoor|Ranbir Kapoor
+2|Hrithik Roshan|Hrithik Roshan
+2|Akshay Kumar|Akshay Kumar
+2|Amitabh Bachchan|Amitabh Bachchan
+2|Katrina Kaif|Katrina Kaif
+3|Kareena Kapoor|Kareena Kapoor
+2|Aishwarya Rai|Aishwarya Rai Bachchan
+3|Prabhas|Prabhas
+2|Allu Arjun|Allu Arjun
+2|Rajinikanth|Rajinikanth
+3|Diljit Dosanjh|Diljit Dosanjh
+3|A. R. Rahman|A. R. Rahman
+2|Arijit Singh|Arijit Singh
+3|Fawad Khan|Fawad Khan
+3|Atif Aslam|Atif Aslam
+3|Mahira Khan|Mahira Khan
+1|Steph Curry|Stephen Curry
+2|Kevin Durant|Kevin Durant
+2|Giannis Antetokounmpo|Giannis Antetokounmpo
+3|Luka Dončić|Luka Dončić
+1|Shaquille O'Neal|Shaquille O'Neal
+1|Kobe Bryant|Kobe Bryant
+3|Victor Wembanyama|Victor Wembanyama
+1|Max Verstappen|Max Verstappen
+2|Charles Leclerc|Charles Leclerc
+2|Lando Norris|Lando Norris
+2|Fernando Alonso|Fernando Alonso
+2|Michael Schumacher|Michael Schumacher
+1|Roger Federer|Roger Federer
+1|Rafael Nadal|Rafael Nadal
+1|Novak Djokovic|Novak Djokovic
+2|Carlos Alcaraz|Carlos Alcaraz
+3|Jannik Sinner|Jannik Sinner
+3|Coco Gauff|Coco Gauff
+3|Naomi Osaka|Naomi Osaka
+1|Muhammad Ali|Muhammad Ali
+3|Anthony Joshua|Anthony Joshua
+2|Tyson Fury|Tyson Fury
+3|Canelo Álvarez|Canelo Álvarez
+3|Israel Adesanya|Israel Adesanya
+3|Francis Ngannou|Francis Ngannou
+3|Islam Makhachev|Islam Makhachev
+1|Virat Kohli|Virat Kohli
+2|MS Dhoni|MS Dhoni
+3|Sachin Tendulkar|Sachin Tendulkar
+3|Rohit Sharma|Rohit Sharma
+3|Babar Azam|Babar Azam
+2|Tiger Woods|Tiger Woods
+3|Simone Biles|Simone Biles
+2|Tom Brady|Tom Brady
+3|Michael Phelps|Michael Phelps
+1|John Cena|John Cena
+2|The Undertaker|The Undertaker
+2|Roman Reigns|Roman Reigns
+2|PewDiePie|PewDiePie
+2|Kai Cenat|Kai Cenat
+2|Charli D'Amelio|Charli D'Amelio
+3|Addison Rae|Addison Rae
+1|Steve Jobs|Steve Jobs
+2|Tim Cook|Tim Cook
+3|Sundar Pichai|Sundar Pichai
+3|Jensen Huang|Jensen Huang
+3|Sam Altman|Sam Altman
+3|Warren Buffett|Warren Buffett
+3|Jack Ma|Jack Ma
+2|Jimmy Fallon|Jimmy Fallon
+2|Simon Cowell|Simon Cowell
+2|Paris Hilton|Paris Hilton
+3|Trevor Noah|Trevor Noah
+3|Dave Chappelle|Dave Chappelle
+2|Chris Rock|Chris Rock
+2|Hailey Bieber|Hailey Bieber
+3|Naomi Campbell|Naomi Campbell
+3|Cara Delevingne|Cara Delevingne
+3|David Attenborough|David Attenborough
+3|Malala Yousafzai|Malala Yousafzai
+2|Kate Middleton|Catherine, Princess of Wales
+3|Khloé Kardashian|Khloé Kardashian
+2|Kris Jenner|Kris Jenner
+3|Paul Mescal|Paul Mescal
+3|Barry Keoghan|Barry Keoghan
+3|Chappell Roan|Chappell Roan
+3|Benson Boone|Benson Boone
+3|Tate McRae|Tate McRae
+2|Shohei Ohtani|Shohei Ohtani
+3|Travis Kelce|Travis Kelce
+3|Patrick Mahomes|Patrick Mahomes
+3|Oscar Piastri|Oscar Piastri
+2|Lee Min-ho|Lee Min-ho
+3|Lee Jung-jae (Squid Game)|Lee Jung-jae
+2|Prince William|William, Prince of Wales
+2|Will Ferrell|Will Ferrell
+2|Jake Gyllenhaal|Jake Gyllenhaal
+2|Keira Knightley|Keira Knightley
+2|Orlando Bloom|Orlando Bloom
+2|Kate Winslet|Kate Winslet
+2|Cate Blanchett|Cate Blanchett
+2|Charlize Theron|Charlize Theron
+2|Reese Witherspoon|Reese Witherspoon
+2|Cameron Diaz|Cameron Diaz
+2|Gwyneth Paltrow|Gwyneth Paltrow
+2|Jessica Alba|Jessica Alba
+2|Megan Fox|Megan Fox
+2|Mila Kunis|Mila Kunis
+2|Ashton Kutcher|Ashton Kutcher
+1|Bradley Cooper|Bradley Cooper
+1|Matthew McConaughey|Matthew McConaughey
+2|Owen Wilson|Owen Wilson
+2|Seth Rogen|Seth Rogen
+2|Jonah Hill|Jonah Hill
+2|Paul Rudd|Paul Rudd
+2|Jeff Goldblum|Jeff Goldblum
+3|Jim Parsons|Jim Parsons
+2|Jennifer Coolidge|Jennifer Coolidge
+2|Melissa McCarthy|Melissa McCarthy
+3|Rebel Wilson|Rebel Wilson
+3|Tina Fey|Tina Fey
+2|Ellen DeGeneres|Ellen DeGeneres
+2|Jimmy Kimmel|Jimmy Kimmel
+3|Conan O'Brien|Conan O'Brien
+2|James Corden|James Corden
+3|Stephen Colbert|Stephen Colbert
+2|Ricky Gervais|Ricky Gervais
+2|Sacha Baron Cohen|Sacha Baron Cohen
+3|Kevin Bacon|Kevin Bacon
+2|Kevin Costner|Kevin Costner
+2|Bruce Willis|Bruce Willis
+2|Mel Gibson|Mel Gibson
+2|Russell Crowe|Russell Crowe
+2|Anthony Hopkins|Anthony Hopkins
+3|Gary Oldman|Gary Oldman
+3|Ralph Fiennes|Ralph Fiennes
+2|Michael Caine|Michael Caine
+2|Ian McKellen|Ian McKellen
+2|Patrick Stewart|Patrick Stewart
+2|Helen Mirren|Helen Mirren
+3|Judi Dench|Judi Dench
+3|Emma Thompson|Emma Thompson
+2|Hugh Grant|Hugh Grant
+3|Colin Firth|Colin Firth
+2|Jude Law|Jude Law
+2|Ewan McGregor|Ewan McGregor
+3|James McAvoy|James McAvoy
+3|Michael Fassbender|Michael Fassbender
+2|Eddie Redmayne|Eddie Redmayne
+3|Martin Freeman|Martin Freeman
+3|Andrew Scott|Andrew Scott
+3|Daniel Kaluuya|Daniel Kaluuya
+3|John Boyega|John Boyega
+3|Saoirse Ronan|Saoirse Ronan
+3|Carey Mulligan|Carey Mulligan
+2|Rachel McAdams|Rachel McAdams
+3|Chris Pine|Chris Pine
+3|Oscar Isaac|Oscar Isaac
+2|Adam Driver|Adam Driver
+3|Daisy Ridley|Daisy Ridley
+2|Mark Hamill|Mark Hamill
+3|Viggo Mortensen|Viggo Mortensen
+2|Elijah Wood|Elijah Wood
+2|Kit Harington|Kit Harington
+1|Emilia Clarke|Emilia Clarke
+2|Peter Dinklage|Peter Dinklage
+2|Sophie Turner|Sophie Turner
+3|Maisie Williams|Maisie Williams
+2|Bryan Cranston|Bryan Cranston
+3|Aaron Paul|Aaron Paul
+3|Bob Odenkirk|Bob Odenkirk
+3|Jon Hamm|Jon Hamm
+2|Danny DeVito|Danny DeVito
+3|Charlie Sheen|Charlie Sheen
+2|Jennifer Garner|Jennifer Garner
+3|Hilary Swank|Hilary Swank
+2|Zoë Kravitz|Zoë Kravitz
+2|Lenny Kravitz|Lenny Kravitz
+3|Tessa Thompson|Tessa Thompson
+3|Octavia Spencer|Octavia Spencer
+3|Taraji P. Henson|Taraji P. Henson
+3|Tiffany Haddish|Tiffany Haddish
+2|Ice Cube|Ice Cube
+3|Jada Pinkett Smith|Jada Pinkett Smith
+2|Jaden Smith|Jaden Smith
+3|Willow Smith|Willow Smith
+3|Queen Latifah|Queen Latifah
+2|Whoopi Goldberg|Whoopi Goldberg
+3|Chris Tucker|Chris Tucker
+2|Jet Li|Jet Li
+3|Donnie Yen|Donnie Yen
+1|Bruce Lee|Bruce Lee
+3|Zhang Ziyi|Zhang Ziyi
+3|Ken Watanabe|Ken Watanabe
+3|Song Kang-ho|Song Kang-ho
+3|Ma Dong-seok|Ma Dong-seok
+3|Hyun Bin|Hyun Bin
+3|Lee Byung-hun|Lee Byung-hun
+2|IU|IU (singer)
+3|Gong Yoo|Gong Yoo
+2|Penélope Cruz|Penélope Cruz
+3|Javier Bardem|Javier Bardem
+2|Antonio Banderas|Antonio Banderas
+2|Salma Hayek|Salma Hayek
+1|Sofía Vergara|Sofía Vergara
+3|Eva Mendes|Eva Mendes
+3|Diego Luna|Diego Luna
+2|Monica Bellucci|Monica Bellucci
+2|Audrey Hepburn|Audrey Hepburn
+1|Marilyn Monroe|Marilyn Monroe
+1|Elvis Presley|Elvis Presley
+1|Charlie Chaplin|Charlie Chaplin
+1|Albert Einstein|Albert Einstein
+2|Marlon Brando|Marlon Brando
+3|James Dean|James Dean
+2|Clint Eastwood|Clint Eastwood
+2|Jack Nicholson|Jack Nicholson
+3|Dustin Hoffman|Dustin Hoffman
+2|Robin Williams|Robin Williams
+2|Heath Ledger|Heath Ledger
+2|Paul Walker|Paul Walker
+2|Matthew Perry|Matthew Perry
+2|Courteney Cox|Courteney Cox
+3|Lisa Kudrow|Lisa Kudrow
+3|Matt LeBlanc|Matt LeBlanc
+3|David Schwimmer|David Schwimmer
+3|Sarah Jessica Parker|Sarah Jessica Parker
+2|Blake Lively|Blake Lively
+3|Penn Badgley|Penn Badgley
+2|Demi Lovato|Demi Lovato
+2|Nick Jonas|Nick Jonas
+3|Joe Jonas|Joe Jonas
+3|Vanessa Hudgens|Vanessa Hudgens
+3|Hilary Duff|Hilary Duff
+3|Lindsay Lohan|Lindsay Lohan
+3|Amanda Seyfried|Amanda Seyfried
+3|Lily Collins|Lily Collins
+3|Noah Centineo|Noah Centineo
+3|Finn Wolfhard|Finn Wolfhard
+3|Sadie Sink|Sadie Sink
+3|Winona Ryder|Winona Ryder
+3|David Harbour|David Harbour
+3|Jason Bateman|Jason Bateman
+2|Lewis Capaldi|Lewis Capaldi
+2|Sam Smith|Sam Smith
+3|Ellie Goulding|Ellie Goulding
+2|Rita Ora|Rita Ora
+3|Jessie J|Jessie J
+2|Zayn Malik|Zayn Malik
+3|Niall Horan|Niall Horan
+3|Louis Tomlinson|Louis Tomlinson
+3|Robbie Williams|Robbie Williams
+1|Elton John|Elton John
+2|Paul McCartney|Paul McCartney
+2|Mick Jagger|Mick Jagger
+3|Bono|Bono
+3|Sting|Sting (musician)
+1|Bob Marley|Bob Marley
+2|Stevie Wonder|Stevie Wonder
+2|Prince|Prince (musician)
+2|David Bowie|David Bowie
+2|John Lennon|John Lennon
+3|Kurt Cobain|Kurt Cobain
+3|Ozzy Osbourne|Ozzy Osbourne
+2|Dolly Parton|Dolly Parton
+3|Shania Twain|Shania Twain
+3|Morgan Wallen|Morgan Wallen
+3|Zach Bryan|Zach Bryan
+3|Hozier|Hozier
+3|Gracie Abrams|Gracie Abrams
+2|Lizzo|Lizzo
+3|Halsey|Halsey
+3|Lorde|Lorde
+3|Raye|Raye (singer)
+3|Dave|Dave (rapper)
+3|Skepta|Skepta
+1|Kanye West|Kanye West
+2|Lil Wayne|Lil Wayne
+3|Nas|Nas
+3|Busta Rhymes|Busta Rhymes
+3|Lil Uzi Vert|Lil Uzi Vert
+3|Playboi Carti|Playboi Carti
+2|Tyler, the Creator|Tyler, the Creator
+2|Donald Glover|Donald Glover
+3|Frank Ocean|Frank Ocean
+2|Chris Brown|Chris Brown
+3|Ne-Yo|Ne-Yo
+2|John Legend|John Legend
+3|Mary J. Blige|Mary J. Blige
+3|Janet Jackson|Janet Jackson
+3|Jennifer Hudson|Jennifer Hudson
+3|Missy Elliott|Missy Elliott
+2|Rema|Rema (singer)
+3|Davido|Davido
+3|Tems|Tems
+3|Asake|Asake
+3|Black Coffee|Black Coffee (DJ)
+3|Peso Pluma|Peso Pluma
+2|Anitta|Anitta (singer)
+2|Maluma|Maluma
+3|Ozuna|Ozuna
+3|Feid|Feid
+3|Becky G|Becky G
+3|Juanes|Juanes
+2|Luis Fonsi|Luis Fonsi
+3|Marc Anthony|Marc Anthony
+3|Gloria Estefan|Gloria Estefan
+2|Andrea Bocelli|Andrea Bocelli
+3|Stromae|Stromae
+3|Aya Nakamura|Aya Nakamura
+3|Gims|Gims (rapper)
+2|Avicii|Avicii
+3|Kygo|Kygo
+3|Martin Garrix|Martin Garrix
+3|Tiësto|Tiësto
+3|Alan Walker|Alan Walker (music producer)
+3|Skrillex|Skrillex
+3|Diplo|Diplo
+3|Steve Aoki|Steve Aoki
+3|Jackson Wang|Jackson Wang
+2|Michelle Obama|Michelle Obama
+1|Donald Trump|Donald Trump
+2|Joe Biden|Joe Biden
+2|Emmanuel Macron|Emmanuel Macron
+2|Narendra Modi|Narendra Modi
+2|Volodymyr Zelenskyy|Volodymyr Zelenskyy
+2|Pope Francis|Pope Francis
+2|Pope Leo XIV|Pope Leo XIV
+1|Elizabeth II|Elizabeth II
+2|Prince Harry, Duke of Sussex|Prince Harry, Duke of Sussex
+2|Meghan, Duchess of Sussex|Meghan, Duchess of Sussex
+3|Greta Thunberg|Greta Thunberg
+3|Neil deGrasse Tyson|Neil deGrasse Tyson
+2|Stephen Hawking|Stephen Hawking
+2|Conor McGregor|Conor McGregor
+1|Mike Tyson|Mike Tyson
+2|Floyd Mayweather Jr.|Floyd Mayweather Jr.
+3|Ronda Rousey|Ronda Rousey
+3|Jon Jones|Jon Jones
+3|Alex Pereira|Alex Pereira
+3|Oleksandr Usyk|Oleksandr Usyk
+3|Manny Pacquiao|Manny Pacquiao
+3|Kyrie Irving|Kyrie Irving
+3|James Harden|James Harden
+3|Anthony Edwards|Anthony Edwards (basketball)
+3|Nikola Jokić|Nikola Jokić
+3|Jayson Tatum|Jayson Tatum
+3|Dennis Rodman|Dennis Rodman
+2|Magic Johnson|Magic Johnson
+3|Kareem Abdul-Jabbar|Kareem Abdul-Jabbar
+3|Maria Sharapova|Maria Sharapova
+3|Venus Williams|Venus Williams
+3|Andy Murray|Andy Murray
+3|Iga Świątek|Iga Świątek
+3|Aryna Sabalenka|Aryna Sabalenka
+2|Ayrton Senna|Ayrton Senna
+3|Sebastian Vettel|Sebastian Vettel
+3|George Russell|George Russell (racing driver)
+3|Carlos Sainz Jr.|Carlos Sainz Jr.
+3|Daniel Ricciardo|Daniel Ricciardo
+3|Mo Farah|Mo Farah
+3|Noah Lyles|Noah Lyles
+3|Wasim Akram|Wasim Akram
+3|Shahid Afridi|Shahid Afridi
+3|Shoaib Akhtar|Shoaib Akhtar
+3|Jasprit Bumrah|Jasprit Bumrah
+3|Rory McIlroy|Rory McIlroy
+3|Tony Hawk|Tony Hawk
+2|Hulk Hogan|Hulk Hogan
+2|Stone Cold Steve Austin|Stone Cold Steve Austin
+3|Randy Orton|Randy Orton
+3|Brock Lesnar|Brock Lesnar
+3|Rey Mysterio|Rey Mysterio
+3|Cody Rhodes|Cody Rhodes
+3|Markiplier|Markiplier
+3|Ninja|Ninja (gamer)
+3|Pokimane|Pokimane
+3|Emma Chamberlain|Emma Chamberlain
+3|James Charles|James Charles
+3|Mark Rober|Mark Rober
+3|Casey Neistat|Casey Neistat
+2|Salt Bae|Salt Bae
+2|Jamie Oliver|Jamie Oliver
+3|Martha Stewart|Martha Stewart
+3|Guy Fieri|Guy Fieri
+3|Anthony Bourdain|Anthony Bourdain
+2|Bear Grylls|Bear Grylls
+2|Steve Irwin|Steve Irwin
+2|Piers Morgan|Piers Morgan
+2|Joe Rogan|Joe Rogan
+3|Kate Moss|Kate Moss
+3|Tyra Banks|Tyra Banks
+3|Heidi Klum|Heidi Klum
+3|Adriana Lima|Adriana Lima
+3|Gisele Bündchen|Gisele Bündchen
+3|Irina Shayk|Irina Shayk
+3|Winnie Harlow|Winnie Harlow
+2|Gal Gadot|Gal Gadot
+2|Zoe Saldaña|Zoe Saldaña
+2|Dakota Johnson|Dakota Johnson
+3|Kirsten Dunst|Kirsten Dunst
+2|Tobey Maguire|Tobey Maguire

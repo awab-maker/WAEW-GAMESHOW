@@ -118,7 +118,7 @@ WAEW_DATA.trivia = `
 2| Which tennis Grand Slam is played on grass? :: Wimbledon
 2| Which club's home stadium is Anfield? :: Liverpool
 1| Which club's home stadium is Old Trafford? :: Manchester United
-3| How many squares are on a chessboard? :: 64
+3| How many small squares are on a chessboard? :: 64 (8 × 8)
 3| Which chess piece can only move diagonally? :: The bishop
 2| Which boxer was known as "The Greatest"? :: Muhammad Ali
 2| Which national football team is nicknamed "Les Bleus"? :: France

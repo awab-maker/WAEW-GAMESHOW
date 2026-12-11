@@ -1,0 +1,446 @@
+1|Japan|Sushi|Sushi
+1|Japan|Ramen|Ramen
+2|Japan|Okonomiyaki|Okonomiyaki
+1|Italy|Neapolitan pizza|Neapolitan pizza
+1|Italy|Lasagna|Lasagna
+1|Italy|Risotto|Risotto
+1|Spain|Paella|Paella
+1|Spain|Churro|Churros
+1|Mexico|Taco|Tacos
+3|Mexico|Chiles en nogada|Chiles en nogada
+1|France|Croissant|Croissant
+1|France|Ratatouille|Ratatouille
+1|France|Crêpe|Crêpes
+1|Thailand|Pad thai|Pad thai
+1|Thailand|Tom yum|Tom yum
+1|Vietnam|Phở|Phở
+2|Vietnam|Bánh mì|Bánh mì
+1|South Korea|Kimchi|Kimchi
+1|South Korea|Bibimbap|Bibimbap
+2|Canada|Poutine|Poutine
+1|United Kingdom|Fish and chips|Fish and chips
+1|United Kingdom|Full breakfast|Full English breakfast
+2|Scotland|Haggis|Haggis
+2|Poland|Pierogi|Pierogi
+2|Hungary|Goulash|Goulash
+2|Greece|Moussaka|Moussaka
+1|Greece|Souvlaki|Souvlaki
+2|Brazil|Feijoada|Feijoada
+2|Brazil|Pão de queijo|Pão de queijo
+2|Peru|Ceviche|Ceviche
+2|Argentina|Asado|Asado
+3|South Africa|Bobotie|Bobotie
+2|Ethiopia|Injera|Injera
+2|Morocco|Tajine|Tagine
+1|Egypt|Koshary|Koshari
+1|Egypt|Ful medames|Ful medames
+1|Jordan|Mansaf|Mansaf
+1|Saudi Arabia|Kabsa|Kabsa
+1|United Arab Emirates|Luqaimat|Luqaimat
+1|Lebanon|Kibbeh|Kibbeh
+1|Lebanon|Tabbouleh|Tabbouleh
+1|Yemen|Mandi (food)|Mandi
+2|Georgia|Khachapuri|Khachapuri
+1|India|Butter chicken|Butter chicken
+1|India|Masala dosa|Masala dosa
+2|Pakistan|Nihari|Nihari
+1|Turkey|Döner kebab|Döner kebab
+1|Turkey|Iskender kebap|İskender kebap
+1|China|Peking duck|Peking duck
+2|China|Xiaolongbao|Xiaolongbao
+1|Indonesia|Nasi goreng|Nasi goreng
+2|Indonesia|Rendang|Rendang
+2|Malaysia|Nasi lemak|Nasi lemak
+2|Singapore|Hainanese chicken rice|Hainanese chicken rice
+2|Philippines|Philippine adobo|Adobo
+1|United States|Hamburger|Hamburger
+2|United States|Clam chowder|Clam chowder
+1|Austria|Wiener schnitzel|Wiener schnitzel
+1|Germany|Bratwurst|Bratwurst
+1|Switzerland|Cheese fondue|Cheese fondue
+2|Switzerland|Rösti|Rösti
+2|Netherlands|Stroopwafel|Stroopwafel
+1|Belgium|Belgian waffle|Belgian waffle
+3|Denmark|Smørrebrød|Smørrebrød
+1|Portugal|Pastel de nata|Pastel de nata
+2|Ireland|Irish stew|Irish stew
+2|Russia|Pelmeni|Pelmeni
+2|Russia|Beef Stroganoff|Beef Stroganoff
+3|Colombia|Bandeja paisa|Bandeja paisa
+2|Venezuela / Colombia|Arepa|Arepa
+2|Jamaica|Jerk (cooking)|Jerk chicken
+2|Australia|Lamington|Lamington
+2|Nigeria / Ghana|Jollof rice|Jollof rice
+3|Kenya|Ugali|Ugali
+3|El Salvador|Pupusa|Pupusa
+3|Costa Rica / Nicaragua|Gallo pinto|Gallo pinto
+1|Japan|Tempura|Tempura
+1|Japan|Takoyaki|Takoyaki
+2|Japan|Tonkatsu|Tonkatsu
+1|Japan|Mochi|Mochi
+1|Japan|Udon|Udon
+1|Japan|Onigiri|Onigiri
+1|Italy|Carbonara|Carbonara
+1|Italy|Tiramisu|Tiramisu
+1|Italy|Gelato|Gelato
+2|Italy|Arancini|Arancini
+1|Italy|Cannoli|Cannoli
+2|Italy|Ossobuco|Ossobuco
+1|Italy|Focaccia|Focaccia
+1|Italy|Bruschetta|Bruschetta
+2|Italy|Cacio e pepe|Cacio e pepe
+1|Italy|Ravioli|Ravioli
+2|Spain|Gazpacho|Gazpacho
+2|Spain|Spanish omelette|Tortilla de patatas
+2|Spain|Patatas bravas|Patatas bravas
+2|Spain|Crema catalana|Crema catalana
+3|Spain|Fabada asturiana|Fabada asturiana
+1|Mexico|Quesadilla|Quesadilla
+1|Mexico|Enchilada|Enchiladas
+1|Mexico|Guacamole|Guacamole
+1|Mexico|Burrito|Burrito
+2|Mexico|Tamale|Tamales
+3|Mexico|Pozole|Pozole
+2|Mexico|Mole (sauce)|Mole
+1|France|Macaron|Macarons
+2|France|Quiche|Quiche
+2|France|Bouillabaisse|Bouillabaisse
+2|France|Coq au vin|Coq au vin
+1|France|Crème brûlée|Crème brûlée
+2|France|Beef bourguignon|Boeuf bourguignon
+1|France|Croque monsieur|Croque monsieur
+1|France|Baguette|Baguette
+2|France|Tarte Tatin|Tarte Tatin
+3|France|Cassoulet|Cassoulet
+1|Thailand|Green curry|Green curry
+2|Thailand|Massaman curry|Massaman curry
+1|Thailand|Mango sticky rice|Mango sticky rice
+2|Vietnam|Gỏi cuốn|Gỏi cuốn (summer rolls)
+2|Vietnam|Bún chả|Bún chả
+2|Vietnam|Bánh xèo|Bánh xèo
+1|South Korea|Bulgogi|Bulgogi
+1|South Korea|Tteokbokki|Tteokbokki
+1|South Korea|Korean fried chicken|Korean fried chicken
+2|South Korea|Japchae|Japchae
+2|South Korea|Samgyeopsal|Samgyeopsal
+3|South Korea|Naengmyeon|Naengmyeon
+1|United Kingdom|Shepherd's pie|Shepherd's pie
+1|United Kingdom|Sunday roast|Sunday roast
+2|United Kingdom|Beef Wellington|Beef Wellington
+2|United Kingdom|Cornish pasty|Cornish pasty
+2|United Kingdom|Yorkshire pudding|Yorkshire pudding
+3|Wales|Welsh rarebit|Welsh rarebit
+3|Poland|Bigos|Bigos
+3|Poland|Żurek|Żurek
+2|Hungary|Lángos|Lángos
+2|Hungary|Kürtőskalács|Kürtőskalács (chimney cake)
+3|Hungary|Chicken paprikash|Chicken paprikash
+1|Greece|Gyros|Gyros
+2|Greece|Spanakopita|Spanakopita
+1|Greece|Greek salad|Greek salad
+2|Greece|Pastitsio|Pastitsio
+2|Brazil|Brigadeiro|Brigadeiro
+2|Brazil|Coxinha|Coxinha
+1|Brazil|Açaí na tigela|Açaí bowl
+1|Brazil|Picanha|Picanha
+2|Peru|Lomo saltado|Lomo saltado
+3|Peru|Pollo a la brasa|Pollo a la brasa
+2|Argentina|Chimichurri|Chimichurri
+2|Argentina|Choripán|Choripán
+2|South Africa|Biltong|Biltong
+3|South Africa|Bunny chow|Bunny chow
+3|South Africa|Boerewors|Boerewors
+3|Ethiopia|Kitfo|Kitfo
+2|Morocco|Pastilla|Pastilla
+2|Morocco|Harira|Harira
+2|Morocco|Msemen|Msemen
+1|Egypt|Umm Ali|Umm Ali
+2|Palestine|Musakhan|Musakhan
+1|United Arab Emirates|Balaleet|Balaleet
+1|Lebanon|Manakish|Manakish
+1|Lebanon|Fattoush|Fattoush
+2|Syria|Muhammara|Muhammara
+2|Iraq|Masgouf|Masgouf
+2|Iran|Chelow kabab|Chelow kabab
+2|Iran|Ghormeh sabzi|Ghormeh sabzi
+2|Iran|Tahdig|Tahdig
+2|Iran|Fesenjān|Fesenjan
+2|Yemen|Saltah|Saltah
+3|Georgia|Khinkali|Khinkali
+3|Georgia|Churchkhela|Churchkhela
+1|India|Panipuri|Pani puri
+1|India|Vada pav|Vada pav
+2|India|Rogan josh|Rogan josh
+1|India|Chole bhature|Chole bhature
+1|India|Idli|Idli
+1|India|Tandoori chicken|Tandoori chicken
+1|India|Biryani|Biryani
+2|India|Dhokla|Dhokla
+2|Pakistan|Chapli kebab|Chapli kebab
+2|Pakistan|Sajji|Sajji
+2|Turkey|Menemen (food)|Menemen
+1|Turkey|Turkish delight|Turkish delight
+1|Turkey|Kumpir|Kumpir
+1|Turkey|Simit|Simit
+1|Turkey|Lahmacun|Lahmacun
+2|China|Kung Pao chicken|Kung Pao chicken
+2|China|Mapo tofu|Mapo tofu
+2|China|Jiaozi|Jiaozi (dumplings)
+1|China|Dim sum|Dim sum
+2|China|Dan dan noodles|Dan dan noodles
+3|Indonesia|Gado-gado|Gado-gado
+3|Indonesia|Tempeh|Tempeh
+2|Malaysia|Roti canai|Roti canai
+3|Malaysia|Nasi kandar|Nasi kandar
+2|Singapore|Chilli crab|Chilli crab
+3|Singapore|Kaya toast|Kaya toast
+3|Philippines|Sinigang|Sinigang
+2|Philippines|Halo-halo|Halo-halo
+3|Philippines|Sisig|Sisig
+1|United States|Buffalo wing|Buffalo wings
+1|United States|Hot dog|Hot dog
+2|United States|Cheesesteak|Philly cheesesteak
+2|United States|Gumbo|Gumbo
+1|United States|Corn dog|Corn dog
+1|United States|Chicago-style pizza|Chicago deep-dish pizza
+2|Austria|Sachertorte|Sachertorte
+2|Austria|Kaiserschmarrn|Kaiserschmarrn
+2|Germany|Currywurst|Currywurst
+3|Germany|Sauerbraten|Sauerbraten
+1|Germany|Black Forest gateau|Black Forest cake
+3|Switzerland|Zürcher Geschnetzeltes|Zürcher Geschnetzeltes
+3|Netherlands|Poffertjes|Poffertjes
+2|Netherlands|Bitterballen|Bitterballen
+3|Netherlands|Stamppot|Stamppot
+3|Belgium|Carbonade flamande|Carbonade flamande
+2|Sweden|Surströmming|Surströmming
+3|Sweden|Smörgåstårta|Smörgåstårta
+3|Norway|Fårikål|Fårikål
+3|Norway|Brunost|Brunost (brown cheese)
+3|Finland|Karelian pasty|Karelian pasty
+3|Denmark|Æbleskiver|Æbleskiver
+2|Portugal|Bacalhau|Bacalhau
+3|Portugal|Francesinha|Francesinha
+3|Portugal|Caldo verde|Caldo verde
+3|Ireland|Colcannon|Colcannon
+3|Ireland|Boxty|Boxty
+2|Ukraine|Borscht|Borscht
+2|Russia|Olivier salad|Olivier salad
+3|Venezuela|Pabellón criollo|Pabellón criollo
+3|Jamaica|Ackee and saltfish|Ackee and saltfish
+3|Trinidad and Tobago|Doubles (food)|Doubles
+2|Australia|Vegemite|Vegemite
+3|Australia|Fairy bread|Fairy bread
+3|New Zealand|Hāngī|Hāngī
+3|Nigeria|Suya|Suya
+3|Ghana|Waakye|Waakye
+3|Senegal|Thieboudienne|Thieboudienne
+3|Tunisia|Brik|Brik
+3|Kenya|Nyama choma|Nyama choma
+3|Mongolia|Buuz|Buuz
+3|Kazakhstan|Beshbarmak|Beshbarmak
+2|Afghanistan|Kabuli palaw|Kabuli palaw
+2|Nepal|Momo (food)|Momo
+3|Sri Lanka|Kottu|Kottu
+3|Czech Republic|Svíčková|Svíčková
+3|Romania|Mici|Mici
+3|Serbia|Pljeskavica|Pljeskavica
+2|Bosnia and Herzegovina|Ćevapi|Ćevapi
+3|Bulgaria|Shopska salad|Shopska salad
+3|Canada|Butter tart|Butter tart
+3|Canada|Nanaimo bar|Nanaimo bar
+3|Iceland|Skyr|Skyr
+3|Bolivia|Salteña|Salteña
+3|Uruguay|Chivito (sandwich)|Chivito
+1|Levant (Lebanon / Syria)|Shawarma|Shawarma
+1|Levant (Lebanon / Syria)|Hummus|Hummus
+1|Egypt / Levant|Falafel|Falafel
+2|Palestine / Levant|Knafeh|Knafeh
+2|Turkey|Baklava|Baklava
+2|Tunisia|Shakshouka|Shakshouka
+2|Morocco / Algeria / Tunisia|Couscous|Couscous
+3|Saudi Arabia / Yemen|Mutabbaq|Mutabbaq
+3|Kuwait / UAE / Bahrain|Machboos|Machboos
+3|UAE / Gulf|Harees|Harees
+3|Saudi Arabia|Jareesh|Jareesh
+3|Palestine / Jordan|Maqluba|Maqluba
+2|Egypt|Molokhia|Molokhia
+3|Egypt|Mahshi|Mahshi
+3|Egypt|Fattah|Fattah
+3|Lebanon / Syria|Sfiha|Sfiha
+3|Lebanon|Shish taouk|Shish taouk
+3|Iraq|Kleicha|Kleicha
+3|Turkey|Dolma|Dolma
+2|Turkey|Adana kebabı|Adana kebabı
+3|Turkey|Pide|Pide
+3|Turkey / Central Asia|Manti (food)|Manti
+3|Turkey|Börek|Börek
+3|Turkey|Ayran|Ayran
+3|Iran|Ash reshteh|Ash reshteh
+3|Iran|Zereshk polo|Zereshk polo
+3|Iran|Kuku sabzi|Kuku sabzi
+2|Italy|Pesto|Pesto
+2|Italy|Gnocchi|Gnocchi
+2|Italy|Panna cotta|Panna cotta
+3|Italy|Polenta|Polenta
+3|Italy|Panettone|Panettone
+3|Italy|Saltimbocca|Saltimbocca
+3|Italy|Vitello tonnato|Vitello tonnato
+3|Spain|Jamón ibérico|Jamón ibérico
+3|Spain|Pulpo a la gallega|Pulpo a la gallega
+3|Spain|Croquetas|Croquetas
+3|Spain|Salmorejo|Salmorejo
+2|France|Escargot|Escargot
+2|France|Éclair|Éclair
+3|France|Soufflé|Soufflé
+3|France|Crêpe Suzette|Crêpe Suzette
+3|France|Pot-au-feu|Pot-au-feu
+3|France|Tartiflette|Tartiflette
+3|France|Madeleine (cake)|Madeleine
+2|Belgium / France|Steak frites|Steak frites
+2|Belgium|Moules-frites|Moules-frites
+3|Netherlands / Belgium|Speculaas|Speculaas
+3|Netherlands|Haring (herring)|Haring
+2|Germany|Pretzel|Pretzel
+3|Germany|Spätzle|Spätzle
+3|Germany / Austria|Knödel|Knödel
+2|Austria|Apfelstrudel|Apfelstrudel
+3|Switzerland|Raclette|Raclette
+2|Sweden|Swedish meatballs|Swedish meatballs
+2|Sweden|Cinnamon roll|Cinnamon roll
+3|Sweden / Norway|Gravlax|Gravlax
+3|Norway|Lutefisk|Lutefisk
+3|Denmark|Danish pastry|Danish pastry
+2|United Kingdom|Scone|Scone
+2|United Kingdom|Bangers and mash|Bangers and mash
+3|United Kingdom|Toad in the hole|Toad in the hole
+3|United Kingdom|Eton mess|Eton mess
+3|United Kingdom|Scotch egg|Scotch egg
+3|Ireland|Soda bread|Soda bread
+3|Poland|Kielbasa|Kielbasa
+3|Czech Republic|Trdelník|Trdelník
+3|Balkans (Bosnia)|Burek|Burek
+3|Balkans|Sarma (food)|Sarma
+3|Greece|Tzatziki|Tzatziki
+3|Greece|Loukoumades|Loukoumades
+3|Greece|Dolmades|Dolmades
+2|Russia|Blini|Blini
+3|Russia / Central Asia|Shashlik|Shashlik
+3|Uzbekistan|Plov|Plov
+3|Ukraine|Varenyky|Varenyky
+3|Ukraine|Chicken Kiev|Chicken Kiev
+1|China|Hot pot|Hot pot
+1|China|Fried rice|Fried rice
+2|China|Char siu|Char siu
+2|China|Spring roll|Spring roll
+2|China|Wonton|Wonton
+3|China|Zongzi|Zongzi
+3|China|Mooncake|Mooncake
+3|China|Lanzhou beef noodles|Lanzhou beef noodles
+3|Taiwan|Bubble tea|Bubble tea
+3|Taiwan|Beef noodle soup|Beef noodle soup
+3|Taiwan|Gua bao|Gua bao
+1|Japan|Sashimi|Sashimi
+2|Japan|Yakitori|Yakitori
+2|Japan|Gyoza|Gyoza
+3|Japan|Katsu curry|Katsu curry
+3|Japan|Dorayaki|Dorayaki
+3|Japan|Miso soup|Miso soup
+3|Japan|Taiyaki|Taiyaki
+3|Japan|Wagyu|Wagyu
+2|South Korea|Korean barbecue|Korean barbecue
+3|South Korea|Kimbap|Kimbap
+3|South Korea|Sundubu-jjigae|Sundubu-jjigae
+3|South Korea|Bingsu|Bingsu
+3|South Korea|Hotteok|Hotteok
+2|Indonesia / Malaysia|Satay|Satay
+3|Malaysia / Singapore|Laksa|Laksa
+3|Malaysia / Singapore|Bak kut teh|Bak kut teh
+3|Philippines|Lumpia|Lumpia
+3|Philippines|Lechon|Lechon
+3|Philippines|Balut|Balut
+2|Thailand|Som tam|Som tam
+3|Thailand|Khao soi|Khao soi
+3|Thailand|Pad kra pao|Pad kra pao
+3|Vietnam|Cao lầu|Cao lầu
+3|Cambodia|Amok trey|Amok trey
+3|Myanmar|Mohinga|Mohinga
+1|India|Samosa|Samosa
+1|India|Naan|Naan
+2|India|Paneer tikka|Paneer tikka
+2|India|Dal makhani|Dal makhani
+2|India|Gulab jamun|Gulab jamun
+2|United Kingdom (British-Indian)|Chicken tikka masala|Chicken tikka masala
+3|India|Pav bhaji|Pav bhaji
+3|India|Jalebi|Jalebi
+3|India|Lassi|Lassi
+3|Pakistan / India|Haleem|Haleem
+3|Pakistan|Halwa puri|Halwa puri
+3|Pakistan|Karahi|Karahi
+3|Sri Lanka|Hoppers (appam)|Hoppers
+1|United States|Cheeseburger|Cheeseburger
+1|United States|Apple pie|Apple pie
+1|United States|Pancake|Pancake
+2|United States|Mac and cheese|Mac and cheese
+2|United States|Barbecue ribs|Barbecue ribs
+2|United States|Bagel|Bagel
+2|United States|Cheesecake|Cheesecake
+2|United States|Donut|Donut
+2|United States|Lobster roll|Lobster roll
+3|United States|Jambalaya|Jambalaya
+3|United States|Grits|Grits
+3|United States|Biscuits and gravy|Biscuits and gravy
+3|United States|Key lime pie|Key lime pie
+2|Canada|Maple syrup|Maple syrup
+3|Canada|Tourtière|Tourtière
+1|Mexico|Nachos|Nachos
+2|Mexico|Tacos al pastor|Tacos al pastor
+2|Mexico|Elote|Elote
+3|Mexico|Chilaquiles|Chilaquiles
+3|Mexico / Latin America|Tres leches cake|Tres leches cake
+3|Mexico|Cochinita pibil|Cochinita pibil
+2|Argentina|Empanada|Empanada
+2|Argentina|Dulce de leche|Dulce de leche
+3|Argentina|Milanesa|Milanesa
+3|Argentina|Alfajor|Alfajor
+3|Argentina / Uruguay|Mate (drink)|Mate
+3|Brazil|Churrasco|Churrasco
+3|Brazil|Moqueca|Moqueca
+3|Brazil|Caipirinha|Caipirinha
+3|Peru|Anticucho|Anticucho
+3|Peru|Causa limeña|Causa limeña
+3|Colombia|Ajiaco|Ajiaco
+3|Venezuela|Cachapa|Cachapa
+3|Caribbean|Tostones|Tostones
+3|Puerto Rico|Mofongo|Mofongo
+3|Cuba|Cuban sandwich|Cuban sandwich
+3|Cuba|Ropa vieja|Ropa vieja
+3|New Zealand / Australia|Pavlova|Pavlova
+3|Australia|Meat pie|Meat pie
+3|Australia|Tim Tam|Tim Tam
+2|South Africa|Chakalaka|Chakalaka
+3|South Africa|Malva pudding|Malva pudding
+3|West Africa (Ghana / Nigeria)|Fufu|Fufu
+3|Nigeria|Egusi soup|Egusi soup
+3|Nigeria|Puff-puff|Puff-puff
+3|Ghana|Kelewele|Kelewele
+3|Ethiopia|Doro wat|Doro wat
+3|Kenya / Tanzania|Mandazi|Mandazi
+3|East Africa (Kenya / Tanzania)|Pilau|Pilau
+3|Uganda|Rolex (food)|Rolex
+3|Senegal / Mali|Mafé|Mafé
+3|Senegal|Thiakry|Thiakry
+3|Morocco|Bissara|Bissara
+3|Morocco|Rfissa|Rfissa
+3|Morocco / Algeria|Mechoui|Mechoui
+3|Algeria|Chakhchoukha|Chakhchoukha
+3|Tunisia|Lablabi|Lablabi
+3|Egypt|Basbousa|Basbousa
+3|Egypt|Feteer meshaltet|Feteer meshaltet
+3|Egypt|Hawawshi|Hawawshi
+3|Egypt / Iraq|Bamia|Bamia
+3|Iraq|Quzi|Quzi
+3|Iraq|Tashreeb|Tashreeb
+3|Levant|Zaatar|Zaatar
+3|Levant|Labneh|Labneh
+3|Cyprus|Halloumi|Halloumi

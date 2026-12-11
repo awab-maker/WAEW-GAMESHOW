@@ -56,26 +56,44 @@ const parseList = k => {
 const flagRows = (k, def) => parseList(k).map(r => ({ wiki: 'Flag of ' + r[0], answer: r[0].replace(/^the /, '').replace(/ \(country\)$/, ''), lvl: r.lvl || def }));
 const peopleRows = k => parseList(k).map(r => ({ wiki: r[0], answer: r[1] || r[0], lvl: r.lvl || 2 }));
 const wikiRows = k => parseList(k).map(r => ({ wiki: r[0], answer: r[1] || r[0], sub: r[2], lvl: r.lvl || 2 }));
+// checked image library (data/images.js): [level, answer, file, extra]. When a set exists there, the game uses it instead of Wikipedia.
+const IMG = () => window.WAEW_IMG || {};
+const imgRows = set => (IMG()[set] || []).map(([lvl, answer, file, sub, tag]) => ({ wiki: file, img: file, answer, sub, lvl, tag }));
+const hasImg = set => (IMG()[set] || []).length > 0;
+const stored = (set, fallback) => hasImg(set) ? imgRows(set) : fallback();
 const LOGO_FILE = /\.svg$|logo|symbol|emblem|icon|badge|crest|wordmark|monogram|coat_of_arms/i;
 
 const FORMATS = [
-  // photo games (Wikipedia)
-  { id: 'flag', g: 'Photo games', title: 'Guess the flag', blurb: 'Flags pulled from Wikipedia. Easy, hard, states and old flags.', type: 'wiki', c: 'c1',
+  // photo games (checked images stored with the site)
+  { id: 'flag', g: 'Photo games', title: 'Guess the flag', blurb: 'Country flags, plus states, regions and old flags.', type: 'wiki', c: 'c1',
     opts: [{ key: 'set', label: 'Which flags', def: 'countries', ch: [['countries', 'Countries'], ['more', 'States & old flags'], ['all', 'Everything']] }], zoomable: true,
-    rows: o => { const c = [...flagRows('flagsEasy', 1), ...flagRows('flagsHard', 3)]; return o.set === 'more' ? wikiRows('flagsMore') : o.set === 'all' ? [...c, ...wikiRows('flagsMore')] : c; } },
+    rows: o => {
+      const c = hasImg('flags') ? imgRows('flags') : [...flagRows('flagsEasy', 1), ...flagRows('flagsHard', 3)];
+      const m = hasImg('flagsMore') ? imgRows('flagsMore') : wikiRows('flagsMore');
+      return o.set === 'more' ? m : o.set === 'all' ? [...c, ...m] : c;
+    } },
   { id: 'who', g: 'Photo games', title: 'Guess who', blurb: 'Photos of famous people. Zoom in first for a harder round.', type: 'wiki', c: 'c2', zoomable: true,
     opts: [{ key: 'cat', label: 'Who', def: 'celebs', ch: [['celebs', 'Celebrities'], ['arabStars', 'Arab stars'], ['footballers', 'Footballers'], ['all', 'Everyone']] }],
-    rows: o => o.cat === 'all' ? [...peopleRows('celebs'), ...peopleRows('arabStars'), ...peopleRows('footballers')] : peopleRows(o.cat) },
+    rows: o => { const p = k => stored(k, () => peopleRows(k)); return o.cat === 'all' ? [...p('celebs'), ...p('arabStars'), ...p('footballers')] : p(o.cat); } },
   { id: 'hair', g: 'Photo games', title: 'Guess the footballer from the hair', blurb: 'Starts zoomed on the hair, reveal zooms out to the full photo.', type: 'wiki', c: 'c0', zoomable: true, zoom: { x: .5, y: .2, z: 2.6 },
-    rows: () => peopleRows('footballers') },
+    rows: () => stored('footballers', () => peopleRows('footballers')) },
   { id: 'food', g: 'Photo games', title: 'Guess the country from the food', blurb: 'Dish photos, the country is the answer.', type: 'wiki', c: 'c3', zoomable: true,
-    rows: () => wikiRows('food') },
+    rows: () => stored('food', () => wikiRows('food')) },
   { id: 'landmark', g: 'Photo games', title: 'Guess the place', blurb: 'Famous landmarks. Say the city or country.', type: 'wiki', c: 'c1', zoomable: true,
-    rows: () => wikiRows('landmarks') },
+    rows: () => stored('landmarks', () => wikiRows('landmarks')) },
   { id: 'logo', g: 'Photo games', title: 'Guess the logo', blurb: 'Clean brand logos, no names. Zoom in to make it harder.', type: 'wiki', c: 'c4', zoomable: true, zoom: { x: .5, y: .5, z: 2.6 }, fileFilter: LOGO_FILE,
-    rows: () => wikiRows('logos') },
+    rows: () => stored('logos', () => wikiRows('logos')) },
   { id: 'club', g: 'Photo games', title: 'Guess the football club', blurb: 'Club crests, mostly the big European clubs.', type: 'wiki', c: 'c2', zoomable: true, fileFilter: LOGO_FILE,
-    rows: () => wikiRows('clubs') },
+    rows: () => stored('clubs', () => wikiRows('clubs')) },
+  // Marvel / Avengers: Doomsday
+  { id: 'marvelwho', g: 'Marvel · Doomsday', title: 'Guess the Doomsday character', blurb: 'An actor comes up. Name the character they play.', type: 'wiki', c: 'c2', zoomable: true,
+    opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
+    rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
+  { id: 'marvelfilm', g: 'Marvel · Doomsday', title: 'Guess the Marvel movie', blurb: 'A scene from a Marvel film or show. Starts zoomed in, reveal shows it all.', type: 'wiki', c: 'c3', zoomable: true, zoom: { x: .5, y: .45, z: 2.6 },
+    rows: () => imgRows('marvelfilm') },
+  { id: 'marvelquote', g: 'Marvel · Doomsday', title: 'Who said it?', blurb: 'A famous Marvel line. Name the character.', type: 'text', c: 'c1', list: 'marvelQuotes', label: 'Who said it?' },
+  { id: 'marvelemoji', g: 'Marvel · Doomsday', title: 'Emoji Marvel', blurb: 'Emoji clues for heroes, villains and films.', type: 'text', c: 'c4', list: 'marvelEmoji', emoji: true, label: 'Guess the Marvel character or film' },
+  { id: 'marveldraft', g: 'Marvel · Doomsday', title: 'Draft your Doomsday team', blurb: 'Draft heroes to beat Doctor Doom, then argue who wins.', type: 'text', c: 'c0', list: 'marvelDraft', label: 'Doomsday draft', scoring: false, timer: 60 },
   // quiz cards
   { id: 'trivia', g: 'Quiz cards', title: 'Question / torture challenge', blurb: 'Quick-fire trivia. Wrong answer = torture prop.', type: 'text', c: 'c1', list: 'trivia', label: 'Question' },
   { id: 'tf', g: 'Quiz cards', title: 'True or false', blurb: 'Surprising facts and myths.', type: 'text', c: 'c3', list: 'trueFalse', label: 'True or false?' },
@@ -143,7 +161,7 @@ function renderStage(root, st, url) {
   root.className = 'stage t' + (st.theme || 0) + (st.phase === 'ready' ? ' ready' : '') + (st.phase === 'revealed' ? ' revealed' : '') + (st.playing ? ' playing' : '');
   if (root.dataset.scene !== scene) {
     root.dataset.scene = scene; root.dataset.award = st.award ? st.award.ts : ''; root.dataset.flash = st.flashTs || '';
-    let h = `<div class="brand">WAEW.</div>`;
+    let h = '';
     if (st.phase === 'intro') {
       h += `<div class="st-title"><span class="sticker red kick">${esc(st.kicker || 'Game on')}</span><h1>${esc(st.title)}</h1>
         <div class="st-players">${st.players.map(p => `<span class="sticker">${esc(p.name)}</span>`).join('')}</div></div>`;
@@ -215,7 +233,7 @@ function mediaHTML(it, url) {
 /* ================= PLAYER SCREEN WINDOW ================= */
 if (SCREEN) {
   document.body.className = 'screen';
-  document.title = 'WAEW — Player screen';
+  document.title = 'Game Show — Player screen';
   const root = document.createElement('div'); root.className = 'stage';
   document.getElementById('app').replaceWith(root);
   const urls = new Map();
@@ -275,8 +293,7 @@ function pushStage() {
     const keys = [st.item?.mediaKey, st.item?.revealKey, ...st.players.map(p => p.photoId)].filter(Boolean);
     for (const k of keys) if (!sentToScreen.has(k)) {
       const m = G.media.get(k);
-      if (m) media[k] = m.blob || m.url;
-      sentToScreen.add(k);
+      if (m) { media[k] = m.blob || m.url; sentToScreen.add(k); }
     }
     try { screenWin.postMessage({ t: 'state', st, media }, '*'); } catch (e) { console.warn(e); }
   }
@@ -296,18 +313,15 @@ function log(type, text) {
   const e = { t: Date.now(), type, text, round: G.phase === 'intro' ? 0 : G.idx + 1 };
   G.events.push(e); return e;
 }
-// all times are VIDEO time: 0:00 = "Camera rolling" tap (or, if never tapped, the moment Start was pressed)
-const baseTime = () => G.marks.camera ?? G.startedAt;
+// all times count from the moment Start was pressed (0:00)
+const baseTime = () => G.startedAt;
 function vidTime(t) { const s = Math.round((t - baseTime()) / 1000), a = Math.abs(s); return (s < 0 ? '-' : '') + Math.floor(a / 60) + ':' + pad(a % 60); }
 
 function beep() {
-  try { const c = audioCtx(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 1000; g.gain.value = .25; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) { }
+  try { const c = audioCtx(); c.resume(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 1000; g.gain.value = .25; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) { }
 }
-function markCamera() {
-  G.marks.camera = Date.now(); G.flashTs = G.marks.camera; beep();
-  log('camera', 'Camera rolling (sync flash + beep)'); pushStage(); renderGame();
-}
-function markGame() { G.marks.game = Date.now(); log('start', 'Game started'); renderGame(); }
+// browsers keep sound off until the page is clicked once; the full screen click does it
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { try { if (!SCREEN) audioCtx().resume(); } catch (e) { } }, { once: true, capture: true }));
 function marker() { log('mark', 'Marker'); toast('Marker added'); renderGame(); }
 
 function stopAudio() { if (playingSrc) { try { playingSrc.stop(); } catch (e) { } playingSrc = null; } }
@@ -326,7 +340,7 @@ function mainAction() {
   if (!G) return;
   const now = Date.now(); if (now - (G.lastMain || 0) < 450) return; G.lastMain = now; // ignore double taps
   const it = G.items[G.idx];
-  if (G.phase === 'intro') { if (!G.marks.game) markGame(); G.idx = 0; G.phase = G.roundCards ? 'ready' : 'shown'; if (G.phase === 'shown') onShow(); }
+  if (G.phase === 'intro') { G.idx = 0; G.phase = G.roundCards ? 'ready' : 'shown'; if (G.phase === 'shown') onShow(); }
   else if (G.phase === 'ready') { G.phase = 'shown'; onShow(); }
   else if (G.phase === 'shown' && hasAnswer(it)) { reveal(); return; }
   else if (G.phase === 'shown') { G.phase = 'revealed'; G.lastMain = 0; return mainAction(); } // cards with no answer: straight to the next one
@@ -360,6 +374,7 @@ function award(i) {
 }
 function wrong(i) { const p = G.players[i]; if (!p) return; log('wrong', `${p.name} answered wrong`); toast(`${p.name}: wrong answer logged`); renderGame(); }
 function undo() {
+  if (G.phase === 'end') return toast('The game is over, so scores are locked');
   const e = [...G.events].reverse().find(x => x.type === 'award' && !x.undone); if (!e) return toast('Nothing to undo');
   e.undone = true; const p = G.players[e.pi]; const name = p ? p.name : '?';
   if (p) p.score -= G.points; const it = G.items.find(x => x.got && x.got.includes(e.pi) && G.items.indexOf(x) === e.round - 1);
@@ -369,6 +384,7 @@ function undo() {
 function skip() {
   if (!(G.phase === 'ready' || G.phase === 'shown')) return;
   stopAudio(); const it = G.items[G.idx];
+  if (G.timer) { G.timer.endsAt = null; G.timer.left = G.timer.dur; G.timer.done = false; }
   if (G.spares.length) { const s = G.spares.shift(); G.items[G.idx] = s; log('skip', `Skipped "${it.answer || it.text}", swapped in a new one`); G.phase = 'ready'; if (!G.roundCards) { G.phase = 'shown'; onShow(); } }
   else { log('skip', `Skipped "${it.answer || it.text}"`); G.items.splice(G.idx, 1); if (G.idx >= G.items.length) return finish(); G.phase = G.roundCards ? 'ready' : 'shown'; if (G.phase === 'shown') onShow(); }
   pushStage(); renderGame();
@@ -379,13 +395,14 @@ async function finish() {
   log('end', G.players.length ? 'Game over — ' + G.players.map(p => `${p.name} ${p.score}`).join(', ') : 'Game over');
   pushStage(); renderGame();
   try {
+    const g = G;
     const zip = await buildExport();
-    G.zip = zip;
-    const rec = { id: G.id, date: G.startedAt, title: G.title, players: G.players.map(p => ({ name: p.name, score: p.score })), zip, name: G.zipName };
-    await DB.put('sessions', G.id, rec);
-    download(zip, G.zipName); G.saved = true;
-    renderGame(); toast('Zip downloaded, and saved in History.');
-  } catch (e) { console.error(e); toast('Export failed: ' + e.message); }
+    g.zip = zip;
+    const rec = { id: g.id, date: g.startedAt, title: g.title, players: g.players.map(p => ({ name: p.name, score: p.score })), zip, name: g.zipName };
+    await DB.put('sessions', g.id, rec);
+    download(zip, g.zipName); g.saved = true;
+    if (G === g) renderGame(); toast('Zip downloaded, and saved in History.');
+  } catch (e) { console.error(e); toast('Export failed: ' + e.message); if (G) { G.saved = true; renderGame(); } }
 }
 
 /* ---------- loading a game ---------- */
@@ -452,11 +469,12 @@ async function startGame() {
   const withPlayers = scoring(fmt) || su.keepScore;
   const players = withPlayers ? su.players.map((p, i) => ({ ...p, score: 0, color: p.color || PCOLORS[i % PCOLORS.length] })) : [];
   if (withPlayers && !players.length) return toast('Add at least one player');
+  LAST_PLAYERS = su.players.filter(p => !p.guest).map(p => p.id); DB.put('kv', 'lastPlayers', LAST_PLAYERS).catch(() => { });
   G = {
     id: uid(), title: su.title, kicker: su.kicker, fmtId: fmt.id || su.packId, items: [], spares: [], idx: -1, phase: 'loading',
-    players, events: [], marks: { camera: null, game: null }, points: +su.points || 1, autoReveal: su.autoReveal, roundCards: su.roundCards,
+    players, events: [], points: +su.points || 1, autoReveal: su.autoReveal, roundCards: su.roundCards,
     noScore: !withPlayers, timer: su.timer ? { dur: su.timer * 1000, left: su.timer * 1000, endsAt: null, done: false } : null,
-    usedKey: fmt.type === 'pack' ? 'pack:' + su.packId : fmt.list || fmt.id + ':' + JSON.stringify(su.o || {}), lastMain: 0, media: new Map(), startedAt: Date.now(), loadMsg: 'Getting things ready…', loadPct: 0,
+    usedKey: fmt.type === 'pack' ? 'pack:' + su.packId : fmt.list || 'img:' + fmt.id, lastMain: 0, media: new Map(), startedAt: Date.now(), loadMsg: 'Getting things ready…', loadPct: 0,
   };
   for (const p of players) if (p.photoId) { const b = await DB.get('blobs', p.photoId); if (b) G.media.set(p.photoId, { blob: b, url: urlForBlob(p.photoId, b) }); }
   S.view = 'game'; S.console = false; render();
@@ -467,14 +485,14 @@ async function startGame() {
       items = (await pickLevel(G.usedKey, parseList(fmt.list), want + spares, r => r[0], su.o.diff)).map(r => ({ kind: 'text', text: r[0], answer: r[1] || '', label: fmt.label, emoji: fmt.emoji, ukey: r[0], lvl: r.lvl }));
     } else if (fmt.type === 'wiki') {
       const rows = await pickLevel(G.usedKey, fmt.rows(su.o), Math.ceil(want * (fmt.fileFilter ? 2.2 : 1.6)) + spares + 6, r => r.wiki, su.o.diff);
-      G.loadMsg = 'Finding photos on Wikipedia…'; renderGame();
-      const thumbs = await wikiThumbs(rows.map(r => r.wiki), fmt.fileFilter);
+      G.loadMsg = 'Getting the photos…'; renderGame();
+      const thumbs = rows.length && rows.every(r => r.img) ? new Map(rows.map(r => [r.wiki, r.img])) : await wikiThumbs(rows.map(r => r.wiki), fmt.fileFilter);
       let n = 0;
       for (const r of rows) {
         if (items.length >= want + spares) break;
         const src = thumbs.get(r.wiki); if (!src) continue;
         G.loadMsg = `Downloading photo ${items.length + 1} of ${want}…`; G.loadPct = Math.min(1, items.length / want); renderGame();
-        const m = await grab(src); const key = 'w' + (n++);
+        const m = await grab(src); const key = 'w' + G.id + '_' + (n++);
         G.media.set(key, { ...m, name: r.answer });
         items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, lvl: r.lvl, crop: su.zoom ? defaultCrop(fmt, su.zoomLevel) : null });
       }
@@ -554,7 +572,6 @@ async function scorePNG() {
       x.font = `${Math.round(rowH * .45)}px "Bowlby One", Impact, sans-serif`; x.textAlign = 'left'; x.fillText(p.name, 500, y + rowH * .58);
       x.textAlign = 'right'; x.fillText(String(p.score), 1420, y + rowH * .58); x.textAlign = 'center';
     });
-    x.fillStyle = '#161616'; x.font = '60px "Bowlby One", Impact, sans-serif'; x.fillText('WAEW.', W / 2, H - 60);
   });
 }
 const extOf = t => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' }[t] || 'bin');
@@ -582,7 +599,7 @@ async function buildExport() {
   await add('timeline.png', await timelinePNG());
   return WAEWZip.makeZip(files.map(f => ({ ...f, name: folder + '/' + f.name })));
 }
-const EV_STYLE = { camera: ['CAMERA', '#161616', '#f3c33b'], start: ['START', '#2456b1', '#fff9ec'], show: ['ON SCREEN', '#e3692f', '#161616'], reveal: ['REVEAL', '#f3c33b', '#161616'],
+const EV_STYLE = { show: ['ON SCREEN', '#e3692f', '#161616'], reveal: ['REVEAL', '#f3c33b', '#161616'],
   award: ['POINT', '#1c8c7a', '#fff9ec'], wrong: ['WRONG', '#c1262f', '#fff9ec'], skip: ['SKIPPED', '#888', '#fff9ec'], mark: ['MARKER', '#f7d6de', '#161616'],
   timer: ["TIME'S UP", '#c1262f', '#fff9ec'], replay: ['REPLAY', '#9cc3ff', '#161616'], end: ['END', '#161616', '#f3c33b'] };
 async function timelinePNG() {
@@ -595,9 +612,8 @@ async function timelinePNG() {
   x.fillStyle = '#161616'; x.font = '84px "Bowlby One", Impact, sans-serif'; x.textAlign = 'left'; x.fillText(G.title.slice(0, 26), 60, 120);
   x.font = '700 30px Montserrat, sans-serif';
   x.fillText(new Date(G.startedAt).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (G.players.length ? '   ·   ' + G.players.map(p => `${p.name} ${p.score}`).join('  ·  ') : ''), 60, 175);
-  x.font = '800 26px Montserrat, sans-serif'; x.fillStyle = G.marks.camera ? '#161616' : '#c1262f';
-  x.fillText(G.marks.camera ? 'TIMES = VIDEO TIME.  0:00 = "Camera rolling" (the screen flashed white + beep on that frame).' : 'No "Camera rolling" tap, so 0:00 = when Start was pressed. Line it up with the start of your clip.', 60, 225);
-  x.textAlign = 'right'; x.font = '60px "Bowlby One", Impact, sans-serif'; x.fillStyle = '#161616'; x.fillText('WAEW.', W - 60, 120); x.textAlign = 'left';
+  x.font = '800 26px Montserrat, sans-serif'; x.fillStyle = '#161616';
+  x.fillText('Times count from when Start was pressed (0:00).', 60, 225);
   evs.forEach((e, i) => {
     const y = top + i * rowH; const [tag, bg, fg] = EV_STYLE[e.type];
     if (i % 2) { x.fillStyle = '#f6ecd6'; x.fillRect(0, y, W, rowH); }
@@ -625,8 +641,7 @@ function openAdminModal() {
 }
 function topBar() {
   const t = (v, l) => `<button data-act="nav" data-v="${v}" class="${S.view === v ? 'on' : ''}">${l}</button>`;
-  return `<header class="top"><div class="logo" data-act="nav" data-v="home" title="Home">WA<br>EW</div>
-    <nav class="nav">${t('home', 'Games')}${t('players', 'Players')}${t('library', 'Library')}${t('history', 'History')}</nav><span class="grow"></span>
+  return `<header class="top"><nav class="nav">${t('home', 'Games')}${t('players', 'Players')}${t('library', 'Library')}${t('history', 'History')}</nav><span class="grow"></span>
     <button class="btn sm ${S.admin ? 'y' : 'w'}" data-act="admin">${S.admin ? 'Admin on · lock' : 'Admin'}</button>
     ${linkButton()}
     ${G && G.phase !== 'end' && S.view !== 'game' ? `<button class="btn" data-act="nav" data-v="game">Back to game</button>` : ''}</header>`;
@@ -674,23 +689,24 @@ function setupView() {
   const zoomOK = f.zoomable || (f.type === 'pack' && su.packMode !== 'audio');
   return `<section class="hero" style="padding-bottom:16px"><span class="pill">Game setup</span><h1>${esc(su.title)}</h1></section>
   <div class="setup"><div class="card opts">
-    <label class="f">Title on screen<input type="text" data-bind="title" value="${esc(su.title)}"></label>
     <div><b>How many items</b>${seg('count', [[5, '5'], [8, '8'], [10, '10'], [15, '15'], [20, '20']], su.count)}</div>
     ${fmtOpts(f).map(o => `<div><b>${esc(o.label)}</b>${seg('o.' + o.key, o.ch, su.o[o.key])}</div>`).join('')}
     ${f.type === 'text' ? `<div><b>Countdown timer</b> <span class="muted">starts when each card is shown</span>${seg('timer', [[0, 'Off'], [30, '30s'], [45, '45s'], [60, '1 min'], [90, '1:30'], [120, '2 min']], su.timer)}</div>` : ''}
-    ${!scoring(f) ? `<div><b>Keep score?</b> <span class="muted">off = no players, just the cards</span>${seg('keepScore', [[0, 'No'], [1, 'Yes']], su.keepScore ? 1 : 0)}</div>` : ''}
-    ${withPlayers(su) ? `<div><b>Points per correct answer</b>${seg('points', [[1, '1'], [2, '2'], [5, '5'], [10, '10']], su.points)}</div>` : ''}
+    <button class="btn w sm moreopts" data-act="moreopts">${su.more ? 'Hide extra options ▲' : 'More options ▼'}</button>
+    ${su.more ? `<label class="f">Title on screen<input type="text" data-bind="title" value="${esc(su.title)}"></label>` : ''}
+    ${su.more && !scoring(f) ? `<div><b>Keep score?</b> <span class="muted">off = no players, just the cards</span>${seg('keepScore', [[0, 'No'], [1, 'Yes']], su.keepScore ? 1 : 0)}</div>` : ''}
+    ${su.more && withPlayers(su) ? `<div><b>Points per correct answer</b>${seg('points', [[1, '1'], [2, '2'], [5, '5'], [10, '10']], su.points)}</div>` : ''}
     ${zoomOK ? `<div><b>Start zoomed in</b> <span class="muted">reveal zooms out. On your phone you can move and resize the zoom box, or turn it off, for each photo before it goes on screen.</span>${seg('zoom', [[0, 'Off'], [1, 'On']], su.zoom ? 1 : 0)}
       ${su.zoom ? seg('zoomLevel', [[1.8, 'A bit'], [2.6, 'Close'], [4, 'Very close']], su.zoomLevel) : ''}</div>` : ''}
-    <div><b>Round cards</b> <span class="muted">"Round 3" screen between items, while you read the answer</span>${seg('roundCards', [[1, 'On'], [0, 'Off']], su.roundCards ? 1 : 0)}</div>
-    ${withPlayers(su) ? `<div><b>Tapping a player also reveals the answer</b>${seg('autoReveal', [[1, 'Yes'], [0, 'No']], su.autoReveal ? 1 : 0)}</div>` : ''}
+    ${su.more ? `<div><b>Round cards</b> <span class="muted">"Round 3" screen between items, while you read the answer</span>${seg('roundCards', [[1, 'On'], [0, 'Off']], su.roundCards ? 1 : 0)}</div>` : ''}
+    ${su.more && withPlayers(su) ? `<div><b>Tapping a player also reveals the answer</b>${seg('autoReveal', [[1, 'Yes'], [0, 'No']], su.autoReveal ? 1 : 0)}</div>` : ''}
   </div>
   <div class="card opts">${withPlayers(su) ? `<b>Who's playing? <span class="muted">(tap in seat order, left to right — keys 1–9)</span></b>
     <div class="row">${S.players.map(p => `<button class="chip ${chosen.has(p.id) ? 'on' : ''}" data-act="toggleP" data-id="${esc(p.id)}">${avHTML(p, URLS.get(p.photoId), 'avatar')}${esc(p.name)}${chosen.has(p.id) ? `<span class="n">${su.players.findIndex(x => x.id === p.id) + 1}</span>` : ''}</button>`).join('') || '<span class="muted">No saved players yet.</span>'}</div>
     <form class="row" data-form="guest"><input type="text" name="g" placeholder="Add a guest name" style="flex:1"><button class="btn sm" type="submit">Add guest</button></form>
-    ${su.players.filter(p => p.guest).length ? `<div class="row">${su.players.filter(p => p.guest).map(p => `<button class="chip on" data-act="dropGuest" data-id="${esc(p.id)}">${esc(p.name)} <span class="n">${su.players.indexOf(p) + 1}</span> ✕</button>`).join('')}</div>` : ''}` : '<b>No players needed</b><p class="muted">Just the cards and the timer. Turn on "Keep score" if you want winners.</p>'}
+    ${su.players.filter(p => p.guest).length ? `<div class="row">${su.players.filter(p => p.guest).map(p => `<button class="chip on" data-act="dropGuest" data-id="${esc(p.id)}">${esc(p.name)} <span class="n">${su.players.indexOf(p) + 1}</span> ✕</button>`).join('')}</div>` : ''}` : '<b>No players needed</b><p class="muted">Just the cards and the timer. Want winners? Open "More options" and turn on "Keep score".</p>'}
     <button class="btn y big" data-act="start">Start the game</button>
-    <p class="muted">${f.type === 'wiki' ? 'Needs internet: photos come from Wikipedia when you press start.' : ''}</p></div></div>`;
+  </div></div>`;
 }
 function libraryView() {
   return `<section class="hero"><span class="pill">The library</span><h1>Your packs</h1><p>Packs are your own photos and audio clips: baby photos, Dubai close-ups, car sounds, songs and so on.</p></section>
@@ -774,7 +790,7 @@ function renderGame() {
   if (G.phase === 'loading' || G.phase === 'error') {
     app.dataset.mode = 'load';
     app.innerHTML = topBar() + `<main class="wrap"><section class="hero"><span class="pill">${G.phase === 'error' ? 'Problem' : 'Loading'}</span><h1>${esc(G.title)}</h1><p>${esc(G.loadMsg)}</p></section>
-      ${G.phase === 'loading' ? `<div class="progress" style="max-width:600px;margin:0 auto"><i style="width:${Math.round(G.loadPct * 100)}%"></i></div>` : `<p style="text-align:center"><button class="btn" data-act="nav" data-v="home">Back</button></p>`}</main>`;
+      ${G.phase === 'loading' ? `<div class="progress" style="max-width:600px;margin:0 auto"><i style="width:${Math.round(G.loadPct * 100)}%"></i></div>` : `<p style="text-align:center"><button class="btn" data-act="errback">Back</button></p>`}</main>`;
     syncRemote(); return;
   }
   const mode = S.console ? 'console' : 'show';
@@ -782,7 +798,7 @@ function renderGame() {
     app.dataset.mode = mode;
     app.innerHTML = mode === 'console'
       ? topBar() + `<div class="game"><div><div class="stagebox"><div id="stage" class="stage"></div></div><div class="awardbar" id="awardbar"></div>
-      <p class="keys" style="margin-top:12px"><kbd>Space</kbd> next step · <kbd>1</kbd>–<kbd>9</kbd> point to player · <kbd>U</kbd> undo · <kbd>R</kbd> replay audio · <kbd>S</kbd> skip · <kbd>M</kbd> marker · <kbd>C</kbd> camera mark · <kbd>F</kbd> full screen · <kbd>H</kbd> hide controls</p></div>
+      <p class="keys" style="margin-top:12px"><kbd>Space</kbd> next step · <kbd>1</kbd>–<kbd>9</kbd> point to player · <kbd>U</kbd> undo · <kbd>R</kbd> replay audio · <kbd>S</kbd> skip · <kbd>M</kbd> marker · <kbd>F</kbd> full screen · <kbd>H</kbd> hide controls</p></div>
       <aside class="host" id="host"></aside></div>`
       : `<div class="show" id="show"><div class="stagebox"><div id="stage" class="stage"></div></div><div class="showbar" id="showbar"></div></div>`;
     pushStage();
@@ -796,7 +812,7 @@ function fillShowbar() {
   const needSound = G.items.some(i => i.kind === 'audio') && (!actx || actx.state !== 'running');
   bar.innerHTML = `<div class="sb-left">${n ? `<span class="sb-ok"><span class="r-dot connected"></span>Phone remote connected</span>` : `<button class="btn y sm" data-act="linkmodal">Connect your phone · PIN ${esc(PIN)}</button>`}
       ${needSound ? '<span class="sb-warn">Click this screen once so the sound can play</span>' : ''}</div>
-    ${G.phase === 'intro' && !document.fullscreenElement ? '<span class="sb-warn">Click the screen to go full screen. Nothing is shown until you press "Show" on the phone.</span>' : ''}
+    ${G.phase === 'intro' && !document.fullscreenElement ? '<span class="sb-warn">Click the screen to go full screen. Nothing moves on until you press Start on the phone.</span>' : ''}
     ${G.phase === 'end' ? `<div class="sb-mid"><button class="btn y sm" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip again</button><button class="btn w sm" data-act="again">Play again</button><button class="btn w sm" data-act="nav" data-v="home">New game</button></div>`
       : `<span class="sb-keys"><kbd>Space</kbd> next · <kbd>1</kbd>–<kbd>9</kbd> point · <kbd>U</kbd> undo · <kbd>F</kbd> full screen</span>`}
     <div class="sb-right"><button class="btn w sm" data-act="console">Host controls here</button><button class="btn w sm" data-act="fs">Full screen</button>${G.phase === 'end' ? '' : '<button class="btn r sm" data-act="exitgame">Exit</button>'}</div>`;
@@ -817,8 +833,6 @@ function fillConsole() {
   const peekIt = zoomTarget();
   const recent = G.events.slice(-40).reverse();
   $('#host').innerHTML = `
-    <div class="marks"><button class="mark ${G.marks.camera ? 'set' : ''}" data-act="cam">Camera rolling<span>${G.marks.camera ? 'Video 0:00 · tap to re-mark' : 'Tap when you hit record (screen flashes)'}</span></button>
-      <button class="mark ${G.marks.game ? 'set' : ''}" data-act="gamemark">Game started<span>${G.marks.game ? 'At ' + vidTime(G.marks.game) + ' of the video' : 'Tap when you actually begin'}</span></button></div>
     ${G.phase === 'end' ? `<div class="card"><h2 style="font-size:28px">Game over</h2><p>${G.zip ? 'Zip downloaded and saved to History.' : 'Building your export…'}</p>
       <div class="row"><button class="btn y" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip</button><button class="btn w" data-act="again">Play again</button><button class="btn w" data-act="nav" data-v="home">New game</button></div></div>` : `
     <div class="answer"><small>${G.phase === 'intro' ? 'First up' : G.phase === 'revealed' ? 'Up next' : 'Answer · round ' + (G.idx + 1) + ' of ' + G.items.length}</small>
@@ -832,7 +846,7 @@ function fillConsole() {
     ${G.timer ? `<div class="row"><b>Timer</b><button class="btn b sm" data-act="timer" data-sub="toggle">${G.timer.endsAt ? 'Pause' : 'Start'}</button><button class="btn w sm" data-act="timer" data-sub="plus">+15s</button><button class="btn w sm" data-act="timer" data-sub="reset">Reset</button></div>` : ''}
     <div class="row"><button class="btn b sm" data-act="console">Hide controls</button><button class="btn b sm" data-act="screen">Open player screen</button><button class="btn b sm" data-act="fs">Full-screen stage</button>
       <button class="btn r sm" data-act="endnow">End game now</button></div>`}
-    <div class="card"><b>Timeline</b> <span class="muted">${G.marks.camera ? 'video time, 0:00 = camera rolling' : 'time since Start (tap Camera rolling to sync with the video)'}</span>
+    <div class="card"><b>Timeline</b> <span class="muted">time since Start</span>
       <div class="log">${recent.map(e => `<div><time>${vidTime(e.t)}</time><span>${e.undone ? '<s>' : ''}${esc(e.text)}${e.undone ? '</s>' : ''}</span></div>`).join('') || '<p class="muted">Nothing yet.</p>'}</div></div>`;
 }
 
@@ -906,7 +920,7 @@ function phoneGame() {
     answer: ans ? (ans.answer || ans.text) : 'That was the last one', sub: ans ? ans.sub || '' : '', question: ans && ans.kind === 'text' && ans.answer ? ans.text : '',
     zoom: zt ? { thumbKey: zt.mediaKey, crop: zt.crop, live: zt === it && G.phase === 'shown' } : null,
     players: G.players.map(p => ({ name: p.name, color: p.color, score: p.score, av: p.photoId })),
-    marks: { camera: G.marks.camera ? 'Video 0:00' : '', game: G.marks.game ? 'at ' + vidTime(G.marks.game) : '' }, elapsed: Date.now() - baseTime(), camSet: !!G.marks.camera,
+    elapsed: Date.now() - baseTime(),
     canSkip: G.phase === 'ready' || G.phase === 'shown', canReplay: !!(it && it.kind === 'audio' && G.phase !== 'intro' && G.phase !== 'end'),
     timer: timerView(), hasTimer: !!G.timer,
     recent: G.events.slice(-4).reverse().map(e => ({ time: vidTime(e.t), text: (e.undone ? '(undone) ' : '') + e.text })), saved: !!G.saved,
@@ -920,7 +934,7 @@ function remoteMsg() {
     ...base, view: 'lobby', catalog: {
       formats: FORMATS.map(f => ({ id: f.id, g: f.g, title: f.title, c: f.c, opts: fmtOpts(f), zoomable: !!f.zoomable, scoring: scoring(f), timer: f.timer || 0, text: f.type === 'text' })),
       packs: S.packs.map(p => ({ id: p.id, title: p.title, mode: p.mode, n: p.items.length })),
-      players: S.players.map(p => ({ id: p.id, name: p.name, color: p.color, av: p.photoId })),
+      players: S.players.map(p => ({ id: p.id, name: p.name, color: p.color, av: p.photoId })), last: LAST_PLAYERS,
     },
   };
 }
@@ -963,7 +977,7 @@ async function onRemote(m, rid) {
   }
   if (m.t !== 'cmd') return;
   const a = m.a;
-  if (a === 'exit') { if (G && !['end', 'error'].includes(G.phase)) return; stopAudio(); G = null; S.view = 'home'; render(); return; }
+  if (a === 'exit') { if (G && !['end', 'error'].includes(G.phase)) return; if (G && G.phase === 'end' && !G.saved) return; stopAudio(); G = null; S.view = 'home'; render(); return; }
   if (!G || G.phase === 'loading' || G.phase === 'error') return;
   if (S.view !== 'game') { S.view = 'game'; render(); }
   if (a === 'main') { if (G.phase !== 'end') mainAction(); }
@@ -972,15 +986,13 @@ async function onRemote(m, rid) {
   else if (a === 'undo') undo();
   else if (a === 'skip') skip();
   else if (a === 'marker') marker();
-  else if (a === 'cam') markCamera();
-  else if (a === 'gamemark') markGame();
   else if (a === 'replay') { const it = G.items[G.idx]; if (it && it.kind === 'audio' && G.phase !== 'intro') { playClip(it); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
   else if (a === 'endnow') { if (G.phase !== 'end') finish(); }
   else if (a === 'peek') setPeek(+m.x, +m.y);
   else if (a === 'crop') setCrop({ x: +m.x, y: +m.y, z: +m.z });
   else if (a === 'zoom') setCrop(m.on ? {} : null);
   else if (a === 'timer') timerCmd(m.sub);
-  else if (a === 'again') { if (G.phase === 'end') { G = null; startGame(); } }
+  else if (a === 'again') { if (G.phase === 'end') { if (!G.saved) return toast('Still saving the zip, one second…'); G = null; startGame(); } }
 }
 
 /* ================= EVENTS ================= */
@@ -995,8 +1007,8 @@ function openSetup(fmtId, packId) {
   const prevPlayers = S.setup?.players?.filter(p => !p.guest && S.players.some(x => x.id === p.id)) || [];
   S.setup = {
     fmt, packId, packMode: packId ? S.packs.find(x => x.id === packId).mode : null, title, count: 10, points: 1, autoReveal: true,
-    zoom: fmt.id === 'hair', zoomLevel: 2.6, timer: fmt.timer || 0, keepScore: false, roundCards: scoring(fmt), o: Object.fromEntries(fmtOpts(fmt).map(o => [o.key, o.def])),
-    players: prevPlayers.length ? prevPlayers : S.players.slice(0, 4).map(p => ({ ...p })),
+    zoom: fmt.id === 'hair' || fmt.id === 'marvelfilm', zoomLevel: 2.6, timer: fmt.timer || 0, keepScore: false, roundCards: scoring(fmt), o: Object.fromEntries(fmtOpts(fmt).map(o => [o.key, o.def])),
+    players: prevPlayers.length ? prevPlayers : S.players.filter(p => LAST_PLAYERS.includes(p.id)).map(p => ({ ...p })),
   };
   S.view = 'setup'; render(); scrollTo(0, 0);
 }
@@ -1011,6 +1023,8 @@ document.addEventListener('click', async e => {
   if (a === 'admin') { if (S.admin) { S.admin = false; try { sessionStorage.removeItem('waew-admin'); } catch (e) { } document.body.classList.remove('admin'); render(); toast('Admin mode off'); } else openAdminModal(); return; }
   if (a === 'nav') { stopAudio(); S.view = el.dataset.v; render(); scrollTo(0, 0); }
   else if (a === 'setup') openSetup(el.dataset.fmt, el.dataset.pack);
+  else if (a === 'errback') { G = null; S.view = 'home'; render(); }
+  else if (a === 'moreopts') { S.setup.more = !S.setup.more; render(); }
   else if (a === 'opt') {
     const k = el.dataset.k, v = el.dataset.v, su = S.setup;
     if (k.startsWith('o.')) su.o[k.slice(2)] = v;
@@ -1025,7 +1039,7 @@ document.addEventListener('click', async e => {
   }
   else if (a === 'dropGuest') { S.setup.players = S.setup.players.filter(p => p.id !== el.dataset.id); render(); }
   else if (a === 'start') { audioCtx().resume(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); startGame(); }
-  else if (a === 'delplayer') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Sure?'; return; } S.players = S.players.filter(p => p.id !== el.dataset.id); await savePlayers(); render(); }
+  else if (a === 'delplayer') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Sure?'; return; } const gone = S.players.find(p => p.id === el.dataset.id); if (gone && gone.team) { REMOVED = [...new Set([...REMOVED, gone.name.toLowerCase()])]; await DB.put('kv', 'removedTeam', REMOVED); } S.players = S.players.filter(p => p.id !== el.dataset.id); await savePlayers(); render(); }
   else if (a === 'newpack') {
     const p = { id: uid(), title: el.dataset.t, mode: el.dataset.m, items: [] };
     S.packs.push(p); await savePacks(); S.packId = p.id; S.view = 'pack'; render(); scrollTo(0, 0);
@@ -1067,8 +1081,6 @@ document.addEventListener('click', async e => {
   else if (a === 'skip') skip();
   else if (a === 'marker') marker();
   else if (a === 'replay') { const it = G.items[G.idx]; if (it && it.kind === 'audio') { playClip(it); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
-  else if (a === 'cam') markCamera();
-  else if (a === 'gamemark') markGame();
   else if (a === 'screen') openScreen();
   else if (a === 'fs') toggleFS();
   else if (a === 'console') { S.console = !S.console; renderGame(); }
@@ -1076,7 +1088,7 @@ document.addEventListener('click', async e => {
   else if (a === 'exitgame') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Tap again to leave'; return; } stopAudio(); G = null; S.view = 'home'; render(); }
   else if (a === 'endnow') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Tap again to end'; return; } finish(); }
   else if (a === 'dl') { if (G.zip) download(G.zip, G.zipName); }
-  else if (a === 'again') { const su = S.setup; G = null; S.setup = su; startGame(); }
+  else if (a === 'again') { if (G && G.phase === 'end' && !G.saved) return toast('Still saving the zip, one second…'); const su = S.setup; G = null; S.setup = su; startGame(); }
   else if (a === 'peek') { const r = el.getBoundingClientRect(); setPeek((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }
 
 });
@@ -1154,8 +1166,6 @@ document.addEventListener('keydown', e => {
   else if (k === 'u') undo();
   else if (k === 'm') marker();
   else if (k === 's') skip();
-  else if (k === 'c') markCamera();
-  else if (k === 'g') markGame();
   else if (k === 'r') { const it = G.items[G.idx]; if (it && it.kind === 'audio' && G.phase !== 'intro') { playClip(it); pushStage(); } }
   else if (k === 'f') toggleFS();
   else if (k === 'h') { S.console = !S.console; renderGame(); }
@@ -1165,13 +1175,17 @@ window.addEventListener('beforeunload', e => { if (G && G.phase !== 'end' && G.p
 
 /* ================= boot ================= */
 // The team roster (team.js) is added to the players on every laptop automatically.
+let REMOVED = [], LAST_PLAYERS = [];
 async function seedTeam() {
+  REMOVED = (await DB.get('kv', 'removedTeam')) || [];
   let changed = false;
   for (const t of (window.WAEW_TEAM || [])) {
     let p = S.players.find(x => x.name.toLowerCase() === t.name.toLowerCase());
+    if (!p && REMOVED.includes(t.name.toLowerCase())) continue;
     if (!p) { p = { id: uid(), name: t.name, color: PCOLORS[S.players.length % PCOLORS.length], team: true }; S.players.push(p); changed = true; }
     if (t.photo && !p.teamPhoto) {
-      const b = await (await fetch(t.photo)).blob(); p.photoId = 'ph_' + p.id + uid(); p.teamPhoto = true;
+      let b; try { b = await (await fetch(t.photo)).blob(); } catch (e) { continue; }
+      p.photoId = 'ph_' + p.id + uid(); p.teamPhoto = true;
       await DB.put('blobs', p.photoId, b); changed = true;
     }
   }
@@ -1187,6 +1201,7 @@ async function seedTeam() {
   try { S.admin = sessionStorage.getItem('waew-admin') === '1'; } catch (e) { }
   document.body.classList.toggle('admin', !!S.admin);
   await seedTeam();
+  LAST_PLAYERS = (await DB.get('kv', 'lastPlayers')) || [];
   for (const p of S.players) await blobURL(p.photoId);
   PIN = (await DB.get('kv', 'pin')) || String(Math.floor(100000 + Math.random() * 900000));
   await DB.put('kv', 'pin', PIN);

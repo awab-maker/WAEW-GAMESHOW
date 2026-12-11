@@ -1,0 +1,788 @@
+Image sources. Photos and flags: Wikimedia Commons (file name and licence below). Logos: Simple Icons (CC0) or Wikimedia Commons.
+Logos and crests are trademarks of their owners.
+
+img/flags/united-arab-emirates.png	File:Flag of the United Arab Emirates.svg	Public domain
+img/flags/saudi-arabia.png	File:Flag of Saudi Arabia.svg	Public domain
+img/flags/qatar.png	File:Flag of Qatar.svg	Public domain
+img/flags/kuwait.png	File:Flag of Kuwait.svg	Public domain
+img/flags/oman.png	File:Flag of Oman.svg	OGL-om 1.0
+img/flags/bahrain.png	File:Flag of Bahrain.svg	Public domain
+img/flags/egypt.png	File:Flag of Egypt.svg	Public domain
+img/flags/jordan.png	File:Flag of Jordan.svg	Public domain
+img/flags/lebanon.png	File:Flag of Lebanon.svg	Public domain
+img/flags/morocco.png	File:Flag of Morocco.svg	Public domain
+img/flags/united-states.png	File:Flag of the United States.svg	Public domain
+img/flags/united-kingdom.png	File:Flag of the United Kingdom (3-5).svg	Public domain
+img/flags/canada.png	File:Flag of Canada.svg	Public domain
+img/flags/mexico.png	File:Flag of Mexico.svg	Public domain
+img/flags/brazil.png	File:Flag of Brazil.svg	Public domain
+img/flags/argentina.png	File:Flag of Argentina.svg	Public domain
+img/flags/france.png	File:Flag of France.svg	Public domain
+img/flags/germany.png	File:Flag of Germany.svg	Public domain
+img/flags/italy.png	File:Flag of Italy.svg	Public domain
+img/flags/spain.png	File:Flag of Spain.svg	Public domain
+img/flags/portugal.png	File:Flag of Portugal.svg	Public domain
+img/flags/netherlands.png	File:Flag of the Netherlands.svg	Public domain
+img/flags/belgium.png	File:Flag of Belgium.svg	Public domain
+img/flags/switzerland.png	File:Flag of Switzerland.svg	Public domain
+img/flags/sweden.png	File:Flag of Sweden.svg	Public domain
+img/flags/norway.png	File:Flag of Norway.svg	Public domain
+img/flags/denmark.png	File:Flag of Denmark.svg	Public domain
+img/flags/ireland.png	File:Flag of Ireland.svg	Public domain
+img/flags/greece.png	File:Flag of Greece.svg	Public domain
+img/flags/turkey.png	File:Flag of Turkey.svg	Public domain
+img/flags/russia.png	File:Flag of Russia.svg	Public domain
+img/flags/ukraine.png	File:Flag of Ukraine.svg	Public domain
+img/flags/china.png	File:Flag of the People's Republic of China.svg	Public domain
+img/flags/japan.png	File:Flag of Japan.svg	Public domain
+img/flags/south-korea.png	File:Flag of South Korea.svg	Public domain
+img/flags/india.png	File:Flag of India.svg	Public domain
+img/flags/pakistan.png	File:Flag of Pakistan.svg	Public domain
+img/flags/australia.png	File:Flag of Australia.svg	Public domain
+img/flags/new-zealand.png	File:Flag of New Zealand.svg	Public domain
+img/flags/south-africa.png	File:Flag of South Africa.svg	Public domain
+img/flags/nigeria.png	File:Flag of Nigeria.svg	Public domain
+img/flags/jamaica.png	File:Flag of Jamaica.svg	Public domain
+img/flags/palestine.png	File:Flag of Palestine.svg	Public domain
+img/flags/iraq.png	File:Flag of Iraq.svg	Public domain
+img/flags/syria.png	File:Flag of Syria (2025-).svg	Public domain
+img/flags/algeria.png	File:Flag of Algeria.svg	Public domain
+img/flags/tunisia.png	File:Flag of Tunisia.svg	Public domain
+img/flags/poland.png	File:Flag of Poland.svg	Public domain
+img/flags/croatia.png	File:Flag of Croatia.svg	Public domain
+img/flags/afghanistan.png	File:Flag of the Taliban.svg	Public domain
+img/flags/albania.png	File:Flag of Albania.svg	Public domain
+img/flags/andorra.png	File:Flag of Andorra.svg	Public domain
+img/flags/angola.png	File:Flag of Angola.svg	Public domain
+img/flags/antigua-and-barbuda.png	File:Flag of Antigua and Barbuda.svg	Public domain
+img/flags/armenia.png	File:Flag of Armenia.svg	Public domain
+img/flags/austria.png	File:Flag of Austria.svg	Public domain
+img/flags/azerbaijan.png	File:Flag of Azerbaijan.svg	Public domain
+img/flags/bahamas.png	File:Flag of the Bahamas.svg	Public domain
+img/flags/bangladesh.png	File:Flag of Bangladesh.svg	Public domain
+img/flags/barbados.png	File:Flag of Barbados.svg	Public domain
+img/flags/belarus.png	File:Flag of Belarus.svg	Public domain
+img/flags/belize.png	File:Flag of Belize.svg	Public domain
+img/flags/benin.png	File:Flag of Benin.svg	Public domain
+img/flags/bhutan.png	File:Flag of Bhutan.svg	Public domain
+img/flags/bolivia.png	File:Flag of Bolivia.svg	Public domain
+img/flags/bosnia-and-herzegovina.png	File:Flag of Bosnia and Herzegovina.svg	Public domain
+img/flags/botswana.png	File:Flag of Botswana.svg	Public domain
+img/flags/brunei.png	File:Flag of Brunei.svg	Public domain
+img/flags/bulgaria.png	File:Flag of Bulgaria.svg	Public domain
+img/flags/burkina-faso.png	File:Flag of Burkina Faso.svg	Public domain
+img/flags/burundi.png	File:Flag of Burundi.svg	Public domain
+img/flags/cambodia.png	File:Flag of Cambodia.svg	Public domain
+img/flags/cameroon.png	File:Flag of Cameroon.svg	Public domain
+img/flags/cape-verde.png	File:Flag of Cape Verde (3-2).svg	Public domain
+img/flags/central-african-republic.png	File:Flag of the Central African Republic.svg	Public domain
+img/flags/chad.png	File:Flag of Chad.svg	Public domain
+img/flags/chile.png	File:Flag of Chile.svg	Public domain
+img/flags/colombia.png	File:Flag of Colombia.svg	Public domain
+img/flags/comoros.png	File:Flag of the Comoros.svg	Public domain
+img/flags/democratic-republic-of-the-congo.png	File:Flag of the Democratic Republic of the Congo.svg	Public domain
+img/flags/republic-of-the-congo.png	File:Flag of the Republic of the Congo.svg	Public domain
+img/flags/costa-rica.png	File:Flag of Costa Rica.svg	Public domain
+img/flags/cuba.png	File:Flag of Cuba.svg	Public domain
+img/flags/cyprus.png	File:Flag of Cyprus.svg	Public domain
+img/flags/czech-republic.png	File:Flag of the Czech Republic.svg	Public domain
+img/flags/djibouti.png	File:Flag of Djibouti.svg	Public domain
+img/flags/dominica.png	File:Flag of Dominica.svg	Public domain
+img/flags/dominican-republic.png	File:Flag of the Dominican Republic.svg	Public domain
+img/flags/east-timor.png	File:Flag of East Timor.svg	Public domain
+img/flags/ecuador.png	File:Flag of Ecuador.svg	Public domain
+img/flags/el-salvador.png	File:Flag of El Salvador.svg	Public domain
+img/flags/equatorial-guinea.png	File:Flag of Equatorial Guinea.svg	Public domain
+img/flags/eritrea.png	File:Flag of Eritrea.svg	Public domain
+img/flags/estonia.png	File:Flag of Estonia.svg	Public domain
+img/flags/eswatini.png	File:Flag of Eswatini.svg	Public domain
+img/flags/ethiopia.png	File:Flag of Ethiopia.svg	Public domain
+img/flags/fiji.png	File:Flag of Fiji.svg	Public domain
+img/flags/finland.png	File:Flag of Finland.svg	Public domain
+img/flags/gabon.png	File:Flag of Gabon.svg	Public domain
+img/flags/gambia.png	File:Flag of The Gambia.svg	Public domain
+img/flags/georgia.png	File:Flag of Georgia.svg	Public domain
+img/flags/ghana.png	File:Flag of Ghana.svg	Public domain
+img/flags/grenada.png	File:Flag of Grenada.svg	Public domain
+img/flags/guatemala.png	File:Flag of Guatemala.svg	Public domain
+img/flags/guinea.png	File:Flag of Guinea.svg	Public domain
+img/flags/guinea-bissau.png	File:Flag of Guinea-Bissau.svg	Public domain
+img/flags/guyana.png	File:Flag of Guyana.svg	Public domain
+img/flags/haiti.png	File:Flag of Haiti.svg	Public domain
+img/flags/honduras.png	File:Flag of Honduras (1949–2022, 2026–present).svg	Public domain
+img/flags/hungary.png	File:Flag of Hungary.svg	Public domain
+img/flags/iceland.png	File:Flag of Iceland.svg	Public domain
+img/flags/indonesia.png	File:Flag of Indonesia.svg	Public domain
+img/flags/iran.png	File:Flag of Iran.svg	Public domain
+img/flags/ivory-coast.png	File:Flag of Côte d'Ivoire.svg	Public domain
+img/flags/kazakhstan.png	File:Flag of Kazakhstan.svg	Public domain
+img/flags/kenya.png	File:Flag of Kenya.svg	Public domain
+img/flags/kiribati.png	File:Flag of Kiribati.svg	Public domain
+img/flags/kosovo.png	File:Flag of Kosovo.svg	Public domain
+img/flags/kyrgyzstan.png	File:Flag of Kyrgyzstan.svg	Public domain
+img/flags/laos.png	File:Flag of Laos.svg	Public domain
+img/flags/latvia.png	File:Flag of Latvia.svg	Public domain
+img/flags/lesotho.png	File:Flag of Lesotho.svg	Public domain
+img/flags/liberia.png	File:Flag of Liberia.svg	Public domain
+img/flags/libya.png	File:Flag of Libya.svg	Public domain
+img/flags/liechtenstein.png	File:Flag of Liechtenstein.svg	Public domain
+img/flags/lithuania.png	File:Flag of Lithuania.svg	Public domain
+img/flags/luxembourg.png	File:Flag of Luxembourg.svg	Public domain
+img/flags/madagascar.png	File:Flag of Madagascar.svg	Public domain
+img/flags/malawi.png	File:Flag of Malawi.svg	Public domain
+img/flags/malaysia.png	File:Flag of Malaysia.svg	Public domain
+img/flags/maldives.png	File:Flag of Maldives.svg	Public domain
+img/flags/mali.png	File:Flag of Mali.svg	Public domain
+img/flags/malta.png	File:Flag of Malta.svg	Public domain
+img/flags/marshall-islands.png	File:Flag of the Marshall Islands.svg	Public domain
+img/flags/mauritania.png	File:Flag of Mauritania.svg	Public domain
+img/flags/mauritius.png	File:Flag of Mauritius.svg	Public domain
+img/flags/federated-states-of-micronesia.png	File:Flag of the Federated States of Micronesia.svg	Public domain
+img/flags/moldova.png	File:Flag of Moldova.svg	Public domain
+img/flags/monaco.png	File:Flag of Monaco.svg	Public domain
+img/flags/mongolia.png	File:Flag of Mongolia.svg	Public domain
+img/flags/montenegro.png	File:Flag of Montenegro.svg	Public domain
+img/flags/mozambique.png	File:Flag of Mozambique.svg	Public domain
+img/flags/myanmar.png	File:Flag of Myanmar.svg	Public domain
+img/flags/namibia.png	File:Flag of Namibia.svg	Public domain
+img/flags/nauru.png	File:Flag of Nauru.svg	Public domain
+img/flags/nepal.png	File:Flag of Nepal.svg	Public domain
+img/flags/nicaragua.png	File:Flag of Nicaragua.svg	Public domain
+img/flags/niger.png	File:Flag of Niger.svg	Public domain
+img/flags/north-korea.png	File:Flag of North Korea.svg	Public domain
+img/flags/north-macedonia.png	File:Flag of North Macedonia.svg	Public domain
+img/flags/palau.png	File:Flag of Palau.svg	Public domain
+img/flags/panama.png	File:Flag of Panama.svg	Public domain
+img/flags/papua-new-guinea.png	File:Flag of Papua New Guinea.svg	Public domain
+img/flags/paraguay.png	File:Flag of Paraguay.svg	Public domain
+img/flags/peru.png	File:Flag of Peru.svg	Public domain
+img/flags/philippines.png	File:Flag of the Philippines.svg	Public domain
+img/flags/romania.png	File:Flag of Romania.svg	Public domain
+img/flags/rwanda.png	File:Flag of Rwanda.svg	Public domain
+img/flags/saint-kitts-and-nevis.png	File:Flag of Saint Kitts and Nevis.svg	Public domain
+img/flags/saint-lucia.png	File:Flag of Saint Lucia.svg	Public domain
+img/flags/saint-vincent-and-the-grenadines.png	File:Flag of Saint Vincent and the Grenadines.svg	Public domain
+img/flags/samoa.png	File:Flag of Samoa.svg	Public domain
+img/flags/san-marino.png	File:Flag of San Marino.svg	Public domain
+img/flags/sao-tome-and-principe.png	File:Flag of São Tomé and Príncipe.svg	Public domain
+img/flags/senegal.png	File:Flag of Senegal.svg	Public domain
+img/flags/serbia.png	File:Flag of Serbia.svg	Public domain
+img/flags/seychelles.png	File:Flag of Seychelles.svg	Public domain
+img/flags/sierra-leone.png	File:Flag of Sierra Leone.svg	Public domain
+img/flags/singapore.png	File:Flag of Singapore.svg	Public domain
+img/flags/slovakia.png	File:Flag of Slovakia.svg	Public domain
+img/flags/slovenia.png	File:Flag of Slovenia.svg	Public domain
+img/flags/solomon-islands.png	File:Flag of the Solomon Islands.svg	Public domain
+img/flags/somalia.png	File:Flag of Somalia.svg	Public domain
+img/flags/south-sudan.png	File:Flag of South Sudan.svg	Public domain
+img/flags/sri-lanka.png	File:Flag of Sri Lanka.svg	Public domain
+img/flags/sudan.png	File:Flag of Sudan.svg	Public domain
+img/flags/suriname.png	File:Flag of Suriname.svg	Public domain
+img/flags/taiwan.png	File:Flag of the Republic of China.svg	Public domain
+img/flags/tajikistan.png	File:Flag of Tajikistan.svg	Public domain
+img/flags/tanzania.png	File:Flag of Tanzania.svg	Public domain
+img/flags/thailand.png	File:Flag of Thailand.svg	Public domain
+img/flags/togo.png	File:Flag of Togo.svg	Public domain
+img/flags/tonga.png	File:Flag of Tonga.svg	Public domain
+img/flags/trinidad-and-tobago.png	File:Flag of Trinidad and Tobago.svg	Public domain
+img/flags/turkmenistan.png	File:Flag of Turkmenistan.svg	Public domain
+img/flags/tuvalu.png	File:Flag of Tuvalu.svg	Public domain
+img/flags/uganda.png	File:Flag of Uganda.svg	Public domain
+img/flags/uruguay.png	File:Flag of Uruguay.svg	Public domain
+img/flags/uzbekistan.png	File:Flag of Uzbekistan.svg	Public domain
+img/flags/vanuatu.png	File:Flag of Vanuatu.svg	Public domain
+img/flags/vatican-city.png	File:Flag of Vatican City (2023–present).svg	Public domain
+img/flags/venezuela.png	File:Flag of Venezuela.svg	Public domain
+img/flags/vietnam.png	File:Flag of Vietnam.svg	Public domain
+img/flags/yemen.png	File:Flag of Yemen.svg	Public domain
+img/flags/zambia.png	File:Flag of Zambia.svg	Public domain
+img/flags/zimbabwe.png	File:Flag of Zimbabwe.svg	Public domain
+img/flags/alabama.png	File:Flag of Alabama.svg	Public domain
+img/flags/alaska.png	File:Flag of Alaska.svg	Public domain
+img/flags/arizona.png	File:Flag of Arizona.svg	Public domain
+img/flags/arkansas.png	File:Flag of Arkansas.svg	Public domain
+img/flags/california.png	File:Flag of California.svg	Public domain
+img/flags/colorado.png	File:Flag of Colorado.svg	Public domain
+img/flags/connecticut.png	File:Flag of Connecticut.svg	Public domain
+img/flags/delaware.png	File:Flag of Delaware.svg	Public domain
+img/flags/florida.png	File:Flag of Florida.svg	Public domain
+img/flags/georgia-us-state.png	File:Flag of the State of Georgia.svg	Public domain
+img/flags/hawaii.png	File:Flag of Hawaii.svg	Public domain
+img/flags/idaho.png	File:Flag of Idaho.svg	Public domain
+img/flags/illinois.png	File:Flag of Illinois.svg	Public domain
+img/flags/indiana.png	File:Flag of Indiana.svg	Public domain
+img/flags/iowa.png	File:Flag of Iowa.svg	Public domain
+img/flags/kansas.png	File:Flag of Kansas.svg	Public domain
+img/flags/kentucky.png	File:Flag of Kentucky.svg	Public domain
+img/flags/louisiana.png	File:Flag of Louisiana.svg	Public domain
+img/flags/maine.png	File:Flag of Maine.svg	Public domain
+img/flags/maryland.png	File:Flag of Maryland.svg	Public domain
+img/flags/massachusetts.png	File:Flag of Massachusetts.svg	Public domain
+img/flags/michigan.png	File:Flag of Michigan.svg	Public domain
+img/flags/minnesota.png	File:Flag of Minnesota.svg	Public domain
+img/flags/mississippi.png	File:Flag of Mississippi.svg	Copyrighted free use
+img/flags/missouri.png	File:Flag of Missouri.svg	Public domain
+img/flags/montana.png	File:Flag of Montana.svg	Public domain
+img/flags/nebraska.png	File:Flag of Nebraska.svg	Public domain
+img/flags/nevada.png	File:Flag of Nevada.svg	Public domain
+img/flags/new-hampshire.png	File:Flag of New Hampshire.svg	Public domain
+img/flags/new-jersey.png	File:Flag of New Jersey.svg	Public domain
+img/flags/new-mexico.png	File:Flag of New Mexico.svg	Public domain
+img/flags/new-york-state.png	File:Flag of New York.svg	Public domain
+img/flags/north-carolina.png	File:Flag of North Carolina.svg	Public domain
+img/flags/north-dakota.png	File:Flag of North Dakota.svg	Public domain
+img/flags/ohio.png	File:Flag of Ohio.svg	Public domain
+img/flags/oklahoma.png	File:Flag of Oklahoma.svg	Public domain
+img/flags/oregon.png	File:Flag of Oregon.svg	Public domain
+img/flags/pennsylvania.png	File:Flag of Pennsylvania.svg	Public domain
+img/flags/rhode-island.png	File:Flag of Rhode Island.svg	Public domain
+img/flags/south-carolina.png	File:Flag of South Carolina.svg	Public domain
+img/flags/south-dakota.png	File:Flag of South Dakota.svg	Public domain
+img/flags/tennessee.png	File:Flag of Tennessee.svg	Public domain
+img/flags/texas.png	File:Flag of Texas.svg	Public domain
+img/flags/utah.png	File:Flag of Utah.svg	Public domain
+img/flags/vermont.png	File:Flag of Vermont.svg	Public domain
+img/flags/virginia.png	File:Flag of Virginia.svg	Public domain
+img/flags/washington-state.png	File:Flag of Washington.svg	Public domain
+img/flags/west-virginia.png	File:Flag of West Virginia.svg	Public domain
+img/flags/wisconsin.png	File:Flag of Wisconsin.svg	Public domain
+img/flags/wyoming.png	File:Flag of Wyoming.svg	Public domain
+img/flags/washington-d-c.png	File:Flag of Washington, D.C.svg	Public domain
+img/flags/puerto-rico.png	File:Flag of Puerto Rico.svg	Public domain
+img/flags/guam.png	File:Flag of Guam.svg	Public domain
+img/flags/american-samoa.png	File:Flag of American Samoa.svg	Public domain
+img/flags/ontario.png	File:Flag of Ontario.svg	Public domain
+img/flags/quebec.png	File:Flag of Quebec.svg	Public domain
+img/flags/british-columbia.png	File:Flag of British Columbia.svg	Public domain
+img/flags/alberta.png	File:Flag of Alberta.svg	Public domain
+img/flags/saskatchewan.png	File:Flag of Saskatchewan.svg	Public domain
+img/flags/manitoba.png	File:Flag of Manitoba.svg	Public domain
+img/flags/new-brunswick.png	File:Flag of New Brunswick.svg	Public domain
+img/flags/nova-scotia.png	File:Flag of Nova Scotia.svg	Public domain
+img/flags/prince-edward-island.png	File:Flag of Prince Edward Island.svg	Public domain
+img/flags/newfoundland-and-labrador.png	File:Flag of Newfoundland and Labrador.svg	Public domain
+img/flags/yukon.png	File:Flag of Yukon.svg	Public domain
+img/flags/northwest-territories.png	File:Flag of the Northwest Territories.svg	Public domain
+img/flags/nunavut.png	File:Flag of Nunavut.svg	Public domain
+img/flags/new-south-wales.png	File:Flag of New South Wales.svg	Public domain
+img/flags/victoria-australia.png	File:Flag of Victoria (Australia).svg	Public domain
+img/flags/queensland.png	File:Flag of Queensland.svg	Public domain
+img/flags/south-australia.png	File:Flag of South Australia.svg	Public domain
+img/flags/western-australia.png	File:Flag of Western Australia.svg	Public domain
+img/flags/tasmania.png	File:Flag of Tasmania.svg	Public domain
+img/flags/northern-territory.png	File:Flag of the Northern Territory.svg	Public domain
+img/flags/australian-capital-territory.png	File:Flag of the Australian Capital Territory.svg	Public domain
+img/flags/england.png	File:Flag of England.svg	Public domain
+img/flags/scotland.png	File:Flag of Scotland.svg	Public domain
+img/flags/wales.png	File:Flag of Wales.svg	Public domain
+img/flags/northern-ireland.png	File:Flag of Northern Ireland (1953–1972).svg	Public domain
+img/flags/isle-of-man.png	File:Flag of the Isle of Man.svg	CC0
+img/flags/jersey.png	File:Flag of Jersey.svg	Public domain
+img/flags/gibraltar.png	File:Flag of Gibraltar.svg	Public domain
+img/flags/bermuda.png	File:Flag of Bermuda.svg	Public domain
+img/flags/cayman-islands.png	File:Flag of the Cayman Islands.svg	Public domain
+img/flags/falkland-islands.png	File:Flag of the Falkland Islands.svg	Public domain
+img/flags/soviet-union.png	File:Flag of the Soviet Union.svg	Public domain
+img/flags/yugoslavia.png	File:Flag of Yugoslavia (1946-1992).svg	Public domain
+img/flags/czechoslovakia.png	File:Flag of the Czech Republic.svg	Public domain
+img/flags/east-germany.png	File:Flag of East Germany.svg	Public domain
+img/flags/serbia-and-montenegro.png	File:Flag of Serbia and Montenegro (1992–2006).svg	Public domain
+img/flags/ottoman-empire.png	File:Flag of the Ottoman Empire (1844–1922).svg	Public domain
+img/flags/rhodesia.png	File:Flag of Rhodesia (1968–1979).svg	Public domain
+img/flags/south-vietnam.png	File:Flag of South Vietnam.svg	Public domain
+img/flags/arab-revolt.png	File:Flag of Hejaz (1917).svg	Public domain
+img/flags/european-union.png	File:Flag of Europe.svg	Public domain
+img/flags/olympics.png	File:Olympic flag.svg	Public domain
+img/flags/united-nations.png	File:Flag of the United Nations.svg	Public domain
+img/flags/african-union.png	File:Flag of the African Union.svg	Public domain
+img/flags/commonwealth-of-nations.png	File:Infobox Commonwealth of Nations flag.svg	Public domain
+img/flags/greenland.png	File:Flag of Greenland.svg	Public domain
+img/flags/faroe-islands.png	File:Flag of the Faroe Islands.svg	Public domain
+img/flags/aland.png	File:Flag of Åland.svg	Public domain
+img/flags/hong-kong.png	File:Flag of Hong Kong.svg	Public domain
+img/flags/macau.png	File:Flag of Macau.svg	Public domain
+img/flags/catalonia.png	File:Flag of Catalonia.svg	Public domain
+img/flags/bavaria.png	File:Flag of Bavaria (lozengy).svg	Public domain
+img/flags/sicily.png	File:Flag of Sicily.svg	Public domain
+img/flags/sardinia.png	File:Flag of Sardinia.svg	CC BY-SA 3.0
+img/flags/corsica.png	File:Flag of Corsica.svg	CC0
+img/flags/brittany.png	File:Flag of Brittany.svg	CC BY-SA 4.0
+img/flags/kurdistan.png	File:Flag of Kurdistan.svg	Public domain
+img/flags/tibet.png	File:Flag of Tibet.svg	Public domain
+img/flags/somaliland.png	File:Flag of Somaliland.svg	Public domain
+img/flags/northern-cyprus.png	File:Flag of the Turkish Republic of Northern Cyprus.svg	Public domain
+img/flags/zanzibar.png	File:Flag of Zanzibar.svg	Public domain
+img/flags/aruba.png	File:Flag of Aruba.svg	Public domain
+img/flags/curacao.png	File:Flag of Curaçao.svg	Public domain
+img/flags/french-polynesia.png	File:Flag of French Polynesia.svg	CC0
+img/flags/baden-wurttemberg.png	File:Flag of Baden-Württemberg.svg	Public domain
+img/flags/berlin.png	File:Flag of Berlin.svg	Public domain
+img/flags/brandenburg.png	File:Flag of Brandenburg.svg	Public domain
+img/flags/bremen.png	File:Flag of Bremen.svg	Public domain
+img/flags/hamburg.png	File:Flag of Hamburg.svg	Public domain
+img/flags/hesse.png	File:Flag of Hesse.svg	Public domain
+img/flags/lower-saxony.png	File:Flag of Lower Saxony.svg	Public domain
+img/flags/saxony.png	File:Flag of Saxony.svg	Public domain
+img/flags/schleswig-holstein.png	File:Flag of Schleswig-Holstein.svg	Public domain
+img/flags/north-rhine-westphalia.png	File:Flag of North Rhine-Westphalia.svg	Public domain
+img/flags/basque-country.png	File:Flag of the Basque Country.svg	CC BY-SA 2.5
+img/flags/galicia-spain.png	File:Flag of Galicia.svg	Public domain
+img/flags/andalusia.png	File:Flag of Andalucía.svg	CC BY-SA 4.0
+img/flags/valencia-region.png	File:Flag of the Valencian Community (2x3).svg	Public domain
+img/flags/canary-islands.png	File:Flag of the Canary Islands.svg	Public domain
+img/flags/balearic-islands.png	File:Flag of the Balearic Islands.svg	CC0
+img/flags/madrid-region.png	File:Flag of the Community of Madrid.svg	CC0
+img/flags/aragon.png	File:Flag of Aragon.svg	CC BY-SA 3.0
+img/flags/navarre.png	File:Flag of Navarre.svg	Public domain
+img/flags/flanders.png	File:Flag of Flanders.svg	CC0
+img/flags/wallonia.png	File:Flag of Wallonia.svg	CC0
+img/flags/normandy.png	File:Nordic cross flag of Normandy.svg	CC BY-SA 3.0
+img/flags/venice.png	File:Flag of Veneto.svg	CC BY-SA 3.0
+img/flags/lombardy.png	File:Flag of Lombardy.svg	Public domain
+img/flags/zurich-canton.png	File:Flag of Canton of Zürich.svg	Public domain
+img/flags/bern-canton.png	File:Flag of Canton of Bern.svg	Public domain
+img/flags/geneva-canton.png	File:Flag of Canton of Geneva.svg	Public domain
+img/flags/ticino.png	File:Flag of Canton of Ticino.svg	Public domain
+img/flags/valais.png	File:Flag of Canton of Valais.svg	Public domain
+img/flags/lucerne-canton.png	File:Flag of Canton of Lucerne.svg	Public domain
+img/flags/vienna.png	File:Flag of Salzburg, Vienna, Vorarlberg.svg	Public domain
+img/flags/tyrol.png	File:Flag of Cavalese.svg	CC0
+img/flags/sao-paulo-state.png	File:Bandeira do estado de São Paulo.svg	Public domain
+img/flags/rio-de-janeiro-state.png	File:Bandeira do estado do Rio de Janeiro.svg	Public domain
+img/flags/bahia.png	File:Bandeira da Bahia.svg	Public domain
+img/flags/minas-gerais.png	File:Bandeira de Minas Gerais.svg	Public domain
+img/flags/rio-grande-do-sul.png	File:Bandeira do Rio Grande do Sul.svg	Public domain
+img/flags/amazonas-brazil.png	File:Bandeira do Amazonas.svg	Public domain
+img/flags/tokyo.png	File:Flag of Tokyo Metropolis.svg	Public domain
+img/flags/osaka-prefecture.png	File:Flag of Osaka Prefecture.svg	Public domain
+img/flags/hokkaido.png	File:Flag of Hokkaido Prefecture.svg	Public domain
+img/flags/okinawa.png	File:Flag of Okinawa Prefecture.svg	Public domain
+img/flags/texas.png	File:Flag of Texas.svg	Public domain
+img/flags/abu-dhabi.png	File:Flag of Abu Dhabi.svg	Public domain
+img/flags/dubai-and-ajman.png	File:Flag of Dubai.svg	Public domain
+img/flags/sharjah-and-ras-al-khaimah.png	File:Flag of Sharjah and Ras Al Khaimah.svg	Public domain
+img/flags/umm-al-quwain.png	File:Flag of Umm al-Qaiwain.svg	Public domain
+img/flags/guernsey.png	File:Flag of Guernsey.svg	CC0
+img/flags/british-virgin-islands.png	File:Flag of the British Virgin Islands.svg	Public domain
+img/flags/anguilla.png	File:Flag of Anguilla.svg	Public domain
+img/flags/turks-and-caicos-islands.png	File:Flag of the Turks and Caicos Islands.svg	Public domain
+img/flags/montserrat.png	File:Flag of Montserrat.svg	Public domain
+img/flags/us-virgin-islands.png	File:Flag of the United States Virgin Islands.svg	Public domain
+img/flags/northern-mariana-islands.png	File:Flag of the Northern Mariana Islands.svg	Public domain
+img/flags/new-caledonia.png	File:Flag of FLNKS.svg	Public domain
+img/flags/saint-helena.png	File:Flag of Saint Helena.svg	Public domain
+img/flags/western-sahara.png	File:Flag of the Sahrawi Arab Democratic Republic.svg	Public domain
+img/flags/nato.png	File:Flag of NATO.svg	Public domain
+img/flags/arab-league.png	File:Flag of the Arab League.svg	Public domain
+img/flags/gulf-cooperation-council.png	File:Flag of the Cooperation Council for the Arab States of the Gulf.svg	Public domain
+img/flags/asean.png	File:ASEAN flag heart.svg	CC0
+img/flags/red-cross.png	File:Flag of the Red Cross.svg	Public domain
+img/flags/red-crescent.png	File:Flag of the Red Crescent.svg	Public domain
+img/flags/pirates-jolly-roger.png	File:Pirate Flag of Jack Rackham.svg	CC0
+img/flags/austria-hungary.png	File:Ensign of Austro-Hungarian civil fleet (1869-1918).svg	Public domain
+img/flags/prussia.png	File:Flag of Prussia (1892-1918).svg	Attribution
+img/flags/kingdom-of-hawaii.png	File:Flag of Hawaii (1816).svg	Public domain
+img/flags/republic-of-texas.png	File:Flag of the Republic of Texas (1836–1839).svg	Public domain
+img/flags/qing-dynasty-china.png	File:Flag of China (1889–1912).svg	Public domain
+img/flags/kingdom-of-egypt.png	File:Flag of Egypt (1922-1958).svg	Public domain
+img/flags/iran-before-1979.png	File:State flag of Iran (1964–1980).svg	Public domain
+img/flags/libya-under-gaddafi.png	File:Flag of Libya (1977–2011).svg	Public domain
+img/flags/zaire.png	File:Flag of Zaire (1971–1997).svg	Public domain
+img/flags/burma-before-2010.png	File:Flag of Myanmar (1974–2010).svg	Public domain
+img/flags/south-yemen.png	File:Flag of South Yemen.svg	Public domain
+img/flags/north-yemen.png	File:Flag of the Yemen Arab Republic.svg	Public domain
+img/flags/united-arab-republic.png	File:Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg	Public domain
+img/flags/kingdom-of-hejaz.png	File:Flag of Hejaz (1917).svg	Public domain
+img/flags/muscat-and-oman-old-oman.png	File:Flag of Muscat.svg	Public domain
+img/flags/republic-of-venice.png	File:Flag of Most Serene Republic of Venice.svg	Public domain
+img/flags/kingdom-of-iraq.png	File:Flag of Iraq (1924–1959).svg	Public domain
+img/flags/ottoman-egypt-khedivate.png	File:Flag of Egypt (1882–1922).svg	Public domain
+img/flags/new-york-city.png	File:Flag of New York City.svg	CC BY-SA 3.0
+img/flags/chicago.png	File:Flag of Chicago, Illinois.svg	Public domain
+img/flags/los-angeles.png	File:Flag of Los Angeles, California.svg	Public domain
+img/flags/san-francisco.png	File:Flag of San Francisco, California.svg	Public domain
+img/flags/amsterdam.png	File:Flag of Amsterdam.svg	Public domain
+img/flags/paris.png	File:Flag of Paris with coat of arms.svg	Public domain
+img/flags/seoul.png	File:Flag of Seoul.svg	Public domain
+img/flags/madrid-city.png	File:Flag of the Community of Madrid.svg	CC0
+img/flags/barcelona-city.png	File:Flag of Barcelona.svg	Public domain
+img/flags/munich.png	File:Flag of Munich (striped).svg	Public domain
+img/flags/milan.png	File:Flag of Milan.svg	Public domain
+img/flags/prague.png	File:Flag of Prague.svg	Public domain
+img/flags/rome.png	File:Flag of Rome.svg	Public domain
+img/flags/mexico-city.png	File:Flag of Mexico City, Mexico.svg	Public domain
+img/flags/buenos-aires.png	File:Arms of Buenos Aires (Flag).svg	CC BY 4.0
+img/flags/kyiv.png	File:Flag of Kyiv Kurovskyi.svg	Public domain
+img/flags/city-of-london.png	File:Flag of the City of London.svg	Public domain
+img/flags/toronto.png	File:Flag of Toronto, Canada.svg	Public domain
+img/logos/apple.png	simple-icons: Apple	
+img/logos/nike.png	simple-icons: Nike	
+img/logos/adidas.png	simple-icons: Adidas	
+img/logos/puma.png	simple-icons: Puma	
+img/logos/air-jordan.png	simple-icons: Jordan	
+img/logos/under-armour.png	simple-icons: Under Armour	
+img/logos/starbucks.png	simple-icons: Starbucks	
+img/logos/mcdonald-s.png	simple-icons: McDonald's	
+img/logos/red-bull.png	simple-icons: Red Bull	
+img/logos/shell.png	simple-icons: Shell	
+img/logos/audi.png	simple-icons: Audi	
+img/logos/volkswagen.png	simple-icons: Volkswagen	
+img/logos/toyota.png	simple-icons: Toyota	
+img/logos/mitsubishi.png	simple-icons: Mitsubishi	
+img/logos/tesla.png	simple-icons: Tesla	
+img/logos/ferrari.png	simple-icons: Ferrari	
+img/logos/lamborghini.png	simple-icons: Lamborghini	
+img/logos/honda.png	simple-icons: Honda	
+img/logos/hyundai.png	simple-icons: Hyundai	
+img/logos/mazda.png	simple-icons: Mazda	
+img/logos/subaru.png	simple-icons: Subaru	
+img/logos/renault.png	simple-icons: Renault	
+img/logos/maserati.png	simple-icons: Maserati	
+img/logos/bentley.png	simple-icons: Bentley	
+img/logos/rolls-royce.png	simple-icons: Rolls-Royce	
+img/logos/bugatti.png	simple-icons: Bugatti	
+img/logos/chevrolet.png	simple-icons: Chevrolet	
+img/logos/cadillac.png	simple-icons: Cadillac	
+img/logos/opel.png	simple-icons: Opel	
+img/logos/seat.png	simple-icons: SEAT	
+img/logos/infiniti.png	simple-icons: INFINITI	
+img/logos/polestar.png	simple-icons: Polestar	
+img/logos/dacia.png	simple-icons: Dacia	
+img/logos/suzuki.png	simple-icons: Suzuki	
+img/logos/lufthansa.png	simple-icons: Lufthansa	
+img/logos/qatar-airways.png	simple-icons: Qatar Airways	
+img/logos/turkish-airlines.png	simple-icons: Turkish Airlines	
+img/logos/air-france.png	simple-icons: Air France	
+img/logos/british-airways.png	simple-icons: British Airways	
+img/logos/american-airlines.png	simple-icons: American Airlines	
+img/logos/united-airlines.png	simple-icons: United Airlines	
+img/logos/singapore-airlines.png	simple-icons: Singapore Airlines	
+img/logos/saudia.png	simple-icons: Saudia	
+img/logos/qantas.png	simple-icons: Qantas	
+img/logos/ryanair.png	simple-icons: Ryanair	
+img/logos/airbnb.png	simple-icons: Airbnb	
+img/logos/booking-com.png	simple-icons: Booking.com	
+img/logos/tripadvisor.png	simple-icons: Tripadvisor	
+img/logos/x-twitter.png	simple-icons: X	
+img/logos/facebook.png	simple-icons: Facebook	
+img/logos/messenger.png	simple-icons: Messenger	
+img/logos/whatsapp.png	simple-icons: WhatsApp	
+img/logos/snapchat.png	simple-icons: Snapchat	
+img/logos/telegram.png	simple-icons: Telegram	
+img/logos/tiktok.png	simple-icons: TikTok	
+img/logos/youtube.png	simple-icons: YouTube	
+img/logos/spotify.png	simple-icons: Spotify	
+img/logos/netflix.png	simple-icons: Netflix	
+img/logos/pinterest.png	simple-icons: Pinterest	
+img/logos/twitch.png	simple-icons: Twitch	
+img/logos/steam.png	simple-icons: Steam	
+img/logos/playstation.png	simple-icons: PlayStation	
+img/logos/safari.png	simple-icons: Safari	
+img/logos/opera.png	simple-icons: Opera	
+img/logos/app-store.png	simple-icons: App Store	
+img/logos/android.png	simple-icons: Android	
+img/logos/linux.png	simple-icons: Linux	
+img/logos/python.png	simple-icons: Python	
+img/logos/github.png	simple-icons: GitHub	
+img/logos/wikipedia.png	simple-icons: Wikipedia	
+img/logos/bitcoin.png	simple-icons: Bitcoin	
+img/logos/ethereum.png	simple-icons: Ethereum	
+img/logos/bluetooth.png	simple-icons: Bluetooth	
+img/logos/discord.png	simple-icons: Discord	
+img/logos/reddit.png	simple-icons: Reddit	
+img/logos/threads.png	simple-icons: Threads	
+img/logos/tinder.png	simple-icons: Tinder	
+img/logos/dropbox.png	simple-icons: Dropbox	
+img/logos/shazam.png	simple-icons: Shazam	
+img/logos/soundcloud.png	simple-icons: SoundCloud	
+img/logos/apple-music.png	simple-icons: Apple Music	
+img/logos/deezer.png	simple-icons: Deezer	
+img/logos/paypal.png	simple-icons: PayPal	
+img/logos/revolut.png	simple-icons: Revolut	
+img/logos/huawei.png	simple-icons: Huawei	
+img/logos/nvidia.png	simple-icons: NVIDIA	
+img/logos/beats.png	simple-icons: Beats	
+img/logos/bosch.png	simple-icons: Bosch	
+img/logos/shopify.png	simple-icons: Shopify	
+img/logos/wordpress.png	simple-icons: WordPress	
+img/logos/notion.png	simple-icons: Notion	
+img/logos/duolingo.png	simple-icons: Duolingo	
+img/logos/strava.png	simple-icons: Strava	
+img/logos/ubisoft.png	simple-icons: Ubisoft	
+img/logos/fortnite.png	simple-icons: Fortnite	
+img/logos/roblox.png	simple-icons: Roblox	
+img/logos/rockstar-games.png	simple-icons: Rockstar Games	
+img/logos/riot-games.png	simple-icons: Riot Games	
+img/logos/valorant.png	simple-icons: Valorant	
+img/logos/league-of-legends.png	simple-icons: League of Legends	
+img/logos/sega.png	simple-icons: Sega	
+img/logos/atari.png	simple-icons: Atari	
+img/logos/premier-league.png	simple-icons: Premier League	
+img/logos/nba.png	simple-icons: NBA	
+img/logos/new-balance.png	simple-icons: New Balance	
+img/logos/reebok.png	simple-icons: Reebok	
+img/logos/taco-bell.png	simple-icons: Taco Bell	
+img/logos/target.png	simple-icons: Target	
+img/logos/meta.png	simple-icons: Meta	
+img/logos/boeing.png	simple-icons: Boeing	
+img/logos/raspberry-pi.png	simple-icons: Raspberry Pi	
+img/logos/unity.png	simple-icons: Unity	
+img/logos/ubuntu.png	simple-icons: Ubuntu	
+img/logos/razer.png	simple-icons: Razer	
+img/logos/binance.png	simple-icons: Binance	
+img/logos/dogecoin.png	simple-icons: Dogecoin	
+img/logos/solana.png	simple-icons: Solana	
+img/logos/signal.png	simple-icons: Signal	
+img/logos/wechat.png	simple-icons: WeChat	
+img/logos/google-meet.png	simple-icons: Google Meet	
+img/logos/counter-strike.png	simple-icons: Counter-Strike	
+img/logos/pubg.png	simple-icons: PUBG	
+img/logos/carrefour.png	simple-icons: Carrefour	
+img/logos/etsy.png	simple-icons: Etsy	
+img/logos/google.png	File:Google "G" logo.svg (Public domain)	
+img/logos/gmail.png	File:Gmail icon (2020).svg (Public domain)	
+img/logos/google-maps.png	File:Google Maps icon (2020).svg (Public domain)	
+img/logos/google-drive.png	File:Google Drive icon (2020).svg (Public domain)	
+img/logos/google-photos.png	File:Google Photos icon (2020-2025).svg (Public domain)	
+img/logos/google-play.png	File:Google Play 2022 icon.svg (Public domain)	
+img/logos/google-chrome.png	File:Google Chrome icon (February 2022).svg (Public domain)	
+img/logos/firefox.png	File:Firefox logo, 2019.svg (MPL 2)	
+img/logos/instagram.png	File:Instagram logo 2016.svg (Public domain)	
+img/logos/mercedes-benz.png	File:Mercedes-Logo.svg (CC BY-SA 4.0)	
+img/logos/pepsi.png	File:Pepsi logo 2014.svg (Public domain)	
+img/logos/microsoft-windows.png	File:Windows logo - 2012.svg (Public domain)	
+img/logos/xbox.png	File:Xbox one logo.svg (Public domain)	
+img/logos/louis-vuitton.png	File:Louis Vuitton LV logo.png (Public domain)	
+img/logos/olympics.png	File:Olympic rings without rims.svg (Public domain)	
+img/logos/pokemon.png	File:Poké Ball icon.svg (Public domain)	
+img/logos/chatgpt.png	File:ChatGPT logo.svg (Public domain)	
+img/logos/linkedin.png	File:LinkedIn icon.svg (Public domain)	
+img/logos/microsoft.png	File:Microsoft logo.svg (Public domain)	
+img/logos/microsoft-teams.png	File:Microsoft Office Teams (2019–2025).svg (Public domain)	
+img/logos/microsoft-excel.png	File:Microsoft Office Excel (2019–2025).svg (Public domain)	
+img/logos/microsoft-word.png	File:Microsoft Office Word (2019–2025).svg (Public domain)	
+img/logos/powerpoint.png	File:Microsoft Office PowerPoint (2019–2025).svg (Public domain)	
+img/logos/photoshop.png	File:Adobe Photoshop CC icon.svg (Public domain)	
+img/logos/vs-code.png	File:Visual Studio Code 1.35 icon.svg (Public domain)	
+img/logos/mastercard.png	File:Mastercard-logo.svg (Public domain)	
+img/logos/figma.png	File:Figma-logo.svg (Public domain)	
+img/marvel/steve.jpg	MCU pack: images/characters/steve.jpg	
+img/marvel/thor.jpg	MCU pack: images/characters/thor.jpg	
+img/marvel/bruce.jpg	MCU pack: images/characters/bruce.jpg	
+img/marvel/natasha.jpg	MCU pack: images/characters/natasha.jpg	
+img/marvel/clint.jpg	MCU pack: images/characters/clint.jpg	
+img/marvel/fury.jpg	MCU pack: images/characters/fury.jpg	
+img/marvel/loki.jpg	MCU pack: images/characters/loki.jpg	
+img/marvel/pepper.jpg	MCU pack: images/characters/pepper.jpg	
+img/marvel/rhodey.jpg	MCU pack: images/characters/rhodey.jpg	
+img/marvel/happy.jpg	MCU pack: images/characters/happy.jpg	
+img/marvel/bucky.jpg	MCU pack: images/characters/bucky.jpg	
+img/marvel/sam.jpg	MCU pack: images/characters/sam.jpg	
+img/marvel/wanda.jpg	MCU pack: images/characters/wanda.jpg	
+img/marvel/vision.jpg	MCU pack: images/characters/vision.jpg	
+img/marvel/peter.jpg	MCU pack: images/characters/peter.jpg	
+img/marvel/tchalla.jpg	MCU pack: images/characters/tchalla.jpg	
+img/marvel/shuri.jpg	MCU pack: images/characters/shuri.jpg	
+img/marvel/okoye.jpg	MCU pack: images/characters/okoye.jpg	
+img/marvel/strange.jpg	MCU pack: images/characters/strange.jpg	
+img/marvel/wong.jpg	MCU pack: images/characters/wong.jpg	
+img/marvel/quill.jpg	MCU pack: images/characters/quill.jpg	
+img/marvel/gamora.jpg	MCU pack: images/characters/gamora.jpg	
+img/marvel/drax.jpg	MCU pack: images/characters/drax.jpg	
+img/marvel/nebula.jpg	MCU pack: images/characters/nebula.jpg	
+img/marvel/thanos.jpg	MCU pack: images/characters/thanos.jpg	
+img/marvel/mantis.jpg	MCU pack: images/characters/mantis.jpg	
+img/marvel/yondu.jpg	MCU pack: images/characters/yondu.jpg	
+img/marvel/scott.jpg	MCU pack: images/characters/scott.jpg	
+img/marvel/hope.jpg	MCU pack: images/characters/hope.jpg	
+img/marvel/hank.jpg	MCU pack: images/characters/hank.jpg	
+img/marvel/janet.jpg	MCU pack: images/characters/janet.jpg	
+img/marvel/cassie.jpg	MCU pack: images/characters/cassie.jpg	
+img/marvel/carol.jpg	MCU pack: images/characters/carol.jpg	
+img/marvel/monica.jpg	MCU pack: images/characters/monica.jpg	
+img/marvel/valk.jpg	MCU pack: images/characters/valk.jpg	
+img/marvel/hela.jpg	MCU pack: images/characters/hela.jpg	
+img/marvel/heimdall.jpg	MCU pack: images/characters/heimdall.jpg	
+img/marvel/odin.jpg	MCU pack: images/characters/odin.jpg	
+img/marvel/frigga.jpg	MCU pack: images/characters/frigga.jpg	
+img/marvel/jane.jpg	MCU pack: images/characters/jane.jpg	
+img/marvel/peggy.jpg	MCU pack: images/characters/peggy.jpg	
+img/marvel/nakia.jpg	MCU pack: images/characters/nakia.jpg	
+img/marvel/mbaku.jpg	MCU pack: images/characters/mbaku.jpg	
+img/marvel/yelena.jpg	MCU pack: images/characters/yelena.jpg	
+img/marvel/kate.jpg	MCU pack: images/characters/kate.jpg	
+img/marvel/kamala.jpg	MCU pack: images/characters/kamala.jpg	
+img/marvel/jen.jpg	MCU pack: images/characters/jen.jpg	
+img/marvel/shangchi.jpg	MCU pack: images/characters/shangchi.jpg	
+img/marvel/agatha.jpg	MCU pack: images/characters/agatha.jpg	
+img/marvel/kang.jpg	MCU pack: images/characters/kang.jpg	
+img/marvel/namor.jpg	MCU pack: images/characters/namor.jpg	
+img/marvel/dp.jpg	MCU pack: images/characters/dp.jpg	
+img/marvel/logan.jpg	MCU pack: images/characters/logan.jpg	
+img/marvel/redskull.jpg	MCU pack: images/characters/redskull.jpg	
+img/marvel/woo.jpg	MCU pack: images/characters/woo.jpg	
+img/marvel/darcy.jpg	MCU pack: images/characters/darcy.jpg	
+img/marvel/ned.jpg	MCU pack: images/characters/ned.jpg	
+img/marvel/mj.jpg	MCU pack: images/characters/mj.jpg	
+img/marvel/matt.jpg	MCU pack: images/characters/matt.jpg	
+img/marvel/america.jpg	MCU pack: images/characters/america.jpg	
+img/marvel/gorr.jpg	MCU pack: images/characters/gorr.jpg	
+img/marvel/sylvie.jpg	MCU pack: images/characters/sylvie.jpg	
+img/marvel/mobius.jpg	MCU pack: images/characters/mobius.jpg	
+img/marvel/moonknight.jpg	MCU pack: images/characters/moonknight.jpg	
+img/marvel/talos.jpg	MCU pack: images/characters/talos.jpg	
+img/marvel/sharon.jpg	MCU pack: images/characters/sharon.jpg	
+img/marvel/zemo.jpg	MCU pack: images/characters/zemo.jpg	
+img/marvel/jwalker.jpg	MCU pack: images/characters/jwalker.jpg	
+img/marvel/reed.jpg	MCU pack: images/characters/reed.jpg	
+img/marvel/sue.jpg	MCU pack: images/characters/sue.jpg	
+img/marvel/johnny.jpg	MCU pack: images/characters/johnny.jpg	
+img/marvel/ben.jpg	MCU pack: images/characters/ben.jpg	
+img/marvel/riri.jpg	MCU pack: images/characters/riri.jpg	
+img/marvel/fisk.jpg	MCU pack: images/characters/fisk.jpg	
+img/marvel/maya.jpg	MCU pack: images/characters/maya.jpg	
+img/marvel/taskmaster.jpg	MCU pack: images/characters/taskmaster.jpg	
+img/marvel/abom.jpg	MCU pack: images/characters/abom.jpg	
+img/marvel/wenwu.jpg	MCU pack: images/characters/wenwu.jpg	
+img/marvel/adam.jpg	MCU pack: images/characters/adam.jpg	
+img/marvel/ross.jpg	MCU pack: images/characters/ross.jpg	
+img/marvel/bob.jpg	MCU pack: images/characters/bob.jpg	
+img/marvel/katy.jpg	MCU pack: images/characters/katy.jpg	
+img/marvel/xialing.jpg	MCU pack: images/characters/xialing.jpg	
+img/marvel/ronan.jpg	MCU pack: images/characters/ronan.jpg	
+img/marvel/maria.jpg	MCU pack: images/characters/maria.jpg	
+img/marvel/darbenn.jpg	MCU pack: images/characters/darbenn.jpg	
+img/marvel/electro.jpg	MCU pack: images/characters/electro.jpg	
+img/marvel/sandman.jpg	MCU pack: images/characters/sandman.jpg	
+img/marvel/lizard.jpg	MCU pack: images/characters/lizard.jpg	
+img/marvel/docOck.jpg	MCU pack: images/characters/docOck.jpg	
+img/marvel/goblin.jpg	MCU pack: images/characters/goblin.jpg	
+img/marvel/mordo.jpg	MCU pack: images/characters/mordo.jpg	
+img/marvel/ancient.jpg	MCU pack: images/characters/ancient.jpg	
+img/marvel/vulture.jpg	MCU pack: images/characters/vulture.jpg	
+img/marvel/mysterio.jpg	MCU pack: images/characters/mysterio.jpg	
+img/marvel/ghost.jpg	MCU pack: images/characters/ghost.jpg	
+img/marvel/redg.jpg	MCU pack: images/characters/redg.jpg	
+img/marvel/melina.jpg	MCU pack: images/characters/melina.jpg	
+img/marvel/killmon.jpg	MCU pack: images/characters/killmon.jpg	
+img/marvel/obadiah.jpg	MCU pack: images/characters/obadiah.jpg	
+img/marvel/hammer.jpg	MCU pack: images/characters/hammer.jpg	
+img/marvel/betty.jpg	MCU pack: images/characters/betty.jpg	
+img/marvel/modok.jpg	MCU pack: images/characters/modok.jpg	
+img/marvel/highevo.jpg	MCU pack: images/characters/highevo.jpg	
+img/marvel/cassanova.jpg	MCU pack: images/characters/cassanova.jpg	
+img/marvel/giah.jpg	MCU pack: images/characters/giah.jpg	
+img/marvel/billy.jpg	MCU pack: images/characters/billy.jpg	
+img/marvel/rio.jpg	MCU pack: images/characters/rio.jpg	
+img/marvel/ob.jpg	MCU pack: images/characters/ob.jpg	
+img/marvel/ravonna.jpg	MCU pack: images/characters/ravonna.jpg	
+img/marvel/harrow.jpg	MCU pack: images/characters/harrow.jpg	
+img/marvel/layla.jpg	MCU pack: images/characters/layla.jpg	
+img/marvel/howard.jpg	MCU pack: images/characters/howard.jpg	
+img/marvel/sersi.jpg	MCU pack: images/characters/sersi.jpg	
+img/marvel/ikaris.jpg	MCU pack: images/characters/ikaris.jpg	
+img/marvel/kingo.jpg	MCU pack: images/characters/kingo.jpg	
+img/marvel/sprite.jpg	MCU pack: images/characters/sprite.jpg	
+img/marvel/phastos.jpg	MCU pack: images/characters/phastos.jpg	
+img/marvel/makkari.jpg	MCU pack: images/characters/makkari.jpg	
+img/marvel/druig.jpg	MCU pack: images/characters/druig.jpg	
+img/marvel/gilga.jpg	MCU pack: images/characters/gilga.jpg	
+img/marvel/ajak.jpg	MCU pack: images/characters/ajak.jpg	
+img/marvel/thena.jpg	MCU pack: images/characters/thena.jpg	
+img/marvel/dane.jpg	MCU pack: images/characters/dane.jpg	
+img/marvel/foggy.jpg	MCU pack: images/characters/foggy.jpg	
+img/marvel/karen.jpg	MCU pack: images/characters/karen.jpg	
+img/marvel/joaquin.jpg	MCU pack: images/characters/joaquin.jpg	
+img/marvel/galactus.jpg	MCU pack: images/characters/galactus.jpg	
+img/marvel/silver.jpg	MCU pack: images/characters/silver.jpg	
+img/marvel/jack.jpg	MCU pack: images/characters/jack.jpg	
+img/marvel/elsa.jpg	MCU pack: images/characters/elsa.jpg	
+img/marvel/titania.jpg	MCU pack: images/characters/titania.jpg	
+img/marvel/auntmay.jpg	MCU pack: images/characters/auntmay.jpg	
+img/marvel/coulson.jpg	MCU pack: images/characters/coulson.jpg	
+img/marvel/daisy.jpg	MCU pack: images/characters/daisy.jpg	
+img/marvel/jessica.jpg	MCU pack: images/characters/jessica.jpg	
+img/marvel/luke.jpg	MCU pack: images/characters/luke.jpg	
+img/marvel/danny.jpg	MCU pack: images/characters/danny.jpg	
+img/marvel/frank.jpg	MCU pack: images/characters/frank.jpg	
+img/marvel/trish.jpg	MCU pack: images/characters/trish.jpg	
+img/marvel/elektra.jpg	MCU pack: images/characters/elektra.jpg	
+img/marvel/stick.jpg	MCU pack: images/characters/stick.jpg	
+img/marvel/kilgrave.jpg	MCU pack: images/characters/kilgrave.jpg	
+img/marvel/madameGao.jpg	MCU pack: images/characters/madameGao.jpg	
+img/marvel/jigsaw.jpg	MCU pack: images/characters/jigsaw.jpg	
+img/marvel/doom.jpg	MCU pack: images/characters/doom.jpg	
+img/marvel/eric.jpg	MCU pack: images/characters/eric.jpg	
+img/marvel/the-hood.jpg	MCU pack: images/characters/the-hood.jpg	
+img/marvel/hercules.jpg	MCU pack: images/characters/hercules.jpg	
+img/marvel/dex.jpg	MCU pack: images/characters/dex.jpg	
+img/marvel/robbie.jpg	MCU pack: images/characters/robbie.jpg	
+img/marvel/korg.jpg	MCU pack: images/characters/korg.jpg	
+img/marvel/simon.jpg	MCU pack: images/characters/simon.jpg	
+img/marvel/trevor.jpg	MCU pack: images/characters/trevor.jpg	
+img/marvel/tommy.jpg	MCU pack: images/characters/tommy.jpg	
+img/marvel/vanessa.jpg	MCU pack: images/characters/vanessa.jpg	
+img/marvel/jean.jpg	MCU pack: images/characters/jean.jpg	
+img/marvel/scorpion.jpg	MCU pack: images/characters/scorpion.jpg	
+img/marvel/xavier.jpg	MCU pack: images/characters/xavier.jpg	
+img/marvel/magneto.jpg	MCU pack: images/characters/magneto.jpg	
+img/marvel/cyclops.jpg	MCU pack: images/characters/cyclops.jpg	
+img/marvel/gambit.jpg	MCU pack: images/characters/gambit.jpg	
+img/marvel/beast.jpg	MCU pack: images/characters/beast.jpg	
+img/marvel/mystique.jpg	MCU pack: images/characters/mystique.jpg	
+img/marvel/nightcrawler.jpg	MCU pack: images/characters/nightcrawler.jpg	
+img/marvelfilm/agatha-all-along.jpg	MCU pack: agatha-all-along	
+img/marvelfilm/agent-carter.jpg	MCU pack: agent-carter	
+img/marvelfilm/ant-man.jpg	MCU pack: ant-man	
+img/marvelfilm/ant-man-and-the-wasp.jpg	MCU pack: ant-man-and-the-wasp	
+img/marvelfilm/ant-man-and-the-wasp-quantumania.jpg	MCU pack: ant-man-and-the-wasp-quantumania	
+img/marvelfilm/avengers-age-of-ultron.jpg	MCU pack: avengers-age-of-ultron	
+img/marvelfilm/avengers-doomsday.jpg	MCU pack: avengers-doomsday	
+img/marvelfilm/avengers-endgame.jpg	MCU pack: avengers-endgame	
+img/marvelfilm/avengers-infinity-war.jpg	MCU pack: avengers-infinity-war	
+img/marvelfilm/black-panther.jpg	MCU pack: black-panther	
+img/marvelfilm/black-panther-wakanda-forever.jpg	MCU pack: black-panther-wakanda-forever	
+img/marvelfilm/black-widow.jpg	MCU pack: black-widow	
+img/marvelfilm/captain-america-brave-new-world.jpg	MCU pack: captain-america-brave-new-world	
+img/marvelfilm/captain-america-civil-war.jpg	MCU pack: captain-america-civil-war	
+img/marvelfilm/captain-america-the-first-avenger.jpg	MCU pack: captain-america-the-first-avenger	
+img/marvelfilm/captain-america-the-winter-soldier.jpg	MCU pack: captain-america-the-winter-soldier	
+img/marvelfilm/captain-marvel.jpg	MCU pack: captain-marvel	
+img/marvelfilm/deadpool-and-wolverine.jpg	MCU pack: deadpool-and-wolverine	
+img/marvelfilm/doctor-strange.jpg	MCU pack: doctor-strange	
+img/marvelfilm/doctor-strange-in-the-multiverse-of-madness.jpg	MCU pack: doctor-strange-in-the-multiverse-of-madness	
+img/marvelfilm/echo.jpg	MCU pack: echo	
+img/marvelfilm/eternals.jpg	MCU pack: eternals	
+img/marvelfilm/eyes-of-wakanda.jpg	MCU pack: eyes-of-wakanda	
+img/marvelfilm/gotg-holiday-special.jpg	MCU pack: gotg-holiday-special	
+img/marvelfilm/guardians-of-the-galaxy.jpg	MCU pack: guardians-of-the-galaxy	
+img/marvelfilm/guardians-of-the-galaxy-vol-2.jpg	MCU pack: guardians-of-the-galaxy-vol-2	
+img/marvelfilm/guardians-of-the-galaxy-vol-3.jpg	MCU pack: guardians-of-the-galaxy-vol-3	
+img/marvelfilm/hawkeye.jpg	MCU pack: hawkeye	
+img/marvelfilm/iron-man.jpg	MCU pack: iron-man	
+img/marvelfilm/iron-man-2.jpg	MCU pack: iron-man-2	
+img/marvelfilm/iron-man-3.jpg	MCU pack: iron-man-3	
+img/marvelfilm/ironheart.jpg	MCU pack: ironheart	
+img/marvelfilm/loki-s1.jpg	MCU pack: loki-s1	
+img/marvelfilm/marvel-zombies.jpg	MCU pack: marvel-zombies	
+img/marvelfilm/moon-knight.jpg	MCU pack: moon-knight	
+img/marvelfilm/ms-marvel.jpg	MCU pack: ms-marvel	
+img/marvelfilm/secret-invasion.jpg	MCU pack: secret-invasion	
+img/marvelfilm/shang-chi-and-the-legend-of-the-ten-rings.jpg	MCU pack: shang-chi-and-the-legend-of-the-ten-rings	
+img/marvelfilm/she-hulk.jpg	MCU pack: she-hulk	
+img/marvelfilm/spider-man-far-from-home.jpg	MCU pack: spider-man-far-from-home	
+img/marvelfilm/spider-man-homecoming.jpg	MCU pack: spider-man-homecoming	
+img/marvelfilm/spider-man-no-way-home.jpg	MCU pack: spider-man-no-way-home	
+img/marvelfilm/the-avengers.jpg	MCU pack: the-avengers	
+img/marvelfilm/the-falcon-and-the-winter-soldier.jpg	MCU pack: the-falcon-and-the-winter-soldier	
+img/marvelfilm/the-incredible-hulk.jpg	MCU pack: the-incredible-hulk	
+img/marvelfilm/the-marvels.jpg	MCU pack: the-marvels	
+img/marvelfilm/thor.jpg	MCU pack: thor	
+img/marvelfilm/thor-love-and-thunder.jpg	MCU pack: thor-love-and-thunder	
+img/marvelfilm/thor-ragnarok.jpg	MCU pack: thor-ragnarok	
+img/marvelfilm/thor-the-dark-world.jpg	MCU pack: thor-the-dark-world	
+img/marvelfilm/thunderbolts.jpg	MCU pack: thunderbolts	
+img/marvelfilm/wandavision.jpg	MCU pack: wandavision	
+img/marvelfilm/werewolf-by-night.jpg	MCU pack: werewolf-by-night	
+img/marvelfilm/what-if-s1.jpg	MCU pack: what-if-s1	
+img/marvelfilm/x-men-97-s1.jpg	MCU pack: x-men-97-s1	

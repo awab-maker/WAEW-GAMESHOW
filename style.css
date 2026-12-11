@@ -427,3 +427,4 @@ body:has(.show) .toast { top: 20px; bottom: auto; }
 .r-zoomcard.live { border-color: var(--red); }
 
 .r-warn { background: var(--red); color: var(--cream); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-weight: 600; }
+.moreopts { justify-self: start; align-self: start; }

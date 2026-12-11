@@ -1,0 +1,192 @@
+1|Shawarma|Levant (Lebanon / Syria)
+1|Hummus|Levant (Lebanon / Syria)
+1|Falafel|Egypt / Levant
+2|Knafeh|Palestine / Levant
+2|Baklava|Turkey
+2|Shakshouka|Tunisia
+2|Couscous|Morocco / Algeria / Tunisia
+3|Mutabbaq|Saudi Arabia / Yemen
+3|Machboos|Kuwait / UAE / Bahrain
+3|Harees|UAE / Gulf
+3|Jareesh|Saudi Arabia
+3|Maqluba|Palestine / Jordan
+2|Molokhia|Egypt
+3|Mahshi|Egypt
+3|Fattah|Egypt
+3|Sfiha|Lebanon / Syria
+3|Shish taouk|Lebanon
+3|Kleicha|Iraq
+3|Dolma|Turkey
+2|Adana kebabı|Turkey
+3|Pide|Turkey
+3|Manti (food)|Turkey / Central Asia
+3|Börek|Turkey
+3|Ayran|Turkey
+3|Ash reshteh|Iran
+3|Zereshk polo|Iran
+3|Kuku sabzi|Iran
+2|Pesto|Italy
+2|Gnocchi|Italy
+2|Panna cotta|Italy
+3|Polenta|Italy
+3|Panettone|Italy
+3|Saltimbocca|Italy
+3|Vitello tonnato|Italy
+3|Jamón ibérico|Spain
+3|Pulpo a la gallega|Spain
+3|Croquetas|Spain
+3|Salmorejo|Spain
+2|Escargot|France
+2|Éclair|France
+3|Soufflé|France
+3|Crêpe Suzette|France
+3|Pot-au-feu|France
+3|Tartiflette|France
+3|Madeleine (cake)|France
+2|Steak frites|Belgium / France
+2|Moules-frites|Belgium
+3|Speculaas|Netherlands / Belgium
+3|Haring (herring)|Netherlands
+2|Pretzel|Germany
+3|Spätzle|Germany
+3|Knödel|Germany / Austria
+2|Apfelstrudel|Austria
+3|Raclette|Switzerland
+2|Swedish meatballs|Sweden
+2|Cinnamon roll|Sweden
+3|Gravlax|Sweden / Norway
+3|Lutefisk|Norway
+3|Danish pastry|Denmark
+2|Scone|United Kingdom
+2|Bangers and mash|United Kingdom
+3|Toad in the hole|United Kingdom
+3|Eton mess|United Kingdom
+3|Scotch egg|United Kingdom
+3|Soda bread|Ireland
+3|Kielbasa|Poland
+3|Trdelník|Czech Republic
+3|Burek|Balkans (Bosnia)
+3|Sarma (food)|Balkans
+3|Tzatziki|Greece
+3|Loukoumades|Greece
+3|Dolmades|Greece
+2|Blini|Russia
+3|Shashlik|Russia / Central Asia
+3|Plov|Uzbekistan
+3|Varenyky|Ukraine
+3|Chicken Kiev|Ukraine
+1|Hot pot|China
+1|Fried rice|China
+2|Char siu|China
+2|Spring roll|China
+2|Wonton|China
+3|Zongzi|China
+3|Mooncake|China
+3|Lanzhou beef noodles|China
+3|Bubble tea|Taiwan
+3|Beef noodle soup|Taiwan
+3|Gua bao|Taiwan
+1|Sashimi|Japan
+2|Yakitori|Japan
+2|Gyoza|Japan
+3|Katsu curry|Japan
+3|Dorayaki|Japan
+3|Miso soup|Japan
+3|Taiyaki|Japan
+3|Wagyu|Japan
+2|Korean barbecue|South Korea
+3|Kimbap|South Korea
+3|Sundubu-jjigae|South Korea
+3|Bingsu|South Korea
+3|Hotteok|South Korea
+2|Satay|Indonesia / Malaysia
+3|Laksa|Malaysia / Singapore
+3|Bak kut teh|Malaysia / Singapore
+3|Lumpia|Philippines
+3|Lechon|Philippines
+3|Balut|Philippines
+2|Som tam|Thailand
+3|Khao soi|Thailand
+3|Pad kra pao|Thailand
+3|Cao lầu|Vietnam
+3|Amok trey|Cambodia
+3|Mohinga|Myanmar
+1|Samosa|India
+1|Naan|India
+2|Paneer tikka|India
+2|Dal makhani|India
+2|Gulab jamun|India
+2|Chicken tikka masala|United Kingdom (British-Indian)
+3|Pav bhaji|India
+3|Jalebi|India
+3|Lassi|India
+3|Haleem|Pakistan / India
+3|Halwa puri|Pakistan
+3|Karahi|Pakistan
+3|Hoppers (appam)|Sri Lanka
+1|Cheeseburger|United States
+1|Apple pie|United States
+1|Pancake|United States
+2|Mac and cheese|United States
+2|Barbecue ribs|United States
+2|Bagel|United States
+2|Cheesecake|United States
+2|Donut|United States
+2|Lobster roll|United States
+3|Jambalaya|United States
+3|Grits|United States
+3|Biscuits and gravy|United States
+3|Key lime pie|United States
+2|Maple syrup|Canada
+3|Tourtière|Canada
+1|Nachos|Mexico
+2|Tacos al pastor|Mexico
+2|Elote|Mexico
+3|Chilaquiles|Mexico
+3|Tres leches cake|Mexico / Latin America
+3|Cochinita pibil|Mexico
+2|Empanada|Argentina
+2|Dulce de leche|Argentina
+3|Milanesa|Argentina
+3|Alfajor|Argentina
+3|Mate (drink)|Argentina / Uruguay
+3|Churrasco|Brazil
+3|Moqueca|Brazil
+3|Caipirinha|Brazil
+3|Anticucho|Peru
+3|Causa limeña|Peru
+3|Ajiaco|Colombia
+3|Cachapa|Venezuela
+3|Tostones|Caribbean
+3|Mofongo|Puerto Rico
+3|Cuban sandwich|Cuba
+3|Ropa vieja|Cuba
+3|Pavlova|New Zealand / Australia
+3|Meat pie|Australia
+3|Tim Tam|Australia
+2|Chakalaka|South Africa
+3|Malva pudding|South Africa
+3|Fufu|West Africa (Ghana / Nigeria)
+3|Egusi soup|Nigeria
+3|Puff-puff|Nigeria
+3|Kelewele|Ghana
+3|Doro wat|Ethiopia
+3|Mandazi|Kenya / Tanzania
+3|Pilau|East Africa (Kenya / Tanzania)
+3|Rolex (food)|Uganda
+3|Mafé|Senegal / Mali
+3|Thiakry|Senegal
+3|Bissara|Morocco
+3|Rfissa|Morocco
+3|Mechoui|Morocco / Algeria
+3|Chakhchoukha|Algeria
+3|Lablabi|Tunisia
+3|Basbousa|Egypt
+3|Feteer meshaltet|Egypt
+3|Hawawshi|Egypt
+3|Bamia|Egypt / Iraq
+3|Quzi|Iraq
+3|Tashreeb|Iraq
+3|Zaatar|Levant
+3|Labneh|Levant
+3|Halloumi|Cyprus

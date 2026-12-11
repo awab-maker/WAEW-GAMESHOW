@@ -1,0 +1,174 @@
+2|Jumeirah Beach Hotel|Dubai, UAE
+2|Dubai Creek|Dubai, UAE
+2|Global Village (Dubai)|Dubai, UAE
+2|Bab Al Shams|Dubai, UAE
+3|Al Seef|Dubai, UAE
+3|Hatta Dam|Hatta, UAE
+3|Saadiyat Island|Abu Dhabi, UAE
+2|Yas Marina Circuit|Abu Dhabi, UAE
+3|Al Ain Oasis|Al Ain, UAE
+3|Sharjah Mosque|Sharjah, UAE
+3|Al Noor Mosque|Sharjah, UAE
+3|Elephant Rock (AlUla)|AlUla, Saudi Arabia
+3|Edge of the World (Saudi Arabia)|Riyadh, Saudi Arabia
+2|Al-Masjid al-Haram|Mecca, Saudi Arabia
+3|Jeddah Corniche|Jeddah, Saudi Arabia
+3|Al-Balad, Jeddah|Jeddah, Saudi Arabia
+3|Katara Cultural Village|Doha, Qatar
+3|The Pearl-Qatar|Doha, Qatar
+3|Al Bayt Stadium|Al Khor, Qatar
+3|Grand Mosque (Kuwait)|Kuwait City, Kuwait
+3|Mutrah Corniche|Muscat, Oman
+3|Wadi Shab|Oman
+3|Bahrain International Circuit|Bahrain
+3|Tree of Life (Bahrain)|Bahrain
+3|Dead Sea|Jordan / Palestine
+3|Amman Citadel|Amman, Jordan
+3|Church of the Holy Sepulchre|Jerusalem
+3|Western Wall|Jerusalem
+3|Pigeon Rocks|Beirut, Lebanon
+3|Byblos|Byblos, Lebanon
+3|Krak des Chevaliers|Syria
+3|Temple of Hatshepsut|Luxor, Egypt
+3|Philae|Aswan, Egypt
+3|Saint Catherine's Monastery|Sinai, Egypt
+3|Bibliotheca Alexandrina|Alexandria, Egypt
+3|Mosque of Muhammad Ali|Cairo, Egypt
+3|Leptis Magna|Libya
+3|Great Mosque of Kairouan|Kairouan, Tunisia
+3|Ait Benhaddou|Morocco
+3|Majorelle Garden|Marrakesh, Morocco
+3|Maqam Echahid|Algiers, Algeria
+2|Blue Mosque, Yerevan|Yerevan, Armenia
+3|Flame Towers|Baku, Azerbaijan
+3|Registan|Samarkand, Uzbekistan
+3|Bayterek Tower|Astana, Kazakhstan
+2|Maiden's Tower|Istanbul, Turkey
+3|Bosphorus Bridge|Istanbul, Turkey
+3|Mount Nemrut|Turkey
+3|Sumela Monastery|Trabzon, Turkey
+2|Louvre Pyramid|Paris, France
+2|Pont du Gard|France
+3|Carcassonne|France
+3|Château de Chambord|France
+3|Promenade des Anglais|Nice, France
+3|Pont Neuf|Paris, France
+2|St Mark's Basilica|Venice, Italy
+2|Grand Canal (Venice)|Venice, Italy
+2|Florence Cathedral|Florence, Italy
+3|Ponte Vecchio|Florence, Italy
+3|Amalfi Coast|Italy
+3|Cinque Terre|Italy
+3|Pompeii|Italy
+3|Trulli of Alberobello|Italy
+3|Spanish Steps|Rome, Italy
+2|Santiago Bernabéu Stadium|Madrid, Spain
+2|Camp Nou|Barcelona, Spain
+3|Royal Palace of Madrid|Madrid, Spain
+3|Casa Batlló|Barcelona, Spain
+3|City of Arts and Sciences|Valencia, Spain
+3|Santiago de Compostela Cathedral|Spain
+3|Pena Palace|Sintra, Portugal
+3|Jerónimos Monastery|Lisbon, Portugal
+3|Dom Luís I Bridge|Porto, Portugal
+2|Westminster Abbey|London, UK
+2|St Paul's Cathedral|London, UK
+3|Trafalgar Square|London, UK
+3|Piccadilly Circus|London, UK
+3|Old Trafford|Manchester, UK
+2|Anfield|Liverpool, UK
+2|Wembley Stadium|London, UK
+3|Windsor Castle|Windsor, UK
+3|Giant's Causeway|Northern Ireland, UK
+3|Cliffs of Moher|Ireland
+3|Rijksmuseum|Amsterdam, Netherlands
+3|Kinderdijk|Netherlands
+3|Grand-Place|Brussels, Belgium
+3|Manneken Pis|Brussels, Belgium
+3|Reichstag building|Berlin, Germany
+3|Berlin Wall|Berlin, Germany
+3|Allianz Arena|Munich, Germany
+3|Schönbrunn Palace|Vienna, Austria
+3|Hallstatt|Austria
+3|Chapel Bridge|Lucerne, Switzerland
+3|Lake Bled|Slovenia
+3|Dubrovnik|Croatia
+3|Plitvice Lakes National Park|Croatia
+3|Santorini|Greece
+3|Meteora|Greece
+3|Wawel Castle|Kraków, Poland
+3|Peterhof Palace|Russia
+3|Winter Palace|Saint Petersburg, Russia
+3|Nyhavn|Copenhagen, Denmark
+3|Little Mermaid statue|Copenhagen, Denmark
+3|Geirangerfjord|Norway
+3|Blue Lagoon (geothermal spa)|Iceland
+3|Northern lights|Arctic (Norway / Iceland / Finland)
+1|Central Park|New York City, USA
+2|Flatiron Building|New York City, USA
+2|Walk of Fame|Los Angeles, USA
+2|Alcatraz Island|San Francisco, USA
+2|Disneyland|California, USA
+3|Washington Monument|Washington, D.C., USA
+2|Pentagon|Virginia, USA
+3|Willis Tower|Chicago, USA
+3|Cloud Gate|Chicago, USA
+3|Bellagio fountains|Las Vegas, USA
+3|Hoover Dam|USA
+3|Yosemite Valley|California, USA
+3|Old Faithful|Yellowstone, USA
+3|Monument Valley|USA
+3|Kennedy Space Center|Florida, USA
+3|Chateau Frontenac|Quebec City, Canada
+3|Moraine Lake|Canada
+3|Palacio de Bellas Artes|Mexico City, Mexico
+3|Tulum|Mexico
+2|Copacabana|Rio de Janeiro, Brazil
+3|Maracanã Stadium|Rio de Janeiro, Brazil
+3|Selarón Steps|Rio de Janeiro, Brazil
+3|Perito Moreno Glacier|Argentina
+3|Salar de Uyuni|Bolivia
+3|Galápagos Islands|Ecuador
+3|Panama Canal|Panama
+3|Torres del Paine|Chile
+3|El Castillo (Chichen Itza)|Mexico
+2|Mount Everest|Nepal / China
+3|Victoria Memorial, Kolkata|Kolkata, India
+3|Meenakshi Temple|Madurai, India
+3|Mysore Palace|Mysore, India
+3|Charminar|Hyderabad, India
+3|Amber Fort|Jaipur, India
+3|Sigiriya|Sri Lanka
+3|Paro Taktsang|Bhutan
+3|Bund (Shanghai)|Shanghai, China
+3|Canton Tower|Guangzhou, China
+3|Li River|Guilin, China
+3|Zhangjiajie National Forest Park|China
+3|Temple of Heaven|Beijing, China
+3|Victoria Harbour|Hong Kong
+3|Shibuya Crossing|Tokyo, Japan
+3|Osaka Castle|Osaka, Japan
+3|Todai-ji|Nara, Japan
+3|Arashiyama Bamboo Grove|Kyoto, Japan
+3|N Seoul Tower|Seoul, South Korea
+3|Bukchon Hanok Village|Seoul, South Korea
+3|Bagan|Myanmar
+3|Golden Bridge (Vietnam)|Da Nang, Vietnam
+3|Tanah Lot|Bali, Indonesia
+3|Batu Caves|Kuala Lumpur, Malaysia
+3|Chocolate Hills|Philippines
+3|Banaue Rice Terraces|Philippines
+3|Twelve Apostles (Victoria)|Australia
+3|Bondi Beach|Sydney, Australia
+3|Great Barrier Reef|Australia
+3|Milford Sound|New Zealand
+3|Hobbiton Movie Set|New Zealand
+3|Bora Bora|French Polynesia
+3|Robben Island|Cape Town, South Africa
+3|Cape of Good Hope|South Africa
+3|Avenue of the Baobabs|Madagascar
+3|Lalibela|Ethiopia
+3|Serengeti|Tanzania
+3|Great Mosque of Djenné|Mali
+3|Lake Retba|Senegal
+3|Eye of the Sahara|Mauritania
