@@ -32,8 +32,15 @@ PHOTOS
   Every photo, flag, logo and crest is picked and checked in advance and stored in the site,
   so nothing is fetched at game time and no random pictures show up.
 
+MUSIC
+  Guess the song: the TV shows headphones, your phone shows which song to play. Play it on the
+  speaker (Spotify, Apple Music...), then reveal. Want the site to play the clips itself? Make a
+  pack in the Library and drop your own mp3 clips in.
+  Rate it: out of 10, tier list, or overrated/underrated. Albums, songs or both.
+  Finish the lyric: the answer shows the missing words and the song.
+
 GAMES WITHOUT PLAYERS
-  Master debater, Hot takes, Would you rather, Roast battle and Doomsday draft need no players.
+  Master debater, Hot takes, Would you rather, Roast battle, Doomsday draft and Rate it need no players.
   The big button just goes to the next card. Want winners? Open "More options" and turn on "Keep score".
   Card games can have a countdown timer. Pause / +15s / reset from the phone, or T on the laptop.
 
