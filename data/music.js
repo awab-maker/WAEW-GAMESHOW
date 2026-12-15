@@ -15,12 +15,6 @@ WAEW_DATA.musicAlbums = `
 1|us| Astroworld — Travis Scott (2018)
 2|us| Rodeo — Travis Scott (2015)
 2|us| Utopia — Travis Scott (2023)
-1|us| The College Dropout — Kanye West (2004)
-1|us| Graduation — Kanye West (2007)
-1|us| My Beautiful Dark Twisted Fantasy — Kanye West (2010)
-2|us| 808s & Heartbreak — Kanye West (2008)
-2|us| Late Registration — Kanye West (2005)
-3|us| Yeezus — Kanye West (2013)
 2|us| 2014 Forest Hills Drive — J. Cole (2014)
 3|us| KOD — J. Cole (2018)
 1|us| The Marshall Mathers LP — Eminem (2000)
@@ -29,7 +23,6 @@ WAEW_DATA.musicAlbums = `
 2|us| Get Rich or Die Tryin' — 50 Cent (2003)
 2|us| The Blueprint — Jay-Z (2001)
 3|us| Reasonable Doubt — Jay-Z (1996)
-2|us| Watch the Throne — Jay-Z & Kanye West (2011)
 2|us| Illmatic — Nas (1994)
 2|us| Ready to Die — The Notorious B.I.G. (1994)
 3|us| All Eyez on Me — 2Pac (1996)
@@ -52,9 +45,9 @@ WAEW_DATA.musicAlbums = `
 3|us| Culture — Migos (2017)
 3|us| Goodbye & Good Riddance — Juice WRLD (2018)
 3|us| Heroes & Villains — Metro Boomin (2022)
-1|uk| Psychodrama — Dave (2019)
-1|uk| We're All Alone in This Together — Dave (2021)
-1|uk| Gang Signs & Prayer — Stormzy (2017)
+2|uk| Psychodrama — Dave (2019)
+3|uk| We're All Alone in This Together — Dave (2021)
+2|uk| Gang Signs & Prayer — Stormzy (2017)
 2|uk| Heavy Is the Head — Stormzy (2019)
 3|uk| This Is What I Mean — Stormzy (2022)
 2|uk| Konnichiwa — Skepta (2016)
@@ -62,10 +55,9 @@ WAEW_DATA.musicAlbums = `
 2|uk| Common Sense — J Hus (2017)
 3|uk| Big Conspiracy — J Hus (2020)
 3|uk| Beautiful and Brutal Yard — J Hus (2023)
-1|uk| Can't Rush Greatness — Central Cee (2025)
+2|uk| Can't Rush Greatness — Central Cee (2025)
 2|uk| 23 — Central Cee (2022)
 3|uk| Edna — Headie One (2020)
-3|uk| Made in the Manor — Kano (2016)
 2|uk| Disc-Overy — Tinie Tempah (2010)
 1|afro| African Giant — Burna Boy (2019)
 1|afro| Twice as Tall — Burna Boy (2020)
@@ -74,7 +66,7 @@ WAEW_DATA.musicAlbums = `
 1|afro| Made in Lagos — Wizkid (2020)
 2|afro| More Love, Less Ego — Wizkid (2022)
 3|afro| Ayo — Wizkid (2014)
-2|afro| Rave & Roses — Rema (2023)
+2|afro| Rave & Roses — Rema (2022)
 2|afro| Timeless — Davido (2023)
 2|afro| A Good Time — Davido (2019)
 2|afro| Born in the Wild — Tems (2024)
@@ -88,7 +80,7 @@ WAEW_DATA.musicAlbums = `
 1|arab| Tamally Maak — Amr Diab (2000)
 1|arab| Nour El Ain — Amr Diab (1996)
 2|arab| Ah W Noss — Nancy Ajram (2004)
-2|arab| Ya Salam — Nancy Ajram (2003)
+2|arab| Ya Salam — Nancy Ajram (2001)
 `;
 
 WAEW_DATA.musicSongs = `
@@ -110,13 +102,7 @@ WAEW_DATA.musicSongs = `
 1|us| SICKO MODE — Travis Scott (2018)
 2|us| goosebumps — Travis Scott (2016)
 2|us| Antidote — Travis Scott (2015)
-3|us| FE!N — Travis Scott (2023)
-1|us| Stronger — Kanye West (2007)
-1|us| Gold Digger — Kanye West (2005)
-2|us| Power — Kanye West (2010)
-2|us| Heartless — Kanye West (2008)
-3|us| Runaway — Kanye West (2010)
-2|us| Ni**as in Paris — Jay-Z & Kanye West (2011)
+2|us| FE!N — Travis Scott (2023)
 1|us| Empire State of Mind — Jay-Z & Alicia Keys (2009)
 1|us| Lose Yourself — Eminem (2002)
 1|us| Without Me — Eminem (2002)
@@ -125,13 +111,11 @@ WAEW_DATA.musicSongs = `
 2|us| Rap God — Eminem (2013)
 2|us| Stan — Eminem (2000)
 1|us| In da Club — 50 Cent (2003)
-2|us| Candy Shop — 50 Cent (2005)
 2|us| Drop It Like It's Hot — Snoop Dogg (2004)
 2|us| Still D.R.E. — Dr. Dre & Snoop Dogg (1999)
 1|us| Gangsta's Paradise — Coolio (1995)
 2|us| Juicy — The Notorious B.I.G. (1994)
 2|us| California Love — 2Pac & Dr. Dre (1995)
-2|us| Lollipop — Lil Wayne (2008)
 2|us| A Milli — Lil Wayne (2008)
 1|us| Sunflower — Post Malone & Swae Lee (2018)
 1|us| rockstar — Post Malone (2017)
@@ -151,31 +135,28 @@ WAEW_DATA.musicSongs = `
 2|us| Hey Ya! — OutKast (2003)
 3|us| Ms. Jackson — OutKast (2000)
 2|us| The Box — Roddy Ricch (2019)
-2|us| Mo Bamba — Sheck Wes (2017)
+3|us| Mo Bamba — Sheck Wes (2017)
 3|us| No Role Modelz — J. Cole (2014)
 3|us| Middle Child — J. Cole (2019)
 3|us| EARFQUAKE — Tyler, The Creator (2019)
-3|us| Carnival — Kanye West & Ty Dolla $ign (2024)
 1|uk| Sprinter — Dave & Central Cee (2023)
 2|uk| Doja — Central Cee (2022)
 2|uk| Band4Band — Central Cee & Lil Baby (2024)
-2|uk| Obsessed with You — Central Cee (2022)
-2|uk| Shut Up — Stormzy (2015)
+3|uk| Obsessed with You — Central Cee (2022)
+3|uk| Shut Up — Stormzy (2015)
 2|uk| Vossi Bop — Stormzy (2019)
-2|uk| Big for Your Boots — Stormzy (2017)
-2|uk| Own It — Stormzy (2019)
+3|uk| Big for Your Boots — Stormzy (2017)
+3|uk| Own It — Stormzy (2019)
 2|uk| Funky Friday — Dave (2018)
 3|uk| Location — Dave (2019)
-2|uk| Shutdown — Skepta (2015)
+3|uk| Shutdown — Skepta (2015)
 3|uk| That's Not Me — Skepta (2014)
 2|uk| Bonkers — Dizzee Rascal & Armand Van Helden (2009)
 3|uk| Dance wiv Me — Dizzee Rascal (2008)
 2|uk| Pass Out — Tinie Tempah (2010)
-2|uk| Did You See — J Hus (2017)
+3|uk| Did You See — J Hus (2017)
 3|uk| Who Told You — J Hus & Drake (2023)
-3|uk| Ain't It Different — Headie One, AJ Tracey & Stormzy (2020)
-2|uk| Ladbroke Grove — AJ Tracey (2019)
-3|uk| Rain — Aitch & AJ Tracey (2020)
+3|uk| Ladbroke Grove — AJ Tracey (2019)
 1|afro| Calm Down — Rema & Selena Gomez (2022)
 1|afro| Essence — Wizkid & Tems (2020)
 1|afro| Last Last — Burna Boy (2022)
@@ -189,28 +170,24 @@ WAEW_DATA.musicSongs = `
 2|afro| Unavailable — Davido (2023)
 2|afro| Come Closer — Wizkid & Drake (2017)
 2|afro| Ojuelegba — Wizkid (2014)
-2|afro| Free Mind — Tems (2020)
+3|afro| Free Mind — Tems (2020)
 2|afro| Rush — Ayra Starr (2022)
 2|afro| Peru — Fireboy DML (2021)
 2|afro| Buga (Lo Lo Lo) — Kizz Daniel & Tekno (2022)
-2|afro| Terminator — Asake (2022)
+3|afro| Terminator — Asake (2022)
 3|afro| Lonely at the Top — Asake (2023)
-3|afro| Ku Lo Sa — Oxlade (2022)
 3|afro| Soweto — Victony (2022)
 3|afro| Commas — Ayra Starr (2024)
-3|afro| Joha — Asake (2022)
 1|arab| Tamally Maak — Amr Diab (2000)
 1|arab| Nour El Ain — Amr Diab (1996)
 2|arab| Ah W Noss — Nancy Ajram (2004)
 2|arab| Bahebak Wahashteeny — Hussain Al Jassmi (2013)
 2|arab| Boshret Kheir — Hussain Al Jassmi (2014)
 2|arab| Al Amaken — Mohammed Abdu (2000)
-1|arab| Enta Omri — Umm Kulthum (1964)
-2|arab| Ana Dammi Falastini — Mohammed Assaf (2015)
+2|arab| Enta Omri — Umm Kulthum (1964)
 2|arab| Number One — Mohamed Ramadan (2018)
-2|arab| From Gaza, With Love — Saint Levant (2023)
 3|arab| Very Few Friends — Saint Levant (2022)
-3|arab| El Bakht — Wegz (2021)
+2|arab| El Bakht — Wegz (2021)
 `;
 
 WAEW_DATA.musicLyrics = `
@@ -218,15 +195,13 @@ WAEW_DATA.musicLyrics = `
 1|us| Guess who's ___ :: back — Without Me, Eminem
 1|us| Will the real Slim Shady please stand ___ :: up — The Real Slim Shady, Eminem
 2|us| I'm beginning to feel like a rap ___ :: god — Rap God, Eminem
-1|us| Sit down, be ___ :: humble — HUMBLE., Kendrick Lamar
+1|us| Be ___, sit down :: humble — HUMBLE., Kendrick Lamar
 1|us| They not like ___ :: us — Not Like Us, Kendrick Lamar
 2|us| We gon' be ___ :: alright — Alright, Kendrick Lamar
 2|us| I got loyalty, got royalty inside my ___ :: DNA — DNA., Kendrick Lamar
 1|us| Started from the bottom, now we ___ :: here — Started from the Bottom, Drake
 2|us| I only love my bed and my ___, I'm sorry :: mama — God's Plan, Drake
 2|us| You used to call me on my ___ :: cell phone — Hotline Bling, Drake
-1|us| That that don't kill me can only make me ___ :: stronger — Stronger, Kanye West
-2|us| No one man should have all that ___ :: power — Power, Kanye West
 1|us| Concrete jungle where dreams are ___ of :: made — Empire State of Mind, Jay-Z & Alicia Keys
 1|us| Go shorty, it's your ___ :: birthday — In da Club, 50 Cent
 2|us| Drop it like it's ___ :: hot — Drop It Like It's Hot, Snoop Dogg
@@ -234,15 +209,13 @@ WAEW_DATA.musicLyrics = `
 1|us| I'm gonna take my horse to the old town ___ :: road — Old Town Road, Lil Nas X
 2|us| Push me to the edge, all my friends are ___ :: dead — XO Tour Llif3, Lil Uzi Vert
 2|us| Apple bottom jeans, boots with the ___ :: fur — Low, Flo Rida
-2|us| Mo money, mo ___ :: problems — Mo Money Mo Problems, The Notorious B.I.G.
+2|us| It's like the more money we come across, the more ___ we see :: problems — Mo Money Mo Problems, The Notorious B.I.G.
 2|us| It was all a ___ :: dream — Juicy, The Notorious B.I.G.
-2|us| Now this is the story all about how my life got flipped, turned ___ :: upside down — Fresh Prince theme, Will Smith
+2|us| Now this is a story all about how my life got flipped-turned ___ :: upside down — Fresh Prince theme, Will Smith
 2|us| I said, ooh, I'm blinded by the ___ :: lights — Blinding Lights, The Weeknd
-3|us| Shake it like a Polaroid ___ :: picture — Hey Ya!, OutKast
+2|us| Shake it like a Polaroid ___ :: picture — Hey Ya!, OutKast
 2|uk| Some people think I'm ___, but I just think I'm free :: bonkers — Bonkers, Dizzee Rascal
-2|uk| You're getting too big for your ___ :: boots — Big for Your Boots, Stormzy
 3|uk| Used to wear Gucci, I put it all in the bin 'cause that's not ___ :: me — That's Not Me, Skepta
-2|uk| It's a funky ___ :: Friday — Funky Friday, Dave
 1|afro| Baby, calm ___ :: down — Calm Down, Rema
 1|afro| Last last, na everybody go chop ___ :: breakfast — Last Last, Burna Boy
 1|afro| You don't need no other ___ :: body — Essence, Wizkid & Tems

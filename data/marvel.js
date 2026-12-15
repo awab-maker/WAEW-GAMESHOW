@@ -11,7 +11,7 @@ WAEW_DATA.marvelQuotes = `
 1| "Maximum effort!" :: Deadpool
 1| "Flame on!" :: Johnny Storm / Human Torch
 1| "It's clobberin' time!" :: Ben Grimm / The Thing
-1| "With great power comes great responsibility." :: Uncle Ben (Aunt May says it in the MCU)
+1| "With great power comes great responsibility." :: Uncle Ben (Aunt May in the MCU)
 2| "Dormammu, I've come to bargain." :: Doctor Strange
 2| "That's my secret, Captain. I'm always angry." :: Bruce Banner / Hulk
 2| "We have a Hulk." :: Tony Stark / Iron Man
@@ -39,7 +39,6 @@ WAEW_DATA.marvelQuotes = `
 3| "Bury me in the ocean with my ancestors who jumped from the ships." :: Killmonger
 3| "Part of the journey is the end." :: Tony Stark / Iron Man
 3| "The sun will shine on us again, brother." :: Loki
-3| "It's not about how much we lost. It's about how much we have left." :: Tony Stark / Iron Man
 3| "Doth mother know you weareth her drapes?" :: Tony Stark / Iron Man
 3| "You get hurt, hurt 'em back. You get killed… walk it off." :: Steve Rogers / Captain America
 3| "Whatever it takes." :: The Avengers (Captain America says it first)
@@ -83,9 +82,9 @@ WAEW_DATA.marvelEmoji = `
 3| 🎭🔵💛 :: Mystique
 3| 🌙🥷 :: Moon Knight
 3| ⚖️💚👩 :: She-Hulk
-3| 🦇😈⚖️ :: Daredevil
+3| 😈⚖️🦯 :: Daredevil
 3| 💀🔫 :: The Punisher
-3| 🧑‍🔬🤖💛 :: Vision
+3| 🤖💎🟥 :: Vision
 3| 👻🧍 :: Ghost
 3| 🟡☀️🧍 :: Sentry
 3| 🪖🇷🇺🧔 :: Red Guardian
@@ -95,7 +94,7 @@ WAEW_DATA.marvelEmoji = `
 1| 🟢🎭👑💥 :: Avengers: Doomsday
 2| 🕷️🕷️🕷️🏠❌ :: Spider-Man: No Way Home
 2| 🐈‍⬛👑🌊 :: Black Panther: Wakanda Forever
-3| ⭐🌌🦝🌳 :: Guardians of the Galaxy
+2| ⭐🌌🦝🌳 :: Guardians of the Galaxy
 3| 🔨🌈💥 :: Thor: Ragnarok
 `;
 

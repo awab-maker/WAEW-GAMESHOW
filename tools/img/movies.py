@@ -1,14 +1,14 @@
 """Build the movie sets from a picked TMDB list (see TheDiscDb/data tmdb.json files).
-usage: python3 -I movies.py pick.json <downloaded image dir> <font.ttf>
+usage: python3 -I movies.py pick.json[,pick2.json] <downloaded image dir> <font.ttf>
 Writes img/movies/{p,s,c}<id>.jpg and .cache/movies.json rows [lvl, title, rel, sub, tag, kind]."""
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-pick = json.load(open(sys.argv[1])); src = sys.argv[2]; font = sys.argv[3]
+pick = [x for f in sys.argv[1].split(',') for x in json.load(open(f))]; src = sys.argv[2]; font = sys.argv[3]
 OUTD = os.path.join(ROOT, 'img', 'movies'); os.makedirs(OUTD, exist_ok=True)
 # scenes with text on them, or not a clear scene -> use the next backdrop / drop
-NOSCENE = {'Fury', 'Creed', 'Click', 'It Follows', 'Project X'}
-DROP = {'BlacKkKlansman', 'American Pie', 'American Reunion', 'American Pie 2', 'American Wedding', 'Fifty Shades of Grey', 'Fifty Shades Darker', 'Fifty Shades Freed'}
+NOSCENE = {'Fury', 'Creed', 'Click', 'It Follows', 'Project X', 'Naruto'}
+DROP = {'Black Mirror', 'BlacKkKlansman', 'American Pie', 'American Reunion', 'American Pie 2', 'American Wedding', 'Fifty Shades of Grey', 'Fifty Shades Darker', 'Fifty Shades Freed'}
 def F(sz, w='Bold'):
     f = ImageFont.truetype(font, sz); f.set_variation_by_name(w); return f
 def save(im, rel, q=80):
@@ -26,23 +26,24 @@ def cast_card(x, rel):
         name = c[0]; f = F(34)
         while d.textlength(name, font=f) > pw + 30 and f.size > 20: f = F(f.size - 2)
         d.text((px + pw / 2, y0 + ph + 48), name, font=f, fill='#161616', anchor='mm')
-    save(card, rel, 82)
+    save(card, rel, 72)
 rows = []
 for x in pick:
     if x['title'] in DROP: continue
     i = x['id']; sub = x['year']
-    tag = ' '.join(t for t, ok in [('anim', 'Animation' in x['genres']), ('old', x['year'] < '2000'), ('new', x['year'] >= '2010')] if ok)
+    tv = x.get('kind') == 'tv'
+    tag = ' '.join(t for t, ok in [('tv', tv), ('anim', 'Animation' in x.get('genres', [])), ('old', x['year'] < '2000'), ('new', x['year'] >= '2010'), ('newest', not tv and x['year'] >= '2024')] if ok)
     # poster
     p = os.path.join(src, f'p{i}.jpg')
     if os.path.exists(p):
-        im = Image.open(p); im.thumbnail((780, 1170)); rel = f'img/movies/p{i}.jpg'; save(im, rel, 80)
+        im = Image.open(p); im.thumbnail((780, 1170)); rel = f'img/movies/p{i}.jpg'; save(im, rel, 76)
         rows.append([x['lvl'], x['title'], rel, sub, tag, 'poster'])
     # scene: main backdrop unless it has text, else first alternative
     cand = [f'b{i}.jpg'] if x['title'] not in NOSCENE else []
     for c in cand:
         p = os.path.join(src, c)
         if os.path.exists(p):
-            im = Image.open(p); im.thumbnail((1280, 720)); rel = f'img/movies/s{i}.jpg'; save(im, rel, 80)
+            im = Image.open(p); im.thumbnail((1280, 720)); rel = f'img/movies/s{i}.jpg'; save(im, rel, 74)
             rows.append([x['lvl'], x['title'], rel, sub, tag, 'scene']); break
     if len([c for c in x['cast'] if c[2]]) >= 4:
         rel = f'img/movies/c{i}.jpg'; cast_card(x, rel); rows.append([x['lvl'], x['title'], rel, sub, tag, 'cast'])

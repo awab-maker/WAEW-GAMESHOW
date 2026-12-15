@@ -63,8 +63,12 @@ const hasImg = set => (IMG()[set] || []).length > 0;
 const stored = (set, fallback) => hasImg(set) ? imgRows(set) : fallback();
 const LOGO_FILE = /\.svg$|logo|symbol|emblem|icon|badge|crest|wordmark|monogram|coat_of_arms/i;
 
-const MOVIE_SET = { key: 'set', label: 'Which movies', def: 'all', ch: [['all', 'Everything'], ['anim', 'Animated'], ['old', 'Before 2000'], ['new', '2010 onwards']] };
-const movieRows = (k, set) => imgRows(k).filter(r => !set || set === 'all' || (r.tag || '').split(' ').includes(set));
+const TOPIC = { key: 'topic', label: 'Topic', def: 'all', ch: [['all', 'Everything'], ['general', 'General'], ['movies', 'Movies & TV']] };
+const topicRows = (gen, mov, t) => [...(t !== 'movies' ? parseList(gen) : []), ...(t !== 'general' ? parseList(mov) : [])];
+const EMOJI_SET = { key: 'set', label: 'Which', def: 'movies', ch: [['movies', 'Movies'], ['tv', 'TV shows'], ['all', 'Both']] };
+const MOVIE_SET = { key: 'set', label: 'Which', def: 'all', ch: [['all', 'All movies'], ['newest', 'New (2024 on)'], ['anim', 'Animated'], ['old', 'Before 2000'], ['tv', 'TV shows']] };
+const movieRows = (k, set) => imgRows(k).filter(r => { const t = (r.tag || '').split(' '); return set === 'tv' ? t.includes('tv') : !t.includes('tv') && (!set || set === 'all' || t.includes(set)); });
+const LYRIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats']] };
 const MUSIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats'], ['arab', 'Arabic']] };
 const FORMATS = [
   // photo games (checked images stored with the site)
@@ -94,6 +98,9 @@ const FORMATS = [
     rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
   { id: 'marvelquote', g: 'Marvel · Doomsday', title: 'Who said it?', blurb: 'A famous Marvel line. Name the character.', type: 'text', c: 'c1', list: 'marvelQuotes', label: 'Who said it?' },
   { id: 'marvelemoji', g: 'Marvel · Doomsday', title: 'Emoji Marvel', blurb: 'Emoji clues for heroes, villains and films.', type: 'text', c: 'c4', list: 'marvelEmoji', emoji: true, label: 'Guess the Marvel character or film' },
+  { id: 'tiermarvel', g: 'Marvel · Doomsday', title: 'Tier list: Marvel characters', blurb: 'Characters come up one by one. Put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c3', scoring: false, tier: true,
+    opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
+    rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
   { id: 'marveldraft', g: 'Marvel · Doomsday', title: 'Draft your Doomsday team', blurb: 'Draft heroes to beat Doctor Doom, then argue who wins.', type: 'text', c: 'c0', list: 'marvelDraft', label: 'Doomsday draft', scoring: false, timer: 60 },
   // movies (posters, stills and cast photos from TMDB, stored with the site)
   { id: 'mposter', g: 'Movies', title: 'Guess the movie from the poster', blurb: 'Starts zoomed in on the poster, so the title is hidden. Reveal shows the whole poster.', type: 'wiki', c: 'c1', zoomable: true, zoomOn: true, focusBand: [.2, .7],
@@ -102,26 +109,43 @@ const FORMATS = [
     opts: [MOVIE_SET], rows: o => movieRows('movieScene', o.set) },
   { id: 'mcast', g: 'Movies', title: 'Guess the movie from the cast', blurb: 'Four of the main actors come up. Name the film they were all in.', type: 'wiki', c: 'c4',
     opts: [MOVIE_SET], rows: o => movieRows('movieCast', o.set) },
+  { id: 'movie', g: 'Movies', title: 'Emoji movies & shows', blurb: 'The film or show in emojis. Name it.', type: 'text', c: 'c2', emoji: true,
+    opts: [EMOJI_SET], label: o => o.set === 'tv' ? 'Guess the TV show' : o.set === 'all' ? 'Guess the movie or show' : 'Guess the movie',
+    textRows: o => [...(o.set !== 'tv' ? [...parseList('movieEmoji'), ...parseList('movieEmojiNew')] : []), ...(o.set !== 'movies' ? parseList('tvEmoji') : [])] },
+  { id: 'mquote', g: 'Movies', title: 'Movie & TV quotes', blurb: 'A famous line. Name the movie or show it\'s from.', type: 'text', c: 'c0', list: 'movieQuotes', label: 'Which movie or show?' },
+  { id: 'mrate', g: 'Movies', title: 'Rate it: movies & shows', blurb: 'A poster comes up. Rate it out of 10, or call it overrated or underrated.', type: 'wiki', c: 'c3', scoring: false, instant: true,
+    opts: [{ key: 'mode', label: 'How', def: 'rate', ch: [['rate', 'Out of 10'], ['over', 'Overrated or underrated']] }, MOVIE_SET],
+    ask: o => o.mode === 'over' ? 'Overrated or underrated?' : 'Rate it out of 10', rows: o => movieRows('moviePoster', o.set) },
+  { id: 'mtier', g: 'Movies', title: 'Tier list: movies & shows', blurb: 'Posters come up one by one. Argue, then put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c1', scoring: false, tier: true,
+    opts: [MOVIE_SET], rows: o => movieRows('moviePoster', o.set) },
+  { id: 'mhot', g: 'Movies', title: 'Movie & TV hot takes', blurb: 'Hot takes about films and shows to argue about.', type: 'text', c: 'c4', list: 'movieHotTakes', label: 'Hot take', scoring: false },
+  { id: 'mwyr', g: 'Movies', title: 'Movie & TV would you rather', blurb: 'Would you rather, film and TV edition.', type: 'text', c: 'c2', list: 'movieWyr', label: 'Would you rather', scoring: false },
   // quiz cards
   // music
   { id: 'rateit', g: 'Music', title: 'Rate it', blurb: 'A famous album or song comes up. Rate it out of 10, put it in a tier, or call it overrated.', type: 'text', c: 'c3', scoring: false,
-    opts: [{ key: 'mode', label: 'How', def: 'rate', ch: [['rate', 'Out of 10'], ['tier', 'Tier list'], ['over', 'Overrated or underrated']] },
+    opts: [{ key: 'mode', label: 'How', def: 'rate', ch: [['rate', 'Out of 10'], ['over', 'Overrated or underrated']] },
       { key: 'what', label: 'What', def: 'both', ch: [['both', 'Albums & songs'], ['albums', 'Albums'], ['songs', 'Songs']] }, MUSIC_GENRE],
-    label: o => o.mode === 'tier' ? 'Which tier? S · A · B · C · D' : o.mode === 'over' ? 'Overrated or underrated?' : 'Rate it out of 10',
+    label: o => o.mode === 'over' ? 'Overrated or underrated?' : 'Rate it out of 10',
     textRows: o => [...(o.what !== 'songs' ? musicRows('musicAlbums', o.genre) : []), ...(o.what !== 'albums' ? musicRows('musicSongs', o.genre) : [])] },
-  { id: 'songplay', g: 'Music', title: 'Guess the song', blurb: 'Your phone shows the song, you play it on the speaker. First to name it gets the point.', type: 'text', c: 'c1',
-    opts: [MUSIC_GENRE], label: 'Guess the song', cardText: '🎧🎶', textRows: o => musicRows('musicSongs', o.genre) },
+  { id: 'songplay', g: 'Music', title: 'Guess the song', blurb: 'Speaker: your phone tells you which song to play, players name it. Emoji: the song is drawn in emojis on the TV.', type: 'text', c: 'c1',
+    opts: [{ key: 'clue', label: 'Clue', def: 'speaker', ch: [['speaker', 'You play it on the speaker'], ['emoji', 'Emoji clue on the TV']] }, MUSIC_GENRE],
+    label: o => o.clue === 'emoji' ? 'Guess the song' : 'Name the song when you hear it', emoji: true,
+    cardText: o => o.clue === 'emoji' ? null : '🎧', hostNote: o => o.clue === 'emoji' ? '' : 'Play this song on the speaker now, then reveal',
+    textRows: o => o.clue === 'emoji' ? parseList('songEmoji') : musicRows('musicSongs', o.genre) },
+  { id: 'tiermusic', g: 'Music', title: 'Tier list: albums & songs', blurb: 'Albums or songs come up one by one. Put each in S, A, B, C or D. The TV builds the tier list.', type: 'text', c: 'c0', scoring: false, tier: true,
+    opts: [{ key: 'what', label: 'What', def: 'albums', ch: [['albums', 'Albums'], ['songs', 'Songs'], ['both', 'Both']] }, MUSIC_GENRE], label: 'Tier it',
+    textRows: o => [...(o.what !== 'songs' ? musicRows('musicAlbums', o.genre) : []), ...(o.what !== 'albums' ? musicRows('musicSongs', o.genre) : [])] },
   { id: 'lyric', g: 'Music', title: 'Finish the lyric', blurb: 'A famous line with the end missing. Finish it, name the song for a bonus.', type: 'text', c: 'c4',
-    opts: [MUSIC_GENRE], label: 'Finish the lyric', textRows: o => musicRows('musicLyrics', o.genre) },
+    opts: [LYRIC_GENRE], label: 'Finish the lyric', textRows: o => musicRows('musicLyrics', o.genre) },
   { id: 'trivia', g: 'Quiz cards', title: 'Question / torture challenge', blurb: 'Quick-fire trivia. Wrong answer = torture prop.', type: 'text', c: 'c1', list: 'trivia', label: 'Question' },
   { id: 'tf', g: 'Quiz cards', title: 'True or false', blurb: 'Surprising facts and myths.', type: 'text', c: 'c3', list: 'trueFalse', label: 'True or false?' },
   { id: 'capital', g: 'Quiz cards', title: 'Name the capital', blurb: 'A country comes up, name its capital.', type: 'text', c: 'c0', list: 'capitals', label: "What's the capital of" },
-  { id: 'movie', g: 'Quiz cards', title: 'Guess the movie', blurb: 'Emoji clues on a big card.', type: 'text', c: 'c4', list: 'movieEmoji', emoji: true, label: 'Guess the movie' },
-  { id: 'song', g: 'Quiz cards', title: 'Guess the song', blurb: 'Emoji clues for big songs.', type: 'text', c: 'c2', list: 'songEmoji', emoji: true, label: 'Guess the song' },
   // talk shows (no winners needed)
   { id: 'debater', g: 'Talk & debate', title: 'Master debater', blurb: 'A debate question and a countdown. No players, no points.', type: 'text', c: 'c2', list: 'debater', label: 'Debate', scoring: false, timer: 60 },
-  { id: 'hot', g: 'Talk & debate', title: 'Hot takes on the couch', blurb: 'Hot take cards to argue about.', type: 'text', c: 'c3', list: 'hotTakes', label: 'Hot take', scoring: false },
-  { id: 'wyr', g: 'Talk & debate', title: 'Would you rather', blurb: 'Question cards, one at a time.', type: 'text', c: 'c1', list: 'wyr', label: 'Would you rather', scoring: false },
+  { id: 'hot', g: 'Talk & debate', title: 'Hot takes on the couch', blurb: 'Hot take cards to argue about.', type: 'text', c: 'c3', list: 'hotTakes', label: 'Hot take', scoring: false,
+    opts: [TOPIC], textRows: o => topicRows('hotTakes', 'movieHotTakes', o.topic) },
+  { id: 'wyr', g: 'Talk & debate', title: 'Would you rather', blurb: 'Question cards, one at a time.', type: 'text', c: 'c1', list: 'wyr', label: 'Would you rather', scoring: false,
+    opts: [TOPIC], textRows: o => topicRows('wyr', 'movieWyr', o.topic) },
   { id: 'pitch', g: 'Talk & debate', title: 'Pitch battle', blurb: 'A random product to pitch. Points for the best pitch.', type: 'text', c: 'c0', list: 'pitch', label: 'Your product', timer: 30 },
   { id: 'roast', g: 'Talk & debate', title: 'Roast battle', blurb: 'Random roast prompts.', type: 'text', c: 'c4', list: 'roast', label: 'Roast', scoring: false, timer: 30 },
 ];
@@ -130,7 +154,7 @@ const scoring = f => f.scoring !== false;
 const musicRows = (k, g) => parseList(k).map(r => {
   const m = r[0].match(/^(\w+)\|\s*(.*)$/); const x = [m ? m[2] : r[0], r[1]]; x.lvl = r.lvl; x.genre = m ? m[1] : ''; return x;
 }).filter(r => !g || g === 'all' || r.genre === g);
-const SPICY = new Set(['debater', 'hot', 'wyr', 'roast']);
+const SPICY = new Set(['debater', 'hot', 'wyr', 'roast', 'mhot', 'mwyr']);
 // difficulty option, added to every built-in game
 const diffOpt = f => SPICY.has(f.id) ? { key: 'diff', label: 'Spice level', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Mild'], ['2', 'Spicy'], ['3', 'Extra spicy']] }
   : { key: 'diff', label: 'Difficulty', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Easy'], ['2', 'Medium'], ['3', 'Hard']] };
@@ -179,12 +203,18 @@ function cropStyle(c) {
 function renderStage(root, st, url) {
   if (!st) return;
   const it = st.item;
-  const scene = st.phase === 'intro' ? 'intro' : st.phase === 'end' ? 'end' : 'item-' + st.round + '-' + (it ? it.key : '');
+  const placed = st.tier ? st.tier.map(r => r.items.map(x => x.key).join(',')).join('|') : '';
+  const scene = (st.phase === 'intro' ? 'intro' : st.phase === 'end' ? 'end' : 'item-' + st.round + '-' + (it ? it.key : '')) + (st.tier ? '#' + placed : '');
   root.className = 'stage t' + (st.theme || 0) + (st.phase === 'ready' ? ' ready' : '') + (st.phase === 'revealed' ? ' revealed' : '') + (st.playing ? ' playing' : '');
   if (root.dataset.scene !== scene) {
     root.dataset.scene = scene; root.dataset.award = st.award ? st.award.ts : ''; root.dataset.flash = st.flashTs || '';
     let h = '';
-    if (st.phase === 'intro') {
+    if (st.tier && st.phase !== 'intro') {
+      const tile = x => x.mediaKey ? `<span class="tt"><img src="${esc(url(x.mediaKey))}" alt=""><i>${esc(x.name)}</i></span>` : `<span class="tt txt">${esc(x.name)}</span>`;
+      const board = `<div class="tierboard">${st.tier.map(r => `<div class="trow"><b class="tl tl-${r.t}">${r.t}</b><div class="tits">${r.items.map(tile).join('')}</div></div>`).join('')}</div>`;
+      h += st.phase === 'end' ? `<div class="tierwrap end"><span class="sticker red kick">${esc(st.title)}</span>${board}</div>`
+        : `<div class="tierwrap"><div class="tiercur"><span class="sticker ink">${esc(st.title)} · ${st.round}/${st.total}</span><div class="tiermedia">${mediaHTML(it, url)}</div>${it.kind === 'image' ? `<div class="tiername">${esc(it.name)}</div>` : ''}</div>${board}</div>`;
+    } else if (st.phase === 'intro') {
       h += `<div class="st-title"><span class="sticker red kick">${esc(st.kicker || 'Game on')}</span><h1>${esc(st.title)}</h1>
         <div class="st-players">${st.players.map(p => `<span class="sticker">${esc(p.name)}</span>`).join('')}</div></div>`;
     } else if (st.phase === 'end') {
@@ -197,6 +227,7 @@ function renderStage(root, st, url) {
     } else {
       h += `<span class="sticker ink roundtag">${esc(st.title)} · ${st.round}/${st.total}</span>`;
       h += `<div class="media">${mediaHTML(it, url)}</div>`;
+      if (it.ask) h += `<span class="sticker red asktag">${esc(it.ask)}</span>`;
       if (it.answer || it.sub) h += `<div class="reveal-banner"><b>${esc(it.answer || it.sub)}</b>${it.answer && it.sub ? `<span>${esc(it.sub)}</span>` : ''}</div>`;
       h += `<div class="cover"><span class="sticker red" style="justify-self:center">${esc(st.title)}</span><h1>${st.round === st.total ? 'Last one!' : 'Round ' + st.round}</h1><span class="sticker" style="justify-self:center">${st.round} of ${st.total}</span></div>`;
     }
@@ -283,7 +314,7 @@ function timerView() {
   return { sec: Math.ceil(timerLeft() / 1000), running: !!t.endsAt, done: t.done };
 }
 function timerCmd(a) {
-  const t = G && G.timer; if (!t) return;
+  const t = G && G.timer; if (!t || !(G.phase === 'shown' || G.phase === 'revealed')) return;
   if (a === 'toggle') { if (t.endsAt) { t.left = timerLeft(); t.endsAt = null; } else { if (t.done || t.left <= 0) t.left = t.dur; t.done = false; t.endsAt = Date.now() + t.left; } }
   if (a === 'reset') { t.left = t.dur; t.done = false; t.endsAt = null; }
   if (a === 'plus') { if (t.endsAt) t.endsAt += 15000; else t.left += 15000; t.done = false; }
@@ -303,7 +334,8 @@ function stageState() {
     title: G.title, kicker: G.kicker, phase: G.phase, round: G.idx + 1, total: G.items.length, theme: G.phase === 'intro' || G.phase === 'end' ? 0 : (G.idx % 4),
     noScore: G.noScore, playing: !!playingSrc, award: G.award, flashTs: G.flashTs, timer: timerView(),
     players: G.players.map(p => ({ id: p.id, name: p.name, color: p.color, photoId: p.photoId, score: p.score })),
-    item: it ? { key: it.key, kind: it.kind, text: it.text, emoji: it.emoji, label: it.label, answer: it.answer, sub: it.sub, mediaKey: it.mediaKey, revealKey: it.revealKey, mediaType: it.mediaType, crop: it.crop } : null,
+    item: it ? { key: it.key, kind: it.kind, text: it.text, emoji: it.emoji, label: it.label, answer: it.answer, sub: it.sub, mediaKey: it.mediaKey, revealKey: it.revealKey, mediaType: it.mediaType, crop: it.crop, ask: it.ask, name: it.name } : null,
+    tier: G.tier ? TIERS.map(t => ({ t, items: G.items.filter(x => x.tier === t).map(x => ({ key: x.key, mediaKey: x.mediaKey, name: x.name || x.text })) })) : null,
   };
 }
 const gameURL = k => k ? (G.media.get(k)?.url || URLS.get(k) || '') : '';
@@ -312,7 +344,7 @@ function pushStage() {
   const el = $('#stage'); if (el) renderStage(el, st, gameURL);
   if (screenWin && !screenWin.closed) {
     const media = {};
-    const keys = [st.item?.mediaKey, st.item?.revealKey, ...st.players.map(p => p.photoId)].filter(Boolean);
+    const keys = [st.item?.mediaKey, st.item?.revealKey, ...st.players.map(p => p.photoId), ...(st.tier || []).flatMap(r => r.items.map(x => x.mediaKey))].filter(Boolean);
     for (const k of keys) if (!sentToScreen.has(k)) {
       const m = G.media.get(k);
       if (m) { media[k] = m.blob || m.url; sentToScreen.add(k); }
@@ -337,7 +369,7 @@ function log(type, text) {
 }
 // all times count from the moment Start was pressed (0:00)
 const baseTime = () => G.startedAt;
-function vidTime(t) { const s = Math.round((t - baseTime()) / 1000), a = Math.abs(s); return (s < 0 ? '-' : '') + Math.floor(a / 60) + ':' + pad(a % 60); }
+function vidTime(t, g = G) { const s = Math.round((t - g.startedAt) / 1000), a = Math.abs(s); return (s < 0 ? '-' : '') + Math.floor(a / 60) + ':' + pad(a % 60); }
 
 function beep() {
   try { const c = audioCtx(); c.resume(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 1000; g.gain.value = .25; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) { }
@@ -362,6 +394,7 @@ function mainAction() {
   if (!G) return;
   const now = Date.now(); if (now - (G.lastMain || 0) < 450) return; G.lastMain = now; // ignore double taps
   const it = G.items[G.idx];
+  if (G.tier && G.phase === 'shown') return toast('Pick a tier: S, A, B, C or D');
   if (G.phase === 'intro') { G.idx = 0; G.phase = G.roundCards ? 'ready' : 'shown'; if (G.phase === 'shown') onShow(); }
   else if (G.phase === 'ready') { G.phase = 'shown'; onShow(); }
   else if (G.phase === 'shown' && hasAnswer(it)) { reveal(); return; }
@@ -379,6 +412,17 @@ function onShow() {
   if (G.timer) { G.timer.left = G.timer.dur; G.timer.done = false; G.timer.endsAt = Date.now() + G.timer.dur; }
   log('show', `Round ${G.idx + 1} shown — answer: ${it.answer || it.text}`).key = it.key;
   if (it.kind === 'audio') playClip(it);
+  if (G.instant) G.phase = 'revealed'; // rate-it games: the name shows straight away
+}
+// TIER LIST: the host puts the item on screen into a tier, the next one comes up
+const TIERS = ['S', 'A', 'B', 'C', 'D'];
+function placeTier(t) {
+  if (!G || !G.tier || G.phase !== 'shown' || !TIERS.includes(t)) return;
+  const now = Date.now(); if (now - (G.lastMain || 0) < 450) return; G.lastMain = now;
+  const it = G.items[G.idx]; it.tier = t;
+  log('tier', `${it.name || it.text} → ${t}`).key = it.key;
+  if (G.idx >= G.items.length - 1) return finish();
+  G.idx++; onShow(); pushStage(); renderGame();
 }
 function reveal() {
   const it = G.items[G.idx]; if (G.phase !== 'shown') return;
@@ -397,6 +441,12 @@ function award(i) {
 function wrong(i) { const p = G.players[i]; if (!p) return; log('wrong', `${p.name} answered wrong`); toast(`${p.name}: wrong answer logged`); renderGame(); }
 function undo() {
   if (G.phase === 'end') return toast('The game is over, so scores are locked');
+  if (G.tier) {
+    const e = [...G.events].reverse().find(x => x.type === 'tier' && !x.undone); if (!e) return toast('Nothing to undo');
+    e.undone = true; const i = G.items.findIndex(x => x.key === e.key); if (i < 0) return;
+    G.items[i].tier = null; G.idx = i; G.phase = 'shown';
+    log('undo', `Undo: ${G.items[i].name || G.items[i].text} back out of the tier list`); pushStage(); renderGame(); return;
+  }
   const e = [...G.events].reverse().find(x => x.type === 'award' && !x.undone); if (!e) return toast('Nothing to undo');
   e.undone = true; const p = G.players[e.pi]; const name = p ? p.name : '?';
   if (p) p.score -= G.points; const it = G.items.find(x => x.got && x.got.includes(e.pi) && G.items.indexOf(x) === e.round - 1);
@@ -405,6 +455,7 @@ function undo() {
 }
 function skip() {
   if (!(G.phase === 'ready' || G.phase === 'shown')) return;
+  const now = Date.now(); if (now - (G.lastSkip || 0) < 600) return; G.lastSkip = now; // ignore double taps
   stopAudio(); const it = G.items[G.idx];
   if (G.timer) { G.timer.endsAt = null; G.timer.left = G.timer.dur; G.timer.done = false; }
   if (G.spares.length) { const s = G.spares.shift(); G.items[G.idx] = s; log('skip', `Skipped "${it.answer || it.text}", swapped in a new one`); G.phase = 'ready'; if (!G.roundCards) { G.phase = 'shown'; onShow(); } }
@@ -416,15 +467,15 @@ async function finish() {
   if (G.timer) G.timer.endsAt = null;
   log('end', G.players.length ? 'Game over — ' + G.players.map(p => `${p.name} ${p.score}`).join(', ') : 'Game over');
   pushStage(); renderGame();
+  const g = G;
   try {
-    const g = G;
-    const zip = await buildExport();
+    const zip = await buildExport(g);
     g.zip = zip;
     const rec = { id: g.id, date: g.startedAt, title: g.title, players: g.players.map(p => ({ name: p.name, score: p.score })), zip, name: g.zipName };
     await DB.put('sessions', g.id, rec);
     download(zip, g.zipName); g.saved = true;
     if (G === g) renderGame(); toast('Zip downloaded, and saved in History.');
-  } catch (e) { console.error(e); toast('Export failed: ' + e.message); if (G) { G.saved = true; renderGame(); } }
+  } catch (e) { console.error(e); toast('Export failed: ' + e.message); g.saved = true; if (G === g) renderGame(); }
 }
 
 /* ---------- loading a game ---------- */
@@ -523,71 +574,84 @@ async function markUsed(listKey, keys) {
   USED[listKey] = [...new Set([...(USED[listKey] || []), ...keys])].slice(-3000);
   try { await DB.put('kv', 'used', USED); } catch (e) { }
 }
+// a finished game's photos (downloaded for that game only) are let go when the next one starts
+let PREV_G = null;
+function dropGame(old) {
+  for (const [k, m] of old.media) if (k.startsWith('w') && m.url && m.url.startsWith('blob:')) { URL.revokeObjectURL(m.url); THUMBS.delete(k); SENT_THUMBS.delete(k); }
+}
 async function startGame() {
   const su = S.setup; const fmt = su.fmt;
   const withPlayers = scoring(fmt) || su.keepScore;
   const players = withPlayers ? su.players.map((p, i) => ({ ...p, score: 0, color: p.color || PCOLORS[i % PCOLORS.length] })) : [];
   if (withPlayers && !players.length) return toast('Add at least one player');
+  if (G && G.phase === 'loading') return; // a game is already loading (double click on Start / Play again)
   LAST_PLAYERS = su.players.filter(p => !p.guest).map(p => p.id); DB.put('kv', 'lastPlayers', LAST_PLAYERS).catch(() => { });
-  G = {
+  if (PREV_G) dropGame(PREV_G);
+  const g = G = {
     id: uid(), title: su.title, kicker: su.kicker, fmtId: fmt.id || su.packId, items: [], spares: [], idx: -1, phase: 'loading',
-    players, events: [], points: +su.points || 1, autoReveal: su.autoReveal, roundCards: su.roundCards,
+    players, events: [], points: +su.points || 1, autoReveal: su.autoReveal, roundCards: fmt.tier ? false : su.roundCards, tier: !!fmt.tier, instant: !!fmt.instant,
     noScore: !withPlayers, timer: su.timer ? { dur: su.timer * 1000, left: su.timer * 1000, endsAt: null, done: false } : null,
     usedKey: fmt.type === 'pack' ? 'pack:' + su.packId : fmt.list || 'img:' + fmt.id, lastMain: 0, media: new Map(), startedAt: Date.now(), loadMsg: 'Getting things ready…', loadPct: 0,
   };
-  for (const p of players) if (p.photoId) { const b = await DB.get('blobs', p.photoId); if (b) G.media.set(p.photoId, { blob: b, url: urlForBlob(p.photoId, b) }); }
+  PREV_G = g;
+  for (const p of players) if (p.photoId) { const b = await DB.get('blobs', p.photoId); if (G !== g) return; if (b) g.media.set(p.photoId, { blob: b, url: urlForBlob(p.photoId, b) }); }
   S.view = 'game'; S.console = false; render();
   try {
     const want = su.count, spares = 4;
     let items = [];
     if (fmt.type === 'text') {
       const src = fmt.textRows ? fmt.textRows(su.o) : parseList(fmt.list);
-      const label = typeof fmt.label === 'function' ? fmt.label(su.o) : fmt.label;
-      items = (await pickLevel(G.usedKey, src, want + spares, r => r[0], su.o.diff)).map(r => fmt.cardText
-        ? { kind: 'text', text: fmt.cardText, answer: r[0], label, emoji: true, ukey: r[0], lvl: r.lvl }
-        : { kind: 'text', text: r[0], answer: r[1] || '', label, emoji: fmt.emoji, ukey: r[0], lvl: r.lvl });
+      const fn = v => typeof v === 'function' ? v(su.o) : v;
+      const label = fn(fmt.label), cardText = fn(fmt.cardText), note = fn(fmt.hostNote) || '';
+      const emoji = !!fmt.emoji;
+      items = (await pickLevel(g.usedKey, src, want + spares, r => r[0], su.o.diff)).map(r => fmt.tier
+        ? { kind: 'text', text: r[0], answer: '', label, ukey: r[0], lvl: r.lvl, name: r[0] }
+        : cardText
+        ? { kind: 'text', text: cardText, answer: r[0], label, emoji: true, ukey: r[0], lvl: r.lvl, note }
+        : { kind: 'text', text: r[0], answer: r[1] || '', label, emoji, ukey: r[0], lvl: r.lvl });
       if (!items.length) throw new Error('Nothing in this list for those options. Try another genre.');
     } else if (fmt.type === 'wiki') {
-      const rows = await pickLevel(G.usedKey, fmt.rows(su.o), Math.ceil(want * (fmt.fileFilter ? 2.2 : 1.6)) + spares + 6, r => r.wiki, su.o.diff);
-      G.loadMsg = 'Getting the photos…'; renderGame();
+      const rows = await pickLevel(g.usedKey, fmt.rows(su.o), Math.ceil(want * (fmt.fileFilter ? 2.2 : 1.6)) + spares + 6, r => r.wiki, su.o.diff);
+      g.loadMsg = 'Getting the photos…'; renderGame();
       const thumbs = rows.length && rows.every(r => r.img) ? new Map(rows.map(r => [r.wiki, r.img])) : await wikiThumbs(rows.map(r => r.wiki), fmt.fileFilter);
       let n = 0;
       for (const r of rows) {
         if (items.length >= want + spares) break;
         const src = thumbs.get(r.wiki); if (!src) continue;
-        G.loadMsg = `Downloading photo ${items.length + 1} of ${want}…`; G.loadPct = Math.min(1, items.length / want); renderGame();
-        const m = await grab(src); const key = 'w' + G.id + '_' + (n++);
-        G.media.set(key, { ...m, name: r.answer });
+        g.loadMsg = `Downloading photo ${items.length + 1} of ${want}…`; g.loadPct = Math.min(1, items.length / want); renderGame();
+        const m = await grab(src); if (G !== g) return; const key = 'w' + g.id + '_' + (n++);
+        g.media.set(key, { ...m, name: r.answer });
         const auto = fmt.zoomable ? await autoCrop(m.url, fmt, r.focus, su.zoomLevel) : null;
-        items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, lvl: r.lvl, auto, crop: su.zoom ? auto : null });
+        items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, lvl: r.lvl, auto, crop: su.zoom ? auto : null,
+          name: r.answer, ask: fmt.ask ? fmt.ask(su.o) : '' });
       }
       if (!items.length) throw new Error('Could not get any photos. Is the laptop online?');
     } else if (fmt.type === 'pack') {
       const pack = S.packs.find(p => p.id === su.packId);
-      const chosen = await pickFresh(G.usedKey, pack.items.filter(i => i.mediaId), want + spares, i => i.id);
+      const chosen = await pickFresh(g.usedKey, pack.items.filter(i => i.mediaId), want + spares, i => i.id);
       let k = 0;
       for (const it of chosen) {
-        G.loadMsg = `Loading ${++k} of ${chosen.length}…`; G.loadPct = k / chosen.length; renderGame();
-        const b = await DB.get('blobs', it.mediaId); if (!b) continue;
+        g.loadMsg = `Loading ${++k} of ${chosen.length}…`; g.loadPct = k / chosen.length; renderGame();
+        const b = await DB.get('blobs', it.mediaId); if (G !== g) return; if (!b) continue;
         const m = { blob: b, url: urlForBlob(it.mediaId, b), name: it.answer };
         if (pack.mode === 'audio' || (b.type || '').startsWith('audio')) {
           try { m.buffer = await audioCtx().decodeAudioData(await b.arrayBuffer()); } catch (e) { console.warn('decode', e); }
         }
-        G.media.set(it.mediaId, m);
-        if (it.revealId) { const rb = await DB.get('blobs', it.revealId); if (rb) G.media.set(it.revealId, { blob: rb, url: urlForBlob(it.revealId, rb) }); }
+        g.media.set(it.mediaId, m);
+        if (it.revealId) { const rb = await DB.get('blobs', it.revealId); if (rb) g.media.set(it.revealId, { blob: rb, url: urlForBlob(it.revealId, rb) }); }
         const isAudio = (b.type || '').startsWith('audio');
         const auto = isAudio ? null : it.cx != null ? clampCrop({ x: it.cx, y: it.cy ?? .5, z: su.zoomLevel }) : await autoCrop(m.url, fmt, null, su.zoomLevel);
-        items.push({ ukey: it.id, kind: isAudio ? 'audio' : 'image', mediaKey: it.mediaId, revealKey: it.revealId && G.media.has(it.revealId) ? it.revealId : null, mediaType: b.type, answer: it.answer, sub: it.note, start: it.start, end: it.end, auto, crop: (!isAudio && su.zoom) ? auto : null });
+        items.push({ ukey: it.id, kind: isAudio ? 'audio' : 'image', mediaKey: it.mediaId, revealKey: it.revealId && g.media.has(it.revealId) ? it.revealId : null, mediaType: b.type, answer: it.answer, sub: it.note, start: it.start, end: it.end, auto, crop: (!isAudio && su.zoom) ? auto : null });
       }
     }
     items.forEach((it, i) => it.key = 'k' + i + uid());
-    G.items = items.slice(0, want); G.spares = items.slice(want);
-    if (!G.items.length) throw new Error('No items to play. Add some to this pack first.');
-    G.phase = 'intro';
+    g.items = items.slice(0, want); g.spares = items.slice(want);
+    if (!g.items.length) throw new Error('No items to play. Add some to this pack first.');
+    g.phase = 'intro';
   } catch (e) {
-    console.error(e); G.phase = 'error'; G.loadMsg = e.message || String(e);
+    if (G !== g) return; console.error(e); g.phase = 'error'; g.loadMsg = e.message || String(e);
   }
-  renderGame(); pushStage();
+  if (G !== g) return; renderGame(); pushStage();
 }
 
 /* ---------- export ---------- */
@@ -617,7 +681,7 @@ async function textCardPNG(it, idx) {
 }
 function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 async function zoomPNG(blob, crop) {
-  const img = await loadImg(URL.createObjectURL(blob));
+  const u = URL.createObjectURL(blob); const img = await loadImg(u).finally(() => setTimeout(() => URL.revokeObjectURL(u), 1000));
   return canvasCard((x, W, H) => {
     x.fillStyle = '#fff9ec'; x.fillRect(0, 0, W, H);
     const s = Math.min(W / img.naturalWidth, H / img.naturalHeight); const w = img.naturalWidth * s, h = img.naturalHeight * s;
@@ -625,11 +689,11 @@ async function zoomPNG(blob, crop) {
     x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
   });
 }
-async function scorePNG() {
-  const ps = G.players.slice().sort((a, b) => b.score - a.score);
+async function scorePNG(g = G) {
+  const ps = g.players.slice().sort((a, b) => b.score - a.score);
   return canvasCard((x, W, H) => {
     x.fillStyle = '#f3c33b'; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.fillStyle = '#161616';
-    x.font = '110px "Bowlby One", Impact, sans-serif'; x.fillText(G.title.toUpperCase().slice(0, 28), W / 2, 200);
+    x.font = '110px "Bowlby One", Impact, sans-serif'; x.fillText(g.title.toUpperCase().slice(0, 28), W / 2, 200);
     x.font = '700 40px Montserrat, sans-serif'; x.fillText(ps.length ? 'FINAL SCORES' : "THAT'S A WRAP", W / 2, 270);
     const rowH = Math.min(120, 640 / Math.max(1, ps.length));
     ps.forEach((p, i) => {
@@ -640,50 +704,76 @@ async function scorePNG() {
     });
   });
 }
+// the finished tier list as one picture
+const TIER_COL = { S: '#c1262f', A: '#e3692f', B: '#f3c33b', C: '#1c8c7a', D: '#2456b1' };
+async function tierPNG(g = G) {
+  const imgs = new Map();
+  for (const it of g.items) if (it.tier && it.mediaKey) { const m = g.media.get(it.mediaKey); if (m && m.url) try { imgs.set(it.key, await loadImg(m.url)); } catch (e) { } }
+  return canvasCard((x, W, H) => {
+    x.fillStyle = '#fff9ec'; x.fillRect(0, 0, W, H); x.fillStyle = '#161616'; x.textAlign = 'center';
+    x.font = '72px "Bowlby One", Impact, sans-serif'; x.fillText(g.title.toUpperCase().slice(0, 34), W / 2, 100);
+    const top = 140, rh = (H - top - 30) / 5;
+    TIERS.forEach((t, r) => {
+      const y = top + r * rh; x.fillStyle = TIER_COL[t]; x.fillRect(40, y, 150, rh - 10);
+      x.fillStyle = t === 'B' ? '#161616' : '#fff9ec'; x.font = `${Math.round(rh * .5)}px "Bowlby One", Impact, sans-serif`; x.textAlign = 'center'; x.fillText(t, 115, y + rh * .66);
+      x.fillStyle = '#f2e6cc'; x.fillRect(200, y, W - 240, rh - 10);
+      let cx = 210; const th = rh - 30;
+      for (const it of g.items.filter(i => i.tier === t)) {
+        const im = imgs.get(it.key); const name = it.name || it.text;
+        if (im) { const w = Math.min(th * im.naturalWidth / im.naturalHeight, th * 1.8); if (cx + w > W - 50) break; x.drawImage(im, cx, y + 10, w, th); cx += w + 10; }
+        else {
+          x.font = '700 26px Montserrat, sans-serif'; const lines = wrapText(x, name, 260).slice(0, 3); const w = 280; if (cx + w > W - 50) break;
+          x.fillStyle = '#fff9ec'; roundRect(x, cx, y + 10, w, th, 12); x.fill(); x.strokeStyle = '#161616'; x.lineWidth = 3; x.stroke();
+          x.fillStyle = '#161616'; x.textAlign = 'center'; lines.forEach((l, k) => x.fillText(l, cx + w / 2, y + 10 + th / 2 + (k - (lines.length - 1) / 2) * 30 + 9)); cx += w + 10;
+        }
+      }
+    });
+  });
+}
 const extOf = t => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' }[t] || 'bin');
 // the zip: the images that were on screen, the final card, and a timeline PNG in video time
-async function buildExport() {
+async function buildExport(g = G) {
   const files = [];
   const add = async (name, blob) => files.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
-  const d = new Date(G.startedAt); const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  const folder = `${day}_${slug(G.title)}_${pad(d.getHours())}${pad(d.getMinutes())}`;
-  G.zipName = folder + '.zip';
-  const used = G.items.filter(it => it.shown);
+  const d = new Date(g.startedAt); const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const folder = `${day}_${slug(g.title)}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+  g.zipName = folder + '.zip';
+  const used = g.items.filter(it => it.shown);
   for (let i = 0; i < used.length; i++) {
-    const it = used[i]; const shownAt = G.events.find(e => e.type === 'show' && e.key === it.key);
-    const nm = `${pad(i + 1)}_${shownAt ? vidTime(shownAt.t).replace(':', 'm').replace('-', 'minus') + 's_' : ''}${slug(it.answer || it.text)}`;
+    const it = used[i]; const shownAt = g.events.find(e => e.type === 'show' && e.key === it.key);
+    const nm = `${pad(i + 1)}_${shownAt ? vidTime(shownAt.t, g).replace(':', 'm').replace('-', 'minus') + 's_' : ''}${slug(it.answer || it.text)}`;
     if (it.kind === 'text') { await add(`${nm}.png`, await textCardPNG(it, i)); continue; }
-    const m = G.media.get(it.mediaKey);
+    const m = g.media.get(it.mediaKey);
     if (m && m.blob) {
       if (it.crop) try { await add(`${nm}_1_zoomed.png`, await zoomPNG(m.blob, it.crop)); } catch (e) { }
       if (it.kind !== 'audio') await add(`${nm}${it.crop ? '_2_full' : ''}.${extOf(m.blob.type)}`, m.blob);
     }
-    const r = it.revealKey && G.media.get(it.revealKey);
+    const r = it.revealKey && g.media.get(it.revealKey);
     if (r && r.blob) await add(`${nm}_reveal.${extOf(r.blob.type)}`, r.blob);
   }
-  await add('final_card.png', await scorePNG());
-  await add('timeline.png', await timelinePNG());
+  if (g.tier) await add('tier_list.png', await tierPNG(g)); else await add('final_card.png', await scorePNG(g));
+  await add('timeline.png', await timelinePNG(g));
   return WAEWZip.makeZip(files.map(f => ({ ...f, name: folder + '/' + f.name })));
 }
 const EV_STYLE = { show: ['ON SCREEN', '#e3692f', '#161616'], reveal: ['REVEAL', '#f3c33b', '#161616'],
   award: ['POINT', '#1c8c7a', '#fff9ec'], wrong: ['WRONG', '#c1262f', '#fff9ec'], skip: ['SKIPPED', '#888', '#fff9ec'], mark: ['MARKER', '#f7d6de', '#161616'],
   timer: ["TIME'S UP", '#c1262f', '#fff9ec'], replay: ['REPLAY', '#9cc3ff', '#161616'], end: ['END', '#161616', '#f3c33b'] };
-async function timelinePNG() {
-  const evs = G.events.filter(e => !e.undone && EV_STYLE[e.type] && (e.type !== 'timer' || e.text === "Time's up"));
+async function timelinePNG(g = G) {
+  const evs = g.events.filter(e => !e.undone && EV_STYLE[e.type] && (e.type !== 'timer' || e.text === "Time's up"));
   const W = 1600, top = 300, rowH = 74, H = top + Math.max(1, evs.length) * rowH + 120;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   try { await document.fonts.load('80px "Bowlby One"'); await document.fonts.load('800 30px Montserrat'); } catch (e) { }
   x.fillStyle = '#fff9ec'; x.fillRect(0, 0, W, H);
   x.fillStyle = '#f3c33b'; x.fillRect(0, 0, W, top - 40); x.fillStyle = '#161616'; x.fillRect(0, top - 46, W, 6);
-  x.fillStyle = '#161616'; x.font = '84px "Bowlby One", Impact, sans-serif'; x.textAlign = 'left'; x.fillText(G.title.slice(0, 26), 60, 120);
+  x.fillStyle = '#161616'; x.font = '84px "Bowlby One", Impact, sans-serif'; x.textAlign = 'left'; x.fillText(g.title.slice(0, 26), 60, 120);
   x.font = '700 30px Montserrat, sans-serif';
-  x.fillText(new Date(G.startedAt).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (G.players.length ? '   ·   ' + G.players.map(p => `${p.name} ${p.score}`).join('  ·  ') : ''), 60, 175);
+  x.fillText(new Date(g.startedAt).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (g.players.length ? '   ·   ' + g.players.map(p => `${p.name} ${p.score}`).join('  ·  ') : ''), 60, 175);
   x.font = '800 26px Montserrat, sans-serif'; x.fillStyle = '#161616';
   x.fillText('Times count from when Start was pressed (0:00).', 60, 225);
   evs.forEach((e, i) => {
     const y = top + i * rowH; const [tag, bg, fg] = EV_STYLE[e.type];
     if (i % 2) { x.fillStyle = '#f6ecd6'; x.fillRect(0, y, W, rowH); }
-    x.fillStyle = '#161616'; x.font = '44px "Bowlby One", Impact, sans-serif'; x.fillText(vidTime(e.t), 60, y + 54);
+    x.fillStyle = '#161616'; x.font = '44px "Bowlby One", Impact, sans-serif'; x.fillText(vidTime(e.t, g), 60, y + 54);
     x.font = '800 22px Montserrat, sans-serif'; const tw = x.measureText(tag).width + 36;
     x.fillStyle = bg; roundRect(x, 250, y + 16, tw, 42, 21); x.fill(); x.fillStyle = fg; x.fillText(tag, 268, y + 45);
     x.fillStyle = '#161616'; x.font = '600 28px Montserrat, sans-serif';
@@ -830,7 +920,7 @@ function curNextItem() {
 const MAIN_LABELS = () => {
   const last = G.idx >= G.items.length - 1, it = G.items[G.idx];
   return { intro: G.roundCards ? 'Start: show "Round 1"' : G.noScore ? 'Start: show the first card' : 'Start: show item 1', ready: `Show item ${G.idx + 1}`,
-    shown: hasAnswer(it) ? 'Reveal' : (last ? 'Finish' : 'Next card'), revealed: last ? 'Finish game' : 'Next item', end: '' };
+    shown: G.tier ? 'Pick a tier below' : hasAnswer(it) ? 'Reveal' : (last ? 'Finish' : 'Next card'), revealed: last ? 'Finish game' : 'Next item', end: '' };
 };
 // the photo the host can still set the zoom for: the one about to go on screen (or the one on screen, live, before its reveal)
 function zoomTarget() {
@@ -879,7 +969,7 @@ function fillShowbar() {
   bar.innerHTML = `<div class="sb-left">${n ? `<span class="sb-ok"><span class="r-dot connected"></span>Phone remote connected</span>` : `<button class="btn y sm" data-act="linkmodal">Connect your phone · PIN ${esc(PIN)}</button>`}
       ${needSound ? '<span class="sb-warn">Click this screen once so the sound can play</span>' : ''}</div>
     ${G.phase === 'intro' && !document.fullscreenElement ? '<span class="sb-warn">Click the screen to go full screen. Nothing moves on until you press Start on the phone.</span>' : ''}
-    ${G.phase === 'end' ? `<div class="sb-mid"><button class="btn y sm" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip again</button><button class="btn w sm" data-act="again">Play again</button><button class="btn w sm" data-act="nav" data-v="home">New game</button></div>`
+    ${G.phase === 'end' ? `<div class="sb-mid"><button class="btn y sm" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip again</button><button class="btn w sm" data-act="again">Play again</button><button class="btn w sm" data-act="nav" data-v="home" ${G.saved ? '' : 'disabled'}>New game</button></div>`
       : `<span class="sb-keys"><kbd>Space</kbd> next · <kbd>1</kbd>–<kbd>9</kbd> point · <kbd>U</kbd> undo · <kbd>F</kbd> full screen</span>`}
     <div class="sb-right"><button class="btn w sm" data-act="console">Host controls here</button><button class="btn w sm" data-act="fs">Full screen</button>${G.phase === 'end' ? '' : '<button class="btn r sm" data-act="exitgame">Exit</button>'}</div>`;
   $('#show').classList.toggle('linked', n > 0);
@@ -900,12 +990,12 @@ function fillConsole() {
   const recent = G.events.slice(-40).reverse();
   $('#host').innerHTML = `
     ${G.phase === 'end' ? `<div class="card"><h2 style="font-size:28px">Game over</h2><p>${G.zip ? 'Zip downloaded and saved to History.' : 'Building your export…'}</p>
-      <div class="row"><button class="btn y" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip</button><button class="btn w" data-act="again">Play again</button><button class="btn w" data-act="nav" data-v="home">New game</button></div></div>` : `
+      <div class="row"><button class="btn y" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip</button><button class="btn w" data-act="again">Play again</button><button class="btn w" data-act="nav" data-v="home" ${G.saved ? '' : 'disabled'}>New game</button></div></div>` : `
     <div class="answer"><small>${G.phase === 'intro' ? 'First up' : G.phase === 'revealed' ? 'Up next' : 'Answer · round ' + (G.idx + 1) + ' of ' + G.items.length}</small>
       ${nextIt ? `<div class="a">${esc(nextIt.answer || nextIt.text)}</div>${nextIt.sub ? `<div class="s">${esc(nextIt.sub)}</div>` : ''}${nextIt.kind === 'text' && nextIt.answer ? `<div class="s">Q: ${esc(nextIt.text)}</div>` : ''}` : '<div class="a">That was the last one</div>'}
       ${peekIt ? `<div class="peek" data-act="peek" title="${peekIt.crop ? 'Click to move the zoom point' : ''}"><img src="${esc(gameURL(peekIt.mediaKey))}" alt="">${peekIt.crop ? `<span class="zbox" style="${zboxStyle(peekIt.crop)}"></span>` : ''}</div>` : ''}
     </div>
-    <button class="btn y big" data-act="main">${MAIN_LABELS()[G.phase]}</button>
+    ${G.tier && G.phase === 'shown' ? `<div class="tierbtns">${TIERS.map((t, i) => `<button class="btn tl-${t}" data-act="tier" data-sub="${t}">${t} <small>key ${i + 1}</small></button>`).join('')}</div>` : `<button class="btn y big" data-act="main">${MAIN_LABELS()[G.phase]}</button>`}
     <div class="row"><button class="btn w sm" data-act="replay" ${it && it.kind === 'audio' && G.phase !== 'intro' ? '' : 'disabled'}>Replay audio</button>
       <button class="btn w sm" data-act="skip" ${G.phase === 'ready' || G.phase === 'shown' ? '' : 'disabled'}>Skip item</button>
       <button class="btn w sm" data-act="undo">Undo point</button><button class="btn w sm" data-act="marker">Add marker</button></div>
@@ -982,13 +1072,15 @@ function phoneGame() {
   const ans = showNow ? it : nx;
   return {
     phase: G.phase, title: G.title, round: G.idx + 1, total: G.items.length, mainLabel: MAIN_LABELS()[G.phase] || '', tv,
-    answerLabel: showNow ? (hasAnswer(it) ? `Answer · on screen now · ${G.idx + 1}/${G.items.length}` : `Card ${G.idx + 1}/${G.items.length}`) : ans ? `Up next · not on screen yet · ${G.items.indexOf(ans) + 1}/${G.items.length}` : 'That was the last one',
-    answer: ans ? (ans.answer || ans.text) : 'That was the last one', sub: ans ? ans.sub || '' : '', question: ans && ans.kind === 'text' && ans.answer ? ans.text : '',
+    answerLabel: showNow && G.tier ? `On screen now · ${G.idx + 1}/${G.items.length}` : showNow ? (hasAnswer(it) ? `Answer · on screen now · ${G.idx + 1}/${G.items.length}` : `Card ${G.idx + 1}/${G.items.length}`) : ans ? `Up next · not on screen yet · ${G.items.indexOf(ans) + 1}/${G.items.length}` : 'That was the last one',
+    answer: ans ? (ans.answer || ans.name || ans.text) : 'That was the last one', sub: ans ? ans.sub || '' : '', question: ans && ans.kind === 'text' && ans.answer ? ans.text : '',
     zoom: zt ? { thumbKey: zt.mediaKey, crop: zt.crop, live: zt === it && G.phase === 'shown' } : null,
     players: G.players.map(p => ({ name: p.name, color: p.color, score: p.score, av: p.photoId })),
     elapsed: Date.now() - baseTime(),
     canSkip: G.phase === 'ready' || G.phase === 'shown', canReplay: !!(it && it.kind === 'audio' && G.phase !== 'intro' && G.phase !== 'end'),
     timer: timerView(), hasTimer: !!G.timer,
+    tier: G.tier ? { canPlace: G.phase === 'shown', counts: Object.fromEntries(TIERS.map(t => [t, G.items.filter(x => x.tier === t).length])) } : null,
+    note: ans && ans.note && (showNow || G.phase === 'intro' || G.phase === 'revealed' || G.phase === 'ready') ? ans.note : '',
     recent: G.events.slice(-4).reverse().map(e => ({ time: vidTime(e.t), text: (e.undone ? '(undone) ' : '') + e.text })), saved: !!G.saved,
   };
 }
@@ -1025,12 +1117,14 @@ async function onRemote(m, rid) {
   if (!m || !m.t) return;
   if (m.t === 'ping') return LINK.sendTo(rid, { t: 'pong' });
   if (m.t === 'hello') {
+    SENT_THUMBS.clear();
     LINK.sendTo(rid, { t: 'avatars', map: AVS }); const msg = remoteMsg(); LINK.sendTo(rid, msg);
     for (const k of msgThumbKeys(msg)) { const d = await thumbFor(k); if (d) LINK.sendTo(rid, { t: 'thumb', key: k, data: d }); }
     return;
   }
   if (m.t === 'start') {
     if (G && !['end', 'error'].includes(G.phase)) return;
+    if (G && G.phase === 'end' && !G.saved) return;
     const c = m.setup || {};
     if (c.pack ? !S.packs.some(p => p.id === c.pack) : !FORMATS.some(f => f.id === c.fmt)) return;
     $('.modal')?.remove();
@@ -1058,6 +1152,7 @@ async function onRemote(m, rid) {
   else if (a === 'crop') setCrop({ x: +m.x, y: +m.y, z: +m.z });
   else if (a === 'zoom') setCrop(m.on ? {} : null);
   else if (a === 'timer') timerCmd(m.sub);
+  else if (a === 'tier') placeTier(m.sub);
   else if (a === 'again') { if (G.phase === 'end') { if (!G.saved) return toast('Still saving the zip, one second…'); G = null; startGame(); } }
 }
 
@@ -1151,6 +1246,7 @@ document.addEventListener('click', async e => {
   else if (a === 'fs') toggleFS();
   else if (a === 'console') { S.console = !S.console; renderGame(); }
   else if (a === 'timer') timerCmd(el.dataset.sub);
+  else if (a === 'tier') placeTier(el.dataset.sub);
   else if (a === 'exitgame') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Tap again to leave'; return; } stopAudio(); G = null; S.view = 'home'; render(); }
   else if (a === 'endnow') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Tap again to end'; return; } finish(); }
   else if (a === 'dl') { if (G.zip) download(G.zip, G.zipName); }
@@ -1226,8 +1322,10 @@ document.addEventListener('drop', e => { const d = e.target.closest('[data-drop]
 
 document.addEventListener('keydown', e => {
   if (SCREEN || S.view !== 'game' || !G || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const k = e.key.toLowerCase();
   if (k === ' ' || k === 'enter') { e.preventDefault(); if (G.phase !== 'end') mainAction(); }
+  else if (G.tier && /^[1-5]$/.test(k)) placeTier(TIERS[+k - 1]);
   else if (/^[1-9]$/.test(k)) award(+k - 1);
   else if (k === 'u') undo();
   else if (k === 'm') marker();

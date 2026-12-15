@@ -3,7 +3,7 @@
 
 WAEW_DATA.trivia = `
 1| How many legs does a spider have? :: 8
-1| What is the tallest building in the world? :: Burj Khalifa
+1| What is the tallest building in the world? :: Burj Khalifa (as of 2026)
 1| Which planet is known as the Red Planet? :: Mars
 1| How many players does a football team have on the pitch? :: 11
 1| What is the largest ocean on Earth? :: The Pacific Ocean
@@ -33,7 +33,7 @@ WAEW_DATA.trivia = `
 1| Who wrote Romeo and Juliet? :: William Shakespeare
 2| What is the main language spoken in Brazil? :: Portuguese
 2| How many players are on a basketball team on court? :: 5
-3| How long is a marathon in kilometres? :: 42.195 km (about 42 km)
+2| How long is a marathon in kilometres? :: 42.195 km (about 42 km)
 2| Which metal is liquid at room temperature? :: Mercury
 1| Which animal is known as the ship of the desert? :: The camel
 1| What is the name of Dubai's man-made palm-shaped island? :: Palm Jumeirah
@@ -45,7 +45,7 @@ WAEW_DATA.trivia = `
 1| How many rings are on the Olympic flag? :: 5
 1| What is the largest country in the world by area? :: Russia
 1| What is the highest mountain in the world above sea level? :: Mount Everest
-2| What is the largest island in the world? :: Greenland
+2| What is the largest island in the world (not counting Australia)? :: Greenland
 1| What is the currency of the UAE? :: The UAE dirham
 2| What is the currency of Saudi Arabia? :: The Saudi riyal
 3| What is the currency of Kuwait? :: The Kuwaiti dinar
@@ -92,7 +92,7 @@ WAEW_DATA.trivia = `
 2| Which vitamin does your skin make from sunlight? :: Vitamin D
 1| Which scientist is famous for the laws of motion and the falling-apple story? :: Isaac Newton
 3| Which blood type is known as the universal donor? :: O negative
-3| Which planet has the Great Red Spot? :: Jupiter
+2| Which planet has the Great Red Spot? :: Jupiter
 1| Who was the first person to walk on the Moon? :: Neil Armstrong
 2| In what year did humans first land on the Moon? :: 1969
 2| What is the largest bird in the world? :: The ostrich
@@ -118,7 +118,7 @@ WAEW_DATA.trivia = `
 2| Which tennis Grand Slam is played on grass? :: Wimbledon
 2| Which club's home stadium is Anfield? :: Liverpool
 1| Which club's home stadium is Old Trafford? :: Manchester United
-3| How many small squares are on a chessboard? :: 64 (8 × 8)
+2| How many small squares are on a chessboard? :: 64 (8 × 8)
 3| Which chess piece can only move diagonally? :: The bishop
 2| Which boxer was known as "The Greatest"? :: Muhammad Ali
 2| Which national football team is nicknamed "Les Bleus"? :: France
@@ -143,7 +143,7 @@ WAEW_DATA.trivia = `
 2| Which band sang "Bohemian Rhapsody"? :: Queen
 1| Who is known as the King of Pop? :: Michael Jackson
 1| Which game has players building with blocks and avoiding creepers? :: Minecraft
-3| Who directed the 1997 film Titanic? :: James Cameron
+2| Who directed the 1997 film Titanic? :: James Cameron
 1| In which underwater town does SpongeBob live? :: Bikini Bottom
 2| Which Pixar film is about a rat who loves to cook? :: Ratatouille
 1| Which app has a ghost as its logo? :: Snapchat
@@ -196,7 +196,7 @@ WAEW_DATA.trivia = `
 2| Which artist sang "Blinding Lights"? :: The Weeknd
 2| Which rapper's real name is Aubrey Graham? :: Drake
 2| Which K-pop girl group sang "Pink Venom"? :: BLACKPINK
-3| Which Puerto Rican singer released "Despacito" with Daddy Yankee? :: Luis Fonsi
+2| Which Puerto Rican singer released "Despacito" with Daddy Yankee? :: Luis Fonsi
 2| Which Egyptian megastar sang "Habibi Ya Nour El Ain"? :: Amr Diab
 1| In the Pixar film "Up", what lifts the house into the sky? :: Balloons
 3| What is the name of Thor's hammer? :: Mjolnir
@@ -341,7 +341,7 @@ WAEW_DATA.trueFalse = `
 3| Australia is wider than the Moon :: True — Australia is about 4,000 km across; the Moon is about 3,500 km
 2| Canada has more lakes than any other country :: True — it has hundreds of thousands
 2| It has snowed in the Sahara Desert :: True — snow has fallen several times near Ain Sefra in Algeria
-1| It has snowed in the UAE :: True — on Jebel Jais in Ras Al Khaimah
+2| It has snowed in the UAE :: True — on Jebel Jais in Ras Al Khaimah
 3| Saudi Arabia has no permanent rivers :: True — it relies on groundwater and desalination
 3| Oman's Musandam Peninsula is separated from the rest of Oman by the UAE :: True — it's an exclave
 1| Sharjah is the largest emirate :: False — Abu Dhabi is by far the largest
@@ -440,7 +440,7 @@ WAEW_DATA.trueFalse = `
 1| Pineapples grow on trees :: False — they grow from a low, leafy plant on the ground
 1| Apples float in water :: True — about a quarter of an apple is air
 2| Fresh eggs sink in water :: True — older eggs float because air builds up inside
-2| White chocolate contains no cocoa solids :: True — it's made with cocoa butter, sugar and milk
+2| White chocolate is made from the cocoa bean :: True — it's made with cocoa butter, plus sugar and milk
 3| Birds can't feel the heat of chilli peppers :: True — their bodies don't react to capsaicin like ours
 2| Saffron comes from a flower :: True — it's the dried stigma of the crocus flower
 2| The Great Pyramid was built by slaves :: False — evidence shows it was built by paid workers
@@ -450,7 +450,6 @@ WAEW_DATA.trueFalse = `
 2| Walt Disney's body was frozen :: False — he was cremated
 3| Marie Curie won Nobel Prizes in two different sciences :: True — physics in 1903 and chemistry in 1911
 1| The Dubai Mall has an aquarium with a walk-through shark tunnel :: True — the Dubai Aquarium & Underwater Zoo
-1| Lionel Messi has won the FIFA World Cup :: True — with Argentina in Qatar 2022
 1| The Dubai Metro trains have no drivers :: True — the network is fully automated
 2| Wild flamingos can be seen in the middle of Dubai :: True — at the Ras Al Khor Wildlife Sanctuary
 2| The word "emoji" comes from Japanese :: True — "e" means picture and "moji" means character
@@ -466,7 +465,7 @@ WAEW_DATA.capitals = `
 3| Antigua and Barbuda :: Saint John's
 1| Argentina :: Buenos Aires
 2| Armenia :: Yerevan
-2| Australia :: Canberra
+3| Australia :: Canberra (not Sydney)
 1| Austria :: Vienna
 2| Azerbaijan :: Baku
 2| Bahamas :: Nassau
@@ -477,22 +476,22 @@ WAEW_DATA.capitals = `
 1| Belgium :: Brussels
 3| Belize :: Belmopan
 3| Benin :: Porto-Novo (Cotonou is the seat of government)
-2| Bhutan :: Thimphu
+3| Bhutan :: Thimphu
 3| Bolivia :: Sucre (La Paz is the seat of government)
 2| Bosnia and Herzegovina :: Sarajevo
 3| Botswana :: Gaborone
-2| Brazil :: Brasília
+3| Brazil :: Brasília (not Rio de Janeiro)
 3| Brunei :: Bandar Seri Begawan
 2| Bulgaria :: Sofia
 3| Burkina Faso :: Ouagadougou
 3| Burundi :: Gitega (formerly Bujumbura)
 3| Cabo Verde (Cape Verde) :: Praia
 2| Cambodia :: Phnom Penh
-2| Cameroon :: Yaoundé
-2| Canada :: Ottawa
+3| Cameroon :: Yaoundé (not Douala)
+3| Canada :: Ottawa (not Toronto)
 3| Central African Republic :: Bangui
 3| Chad :: N'Djamena
-1| Chile :: Santiago
+2| Chile :: Santiago
 1| China :: Beijing
 2| Colombia :: Bogotá
 3| Comoros :: Moroni
@@ -511,13 +510,13 @@ WAEW_DATA.capitals = `
 2| Ecuador :: Quito
 1| Egypt :: Cairo
 2| El Salvador :: San Salvador
-3| Equatorial Guinea :: Malabo (moving to Ciudad de la Paz)
+3| Equatorial Guinea :: Ciudad de la Paz (moved from Malabo in January 2026)
 3| Eritrea :: Asmara
 2| Estonia :: Tallinn
 3| Eswatini (Swaziland) :: Mbabane (Lobamba is the royal capital)
 2| Ethiopia :: Addis Ababa
-2| Fiji :: Suva
-1| Finland :: Helsinki
+3| Fiji :: Suva
+2| Finland :: Helsinki
 1| France :: Paris
 3| Gabon :: Libreville
 3| Gambia :: Banjul
@@ -543,7 +542,7 @@ WAEW_DATA.capitals = `
 2| Jamaica :: Kingston
 1| Japan :: Tokyo
 1| Jordan :: Amman
-2| Kazakhstan :: Astana
+3| Kazakhstan :: Astana (not Almaty)
 1| Kenya :: Nairobi
 3| Kiribati :: Tarawa (South Tarawa)
 1| Kuwait :: Kuwait City
@@ -553,15 +552,15 @@ WAEW_DATA.capitals = `
 1| Lebanon :: Beirut
 3| Lesotho :: Maseru
 3| Liberia :: Monrovia
-1| Libya :: Tripoli
+2| Libya :: Tripoli
 2| Liechtenstein :: Vaduz
 2| Lithuania :: Vilnius
 1| Luxembourg :: Luxembourg City
 3| Madagascar :: Antananarivo
 3| Malawi :: Lilongwe
-1| Malaysia :: Kuala Lumpur
+1| Malaysia :: Kuala Lumpur (Putrajaya is the administrative centre)
 2| Maldives :: Malé
-2| Mali :: Bamako
+3| Mali :: Bamako
 2| Malta :: Valletta
 3| Marshall Islands :: Majuro
 3| Mauritania :: Nouakchott
@@ -572,27 +571,27 @@ WAEW_DATA.capitals = `
 1| Monaco :: Monaco
 2| Mongolia :: Ulaanbaatar
 2| Montenegro :: Podgorica
-1| Morocco :: Rabat
+3| Morocco :: Rabat (not Casablanca)
 2| Mozambique :: Maputo
-2| Myanmar :: Naypyidaw
+3| Myanmar :: Naypyidaw (not Yangon)
 2| Namibia :: Windhoek
 3| Nauru :: Yaren (no official capital)
 1| Nepal :: Kathmandu
-1| Netherlands :: Amsterdam
-2| New Zealand :: Wellington
+2| Netherlands :: Amsterdam (The Hague is the seat of government)
+3| New Zealand :: Wellington (not Auckland)
 3| Nicaragua :: Managua
 3| Niger :: Niamey
-2| Nigeria :: Abuja
-1| North Korea :: Pyongyang
+3| Nigeria :: Abuja (not Lagos)
+2| North Korea :: Pyongyang
 2| North Macedonia :: Skopje
 1| Norway :: Oslo
 1| Oman :: Muscat
-1| Pakistan :: Islamabad
+3| Pakistan :: Islamabad (not Karachi)
 3| Palau :: Ngerulmud
 1| Panama :: Panama City
 3| Papua New Guinea :: Port Moresby
 2| Paraguay :: Asunción
-1| Peru :: Lima
+2| Peru :: Lima
 1| Philippines :: Manila
 1| Poland :: Warsaw
 1| Portugal :: Lisbon
@@ -616,15 +615,15 @@ WAEW_DATA.capitals = `
 2| Slovenia :: Ljubljana
 3| Solomon Islands :: Honiara
 2| Somalia :: Mogadishu
-2| South Africa :: Pretoria (also Cape Town and Bloemfontein)
+3| South Africa :: Pretoria (also Cape Town and Bloemfontein)
 1| South Korea :: Seoul
 2| South Sudan :: Juba
 1| Spain :: Madrid
 3| Sri Lanka :: Sri Jayawardenepura Kotte (Colombo is the main city)
-1| Sudan :: Khartoum
+2| Sudan :: Khartoum
 3| Suriname :: Paramaribo
 1| Sweden :: Stockholm
-2| Switzerland :: Bern
+3| Switzerland :: Bern (not Zurich or Geneva)
 1| Syria :: Damascus
 3| Tajikistan :: Dushanbe
 3| Tanzania :: Dodoma (Dar es Salaam is the largest city)
@@ -634,7 +633,7 @@ WAEW_DATA.capitals = `
 3| Tonga :: Nuku'alofa
 2| Trinidad and Tobago :: Port of Spain
 1| Tunisia :: Tunis
-2| Turkey (Türkiye) :: Ankara
+3| Turkey (Türkiye) :: Ankara (not Istanbul)
 3| Turkmenistan :: Ashgabat
 3| Tuvalu :: Funafuti
 2| Uganda :: Kampala
@@ -646,7 +645,7 @@ WAEW_DATA.capitals = `
 2| Uzbekistan :: Tashkent
 3| Vanuatu :: Port Vila
 2| Venezuela :: Caracas
-1| Vietnam :: Hanoi
+2| Vietnam :: Hanoi (not Ho Chi Minh City)
 1| Yemen :: Sanaa
 2| Zambia :: Lusaka
 2| Zimbabwe :: Harare

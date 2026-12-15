@@ -7,8 +7,8 @@ WAEW_DATA.debater = `
 1| Is the window seat better than the aisle seat?
 1| Should guests take their shoes off at a friend's house?
 2| Is it rude to keep one AirPod in while someone is talking to you?
-3| Is splitting the bill equally fair if you only ordered water?
-3| Should the person who sends the invite always pay?
+2| Is splitting the bill equally fair if you only ordered water?
+2| Should the person who sends the invite always pay?
 1| Is sneaking your own snacks into the cinema okay?
 1| Should the middle seat on a plane get both armrests?
 2| Is it rude to keep your phone face-up on the table at dinner?
@@ -41,7 +41,6 @@ WAEW_DATA.debater = `
 3| Is it ever okay to go through your partner's phone?
 3| Can you genuinely be friends with your ex?
 3| Is liking your crush's photo from three years ago a fumble or a power move?
-3| Should couples post each other on Instagram?
 3| Is it okay to end things over text?
 1| Are matching couple outfits cute or cringe?
 3| Should you meet their family within the first three months?
@@ -54,7 +53,7 @@ WAEW_DATA.debater = `
 3| Is a long-distance relationship worth it?
 3| Should your partner know your phone password?
 3| Is it a red flag if someone has zero social media?
-3| Is cancelling plans an hour before ever acceptable?
+2| Is cancelling plans an hour before ever acceptable?
 3| Should you tell your friend their partner is boring?
 3| Is it ever okay to date your friend's ex?
 3| Is sharing your live location with your partner caring or controlling?
@@ -66,7 +65,6 @@ WAEW_DATA.debater = `
 3| Is it okay to ghost someone after one date?
 3| Should you stay friends with someone your partner can't stand?
 3| Is it fair to judge someone by the car they drive?
-3| Should the guy always pay on the first date?
 3| Is a prenup smart or unromantic?
 1| Is having a work best friend essential?
 1| Should flip-flops be allowed in the office?
@@ -75,7 +73,7 @@ WAEW_DATA.debater = `
 2| Is replying to work messages on the weekend ever okay?
 2| Should every company switch to a four-day week?
 1| Is eating lunch at your desk sad or efficient?
-3| Should you accept your boss's follow request on Instagram?
+2| Should you accept your boss's follow request on Instagram?
 2| Is quitting a job by email acceptable?
 1| Should emojis be allowed in work emails?
 2| Is LinkedIn just Instagram in a suit?
@@ -136,7 +134,7 @@ WAEW_DATA.debater = `
 2| Are group chats more stress than fun?
 2| Is posting 20 stories a day too much?
 2| Is a filtered selfie still a real selfie?
-3| Is muting the family group chat disrespectful?
+2| Is muting the family group chat disrespectful?
 2| Is a phone call more polite than a text?
 3| Is screenshotting a private chat to send to the group ever okay?
 3| Should you post your relationship or keep it private?
@@ -204,7 +202,7 @@ WAEW_DATA.debater = `
 1| Should you open a present in front of the person who gave it?
 2| Is New Year's Eve overrated?
 2| Should kids be allowed at weddings?
-3| Is leaving a party without saying goodbye rude?
+2| Is leaving a party without saying goodbye rude?
 2| Is showing up to a dinner empty-handed okay?
 2| Do older siblings have it harder than younger ones?
 2| Is the youngest child always spoiled?
@@ -218,9 +216,7 @@ WAEW_DATA.debater = `
 1| Should pets get birthday parties?
 3| Should you be honest when a friend asks if their outfit looks bad?
 3| Is it okay to ask a guest to leave because you're tired?
-2| Is booking a table and arriving 30 minutes late okay?
 2| Should a gift always cost the same as what they spent on you?
-2| Is splitting the bill item by item petty or fair?
 2| Is bringing a plus-one without asking okay?
 1| Is it better to have a big friend group or two close friends?
 1| Is a sunrise better than a sunset?
@@ -237,7 +233,7 @@ WAEW_DATA.hotTakes = `
 2| Read receipts should be on for everyone.
 1| Socks with sandals are fine.
 2| The Lion King remake was better than the original.
-3| Reality TV is the best TV.
+2| Reality TV is the best TV.
 3| Influencers have real jobs.
 2| You should split the bill exactly, every time.
 3| People who are always late are just selfish.
@@ -382,10 +378,8 @@ WAEW_DATA.hotTakes = `
 3| Situationships are better than relationships.
 3| If they wanted to, they would.
 3| Posting your partner online is a red flag.
-3| Not posting your partner online is a red flag.
 3| A talking stage longer than a month is a waste of time.
 3| Splitting the bill on a first date is completely fine.
-3| Exes should stay blocked.
 3| "I was busy" is never a real excuse for not replying.
 3| Liking an old photo is basically a confession.
 3| Double texting is confident, not desperate.
@@ -475,7 +469,7 @@ WAEW_DATA.wyr = `
 1| Would you rather eat a spoonful of hot sauce or a spoonful of mayo?
 2| Would you rather go viral for something embarrassing or never go viral at all?
 1| Would you rather be able to fly or teleport?
-3| Would you rather have 1 best friend or 50 good friends?
+1| Would you rather have 1 best friend or 50 good friends?
 2| Would you rather never use emojis again or never send voice notes again?
 2| Would you rather live without the internet or without air conditioning?
 2| Would you rather be the best player on a losing team or the worst player on a winning team?
@@ -515,7 +509,6 @@ WAEW_DATA.wyr = `
 3| Would you rather have your screen time made public or your search history made public?
 1| Would you rather have a robot butler or a self-driving car?
 2| Would you rather delete TikTok forever or delete Instagram forever?
-1| Would you rather pause time or rewind time?
 1| Would you rather breathe underwater or never need sleep?
 1| Would you rather be super strong or super fast?
 2| Would you rather have a clone do your job or a clone go to your family events?
@@ -592,7 +585,7 @@ WAEW_DATA.wyr = `
 1| Would you rather spend a day as your pet or a day as your boss?
 1| Would you rather have every red light turn green or always find parking at the mall entrance?
 2| Would you rather eat the spiciest wing in Dubai or drink a full glass of lemon juice?
-2| Would you rather fast-forward to Friday every week or rewind every Sunday?
+2| Would you rather skip every Monday or get a second Saturday every week?
 3| Would you rather your mum see your For You page or your Close Friends story?
 2| Would you rather host every Eid gathering or never be invited to one?
 1| Would you rather know every recipe or know every language?
@@ -861,15 +854,13 @@ WAEW_DATA.roast = `
 2| Roast their perfume collection.
 2| Roast how they order at restaurants.
 2| Roast their gift-giving skills.
-3| Roast their LinkedIn headline.
+2| Roast their LinkedIn headline.
 2| Roast their captions.
 1| Roast their football team.
 1| Roast their snack choices.
 2| Roast their morning routine.
-3| Roast their email sign-off.
+2| Roast their email sign-off.
 2| Roast how they act at the airport.
-1| Roast their karak order.
-1| Roast their workout playlist.
 2| Roast how they act on a desert safari.
 2| Roast their WhatsApp status.
 1| Roast their reaction to spicy food.
@@ -882,7 +873,6 @@ WAEW_DATA.roast = `
 2| Roast them as if they were a mall in Dubai.
 3| Roast their wardrobe like a fashion critic.
 3| Roast their life choices in one sentence.
-3| Roast their most used emoji.
 3| Roast their type.
 3| Roast their texting style with their crush.
 3| Roast their last three Google searches.
@@ -897,7 +887,6 @@ WAEW_DATA.roast = `
 2| Roast their Talabat order history.
 3| Roast their excuses for skipping the gym.
 3| Roast them as if you were their mum.
-3| Roast their group chat energy.
 `;
 
 WAEW_DATA.movieEmoji = `
@@ -1002,7 +991,6 @@ WAEW_DATA.movieEmoji = `
 2| 🔮👨‍⚕️🌀 :: Doctor Strange
 2| 🔴🗡️🗡️😂 :: Deadpool
 2| 🕷️🖤👅 :: Venom
-2| 🏎️🏁🧔‍♂️🍿 :: F1
 2| 🥋👦🪰🥢 :: The Karate Kid
 2| 🦎🆚🦍🏙️ :: Godzilla vs. Kong
 2| 🦖🌊🏙️🇯🇵 :: Godzilla
@@ -1030,17 +1018,17 @@ WAEW_DATA.movieEmoji = `
 2| 🔥💧🕺🕺🇮🇳 :: RRR
 2| 🏟️⚔️🦁🏛️ :: Gladiator
 2| 🛡️⚔️3️⃣0️⃣0️⃣ :: 300
-1| 🧝‍♂️🎅🗽 :: Elf
+2| 🧝‍♂️🎅🗽 :: Elf
 2| 🚂🎅❄️🔔 :: The Polar Express
-2| 🐷🕷️🕸️ :: Charlotte's Web
+3| 🐷🕷️🕸️ :: Charlotte's Web
 2| 🦜💃🇧🇷 :: Rio
 2| 👴➡️👶⏳ :: The Curious Case of Benjamin Button
 2| ✈️🕶️🏍️🎓 :: Top Gun
 2| 🤖🕶️🏍️⏪ :: The Terminator
 2| 🌍🛸💥🇺🇸 :: Independence Day
 2| 🦹‍♂️👧👧👧🍌 :: Despicable Me
-2| 👼👼👼🕵️‍♀️ :: Charlie's Angels
-2| 😇😈🤢🤠 :: The Good, the Bad and the Ugly
+3| 👼👼👼🕵️‍♀️ :: Charlie's Angels
+3| 😇😈🤢🤠 :: The Good, the Bad and the Ugly
 2| 🧑‍🏫🎸🏫🤘 :: School of Rock
 2| ☁️🌧️🍝 :: Cloudy with a Chance of Meatballs
 2| 👩‍🦰🏹🐻 :: Brave
@@ -1058,7 +1046,7 @@ WAEW_DATA.movieEmoji = `
 2| 🏃‍♂️🌀🧱 :: The Maze Runner
 2| ❌👨👨👨🧠 :: X-Men
 2| 4️⃣🔥🪨 :: Fantastic Four
-2| 🐋🆓 :: Free Willy
+3| 🐋🆓 :: Free Willy
 2| 🇮🇳👦❓💰📺 :: Slumdog Millionaire
 2| 🐅🚣‍♂️🌊 :: Life of Pi
 2| 📓💑🌧️ :: The Notebook
@@ -1069,14 +1057,14 @@ WAEW_DATA.movieEmoji = `
 2| 👧1️⃣3️⃣➡️3️⃣0️⃣ :: 13 Going on 30
 2| 👨‍👩‍👧‍👦1️⃣2️⃣ :: Cheaper by the Dozen
 2| ☂️👩💨🏠 :: Mary Poppins
-2| 🍯👦👧🔬🐜 :: Honey, I Shrunk the Kids
+3| 🍯👦👧🔬🐜 :: Honey, I Shrunk the Kids
 2| 🐻🍕🕔🌙 :: Five Nights at Freddy's
 2| 🕵️⚡🐭 :: Detective Pikachu
-3| 🚀🌽🕳️⏳ :: Interstellar
-3| 💤🌀🏙️🔝 :: Inception
+2| 🚀🌽🕳️⏳ :: Interstellar
+2| 💤🌀🏙️🔝 :: Inception
 3| 👰‍♀️💀🎹 :: Corpse Bride
 3| 🐌🏎️ :: Turbo
-3| 🌍🐒🗽 :: Planet of the Apes
+2| 🌍🐒🗽 :: Planet of the Apes
 3| 🐺🔪🔪🔪👴 :: Logan
 3| 🏎️🏁🔴🆚🔵 :: Ford v Ferrari
 3| ⭐👶🎤🎸 :: A Star Is Born
@@ -1085,7 +1073,7 @@ WAEW_DATA.movieEmoji = `
 3| 🎹🎷👨✨ :: Soul
 3| 🧝‍♂️🧝‍♂️🚐 :: Onward
 3| 🪶🍃🌊🎨 :: Pocahontas
-3| 🎮🧑🏙️💥 :: Free Guy
+3| 🆓🧑🎮 :: Free Guy
 3| 🐶⚡🦸‍♂️ :: Bolt
 3| 🐟🦈🎤 :: Shark Tale
 3| 🧳🦄🪄 :: Fantastic Beasts
@@ -1104,11 +1092,11 @@ WAEW_DATA.movieEmoji = `
 3| 🧊🌍🗽 :: The Day After Tomorrow
 3| ☄️🚀👨‍🚀💥 :: Armageddon
 3| 👧🐉🛁🏮 :: Spirited Away
-3| 💙🐟🧠🌀 :: Finding Dory
-3| 🕷️🕷️🕷️🌀🎨 :: Spider-Man: Into the Spider-Verse
+1| 💙🐟🧠🌀 :: Finding Dory
+2| 🕷️🕷️🕷️🌀🎨 :: Spider-Man: Into the Spider-Verse
 3| 🚗🐞5️⃣3️⃣ :: Herbie
 3| 👨‍👩‍👧‍👦🚗🤖📱 :: The Mitchells vs. the Machines
-3| 👧🪡🔘👁️ :: Coraline
+2| 👧🪡🔘👁️ :: Coraline
 3| 👧📚🧠✨ :: Matilda
 3| 📺👨🏙️🎥 :: The Truman Show
 3| 🧒➡️🧔🎹 :: Big
@@ -1130,16 +1118,15 @@ WAEW_DATA.movieEmoji = `
 `;
 
 WAEW_DATA.songEmoji = `
-1| 👊👊👊🚪 :: 3 Daqat — Abu ft. Yousra
+2| 3️⃣💓💓💓 :: 3 Daqat — Abu ft. Yousra
 2| 👁️✨ :: Nour El Ain — Amr Diab
 3| 📍📍🏠💭 :: Al Amaken — Mohammed Abdu
-3| ❤️🫵♾️ :: Tamally Maak — Amr Diab
-3| 🌙🌙 :: Ya Lili — Balti ft. Hamouda
+2| ♾️🤝🫵 :: Tamally Maak — Amr Diab
+3| 🌙🌙👦🎤 :: Ya Lili — Balti ft. Hamouda
 1| 🌍🏆⚽🌴 :: Waka Waka — Shakira
 1| 💃🚫🤥 :: Hips Don't Lie — Shakira
 2| 🐺👩 :: She Wolf — Shakira
 1| 🐢🐢🐢💃 :: Despacito — Luis Fonsi ft. Daddy Yankee
-2| 🙌🙌🏟️🇶🇦 :: Hayya Hayya — Trinidad Cardona
 2| 💭💭⚽🇶🇦 :: Dreamers — Jung Kook
 2| 👋🏳️⚽ :: Wavin' Flag — K'naan
 1| 🙈💡💡 :: Blinding Lights — The Weeknd
@@ -1151,15 +1138,15 @@ WAEW_DATA.songEmoji = `
 1| 🧠💭🔊 :: Thinking Out Loud — Ed Sheeran
 2| 😈🔁🌙 :: Bad Habits — Ed Sheeran
 1| 📷🖼️ :: Photograph — Ed Sheeran
-3| 🥶🥶 :: Shivers — Ed Sheeran
+2| 🥶🥶 :: Shivers — Ed Sheeran
 1| 👋📞🙋‍♀️ :: Hello — Adele
 2| 🔥🌧️☔ :: Set Fire to the Rain — Adele
 2| 🔍🧑💔 :: Someone Like You — Adele
-3| 🪨🌀🌊⬇️ :: Rolling in the Deep — Adele
-3| 🌌⬇️ :: Skyfall — Adele
+2| 🪨🌀🌊⬇️ :: Rolling in the Deep — Adele
+2| 🌌⬇️ :: Skyfall — Adele
 1| 😃👏🏠 :: Happy — Pharrell Williams
 2| ⬆️🏙️🕺🎷 :: Uptown Funk — Mark Ronson ft. Bruno Mars
-1| 💍🤵👰 :: Marry You — Bruno Mars
+2| 💍🫵🤵👰 :: Marry You — Bruno Mars
 2| 💣💥❤️ :: Grenade — Bruno Mars
 2| 👍🧍‍♀️😍 :: Just the Way You Are — Bruno Mars
 3| 🔒🚪☁️ :: Locked Out of Heaven — Bruno Mars
@@ -1167,11 +1154,11 @@ WAEW_DATA.songEmoji = `
 1| 🌸💐🙋‍♀️ :: Flowers — Miley Cyrus
 1| 💥⚫🏗️ :: Wrecking Ball — Miley Cyrus
 3| 🎉🇺🇸🎶 :: Party in the U.S.A. — Miley Cyrus
-1| 👋🕺🤷‍♀️ :: Shake It Off — Taylor Swift
+1| 🫨🫨🕺🤷‍♀️ :: Shake It Off — Taylor Swift
 1| 😈🩸 :: Bad Blood — Taylor Swift
 1| ❤️📖🏰 :: Love Story — Taylor Swift
 2| ⬜📄✍️ :: Blank Space — Taylor Swift
-3| 🙅‍♀️🦸‍♀️ :: Anti-Hero — Taylor Swift
+2| 🙅‍♀️🦸‍♀️ :: Anti-Hero — Taylor Swift
 3| 😈☀️ :: Cruel Summer — Taylor Swift
 3| 🚫🚫🔁💑 :: We Are Never Ever Getting Back Together — Taylor Swift
 1| 😈👦 :: Bad Guy — Billie Eilish
@@ -1186,10 +1173,10 @@ WAEW_DATA.songEmoji = `
 1| 💎💎🌌 :: Diamonds — Rihanna
 2| 🧍‍♀️👆💍💃 :: Single Ladies — Beyoncé
 1| 😇⭕✨ :: Halo — Beyoncé
-3| 🤪❤️ :: Crazy in Love — Beyoncé
+2| 🤪❤️ :: Crazy in Love — Beyoncé
 1| 😈💘👸 :: Bad Romance — Lady Gaga
 2| ☎️📞📵 :: Telephone — Lady Gaga ft. Beyoncé
-3| 🏊‍♂️🌊📏⬇️ :: Shallow — Lady Gaga & Bradley Cooper
+2| 🏊‍♂️🌊📏⬇️ :: Shallow — Lady Gaga & Bradley Cooper
 2| 🃏😐 :: Poker Face — Lady Gaga
 3| 🌧️👇 :: Rain on Me — Lady Gaga & Ariana Grande
 1| 7️⃣💍 :: 7 Rings — Ariana Grande
@@ -1197,7 +1184,7 @@ WAEW_DATA.songEmoji = `
 1| 🧘‍♀️⬆️🌙 :: Levitating — Dua Lipa
 2| 🆕📜☝️ :: New Rules — Dua Lipa
 2| 🚫▶️⏹️ :: Don't Start Now — Dua Lipa
-2| 🎩🐇🪄 :: Houdini — Dua Lipa
+2| 🎩🐇🪄 :: Houdini — Dua Lipa (Eminem's Houdini also accepted)
 2| 🔁🕰️🧍‍♂️ :: As It Was — Harry Styles
 3| 🛑⏳🙏 :: Stay — The Kid LAROI & Justin Bieber
 1| 😔🙏 :: Sorry — Justin Bieber
@@ -1205,10 +1192,10 @@ WAEW_DATA.songEmoji = `
 2| ❤️🫵🪞 :: Love Yourself — Justin Bieber
 2| 👴🏙️🛣️🐎 :: Old Town Road — Lil Nas X
 2| 🚗🪪😢 :: Drivers License — Olivia Rodrigo
-1| 🧛 :: Vampire — Olivia Rodrigo
+2| 🧛 :: Vampire — Olivia Rodrigo
 1| 💛🟡⭐ :: Yellow — Coldplay
 1| 🌌⭐⭐⭐ :: A Sky Full of Stars — Coldplay
-3| 🙌👑🌍🔔 :: Viva la Vida — Coldplay
+2| 🙌👑🌍🔔 :: Viva la Vida — Coldplay
 2| 🔧🫵 :: Fix You — Coldplay
 2| 👤🌌🪐 :: My Universe — Coldplay & BTS
 1| 🧈🧈 :: Butter — BTS
@@ -1223,17 +1210,17 @@ WAEW_DATA.songEmoji = `
 2| 🧍‍♂️🪞 :: Man in the Mirror — Michael Jackson
 1| 🥁🏃‍♂️ :: Beat It — Michael Jackson
 1| 💃👑 :: Dancing Queen — ABBA
-2| 💰💰💰 :: Money, Money, Money — ABBA
+3| 💰💰💰 :: Money, Money, Money — ABBA
 2| 💪🙋‍♀️✅ :: I Will Survive — Gloria Gaynor
 1| 👊🪨🫵 :: We Will Rock You — Queen
 1| 🏆🥇🙌 :: We Are the Champions — Queen
-3| 🎭😱🎸🌩️ :: Bohemian Rhapsody — Queen
-3| 🚫🛑🙋‍♂️⏰ :: Don't Stop Me Now — Queen
+2| 🎭😱🎸🌩️ :: Bohemian Rhapsody — Queen
+2| 🚫🛑🙋‍♂️⏰ :: Don't Stop Me Now — Queen
 3| 🍬👩🎶⚾ :: Sweet Caroline — Neil Diamond
 3| 🧱🧱🧱🏫 :: Another Brick in the Wall — Pink Floyd
 2| 🦁😴🌙 :: The Lion Sleeps Tonight — The Tokens
 2| ☀️👉🌅 :: Here Comes the Sun — The Beatles
-1| 🟡🚢🌊 :: Yellow Submarine — The Beatles
+2| 🟡🚢🌊 :: Yellow Submarine — The Beatles
 3| ✋🤝❤️ :: I Want to Hold Your Hand — The Beatles
 1| ❄️🙌⛄👸 :: Let It Go — Idina Menzel
 1| ⬇️🌊🐠🦀 :: Under the Sea — Samuel E. Wright
@@ -1243,14 +1230,14 @@ WAEW_DATA.songEmoji = `
 1| 👶🦈🎵 :: Baby Shark — Pinkfong
 2| 🚫😟😁 :: Don't Worry Be Happy — Bobby McFerrin
 3| 🚫⛰️⬆️📏 :: Ain't No Mountain High Enough — Marvin Gaye & Tammi Terrell
-3| 🫵👁️🔁 :: See You Again — Wiz Khalifa ft. Charlie Puth
+2| 🫵👁️🔁 :: See You Again — Wiz Khalifa ft. Charlie Puth
 2| 🔩💪🛡️ :: Titanium — David Guetta ft. Sia
 2| 💡💎🪩🏠 :: Chandelier — Sia
 3| 💸🎢 :: Cheap Thrills — Sia
 2| 🙏✅💭 :: Believer — Imagine Dragons
 2| ⚡🌩️ :: Thunder — Imagine Dragons
 2| ☢️☢️ :: Radioactive — Imagine Dragons
-3| 👹👹 :: Demons — Imagine Dragons
+2| 👹👹 :: Demons — Imagine Dragons
 2| 🚫🛑😃🕺 :: Can't Stop the Feeling! — Justin Timberlake
 3| 💪➕ :: Stronger — Kelly Clarkson
 2| 🇨🇺🌴🏙️ :: Havana — Camila Cabello

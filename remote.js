@@ -127,13 +127,14 @@ if (location.hash.startsWith('#remote')) {
         <div class="r-log">${g.recent.map(e => `<div><time>${esc(e.time)}</time> ${esc(e.text)}</div>`).join('')}</div>
         <button class="btn r sm r-wide" data-a="endnow">${R.confirm === 'endnow' ? 'Tap again to end the game' : 'End game now'}</button></div>` : '';
     return `<div class="r-now"><b>${esc(g.title)}</b><span>${g.phase === 'intro' ? '' : `${g.round}/${g.total}`}</span></div>
-    <div class="answer r-ans ${/not on screen/.test(g.answerLabel) ? 'next' : ''}">${mini}<div class="r-anst"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}</div></div>
+    <div class="answer r-ans ${/not on screen/.test(g.answerLabel) ? 'next' : ''}">${mini}<div class="r-anst"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question && !g.note ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}${g.note ? `<div class="r-note">${esc(g.note)}</div>` : ''}</div></div>
     ${zoomUI}
-    <button class="btn y r-main-btn" data-a="main">${esc(g.mainLabel)}</button>
+    ${g.tier && g.tier.canPlace ? `<div class="r-sub">Put it in a tier</div><div class="r-tiers">${['S', 'A', 'B', 'C', 'D'].map(t => `<button class="r-tier tl-${t}" data-a="tier" data-sub="${t}">${t}<small>${g.tier.counts[t] || ''}</small></button>`).join('')}</div>`
+      : `<button class="btn y r-main-btn" data-a="main">${esc(g.mainLabel)}</button>`}
     ${g.hasTimer ? `<div class="r-timer"><span class="r-time ${g.timer && g.timer.done ? 'done' : ''}">${g.timer ? (g.timer.done ? "Time's up" : Math.floor(g.timer.sec / 60) + ':' + String(g.timer.sec % 60).padStart(2, '0')) : 'Timer'}</span>
       <button class="btn b sm" data-a="timer" data-sub="toggle" ${g.timer ? '' : 'disabled'}>${g.timer && g.timer.running ? 'Pause' : 'Start'}</button><button class="btn w sm" data-a="timer" data-sub="plus" ${g.timer ? '' : 'disabled'}>+15s</button><button class="btn w sm" data-a="timer" data-sub="reset" ${g.timer ? '' : 'disabled'}>Reset</button></div>` : ''}
     ${g.players.length ? `<div class="r-sub">Tap a name to give the point</div><div class="r-pts">${g.players.map((p, i) => `<button class="r-pt" data-a="award" data-i="${i}"><span>${esc(p.name)}</span><b>${p.score}</b></button>`).join('')}</div>` : ''}
-    <div class="r-row">${g.players.length ? '<button class="btn w sm" data-a="undo">Undo point</button>' : ''}<button class="btn w sm" data-a="more">${R.more ? 'Less ▲' : 'More ▼'}</button></div>
+    <div class="r-row">${g.players.length || g.tier ? `<button class="btn w sm" data-a="undo">${g.tier ? 'Undo last tier' : 'Undo point'}</button>` : ''}<button class="btn w sm" data-a="more">${R.more ? 'Less ▲' : 'More ▼'}</button></div>
     ${more}`;
   }
 
@@ -152,13 +153,14 @@ if (location.hash.startsWith('#remote')) {
     if (a === 'cfgp') { const i = R.cfg.players.indexOf(el.dataset.id); if (i > -1) R.cfg.players.splice(i, 1); else R.cfg.players.push(el.dataset.id); draw(); return; }
     if (a === 'cfgg') { R.cfg.guests.splice(+el.dataset.i, 1); draw(); return; }
     if (a === 'start') {
+      if (!R.cfg) return;
       const ff = c.formats.find(x => x.id === R.cfg.fmt);
       if ((!ff || ff.scoring !== false || R.cfg.keepScore) && !R.cfg.players.length && !R.cfg.guests.length) return alertBox('Pick at least one player');
       store.set('waew-cfg-players', JSON.stringify(R.cfg.players));
-      R.link.send({ t: 'start', setup: R.cfg }); wake(); R.cfg = null; return;
+      R.link.send({ t: 'start', setup: R.cfg }); wake(); R.cfg = null; draw(); return;
     }
     if (a === 'endnow') { if (R.confirm !== 'endnow') { R.confirm = 'endnow'; draw(); setTimeout(() => { R.confirm = null; draw(); }, 3000); return; } R.confirm = null; }
-    if (a === 'zin' || a === 'zout') { const z = R.st.game.zoom; if (z && z.crop) { R.zc = clampC({ ...z.crop, z: z.crop.z * (a === 'zin' ? 1.3 : 1 / 1.3) }); sendCrop(true); } return; }
+    if (a === 'zin' || a === 'zout') { const z = R.st.game.zoom; if (z && z.crop) { const base = R.zc && Date.now() - (R.zcAt || 0) < 1500 ? R.zc : z.crop; R.zc = clampC({ ...base, z: base.z * (a === 'zin' ? 1.3 : 1 / 1.3) }); R.zcAt = Date.now(); sendCrop(true); } return; }
     if (a === 'zon' || a === 'zoff') { send('zoom', { on: a === 'zon' }); return; }
     if (a === 'more') { R.more = !R.more; draw(); return; }
     if (a === 'exit') { R.cfg = null; R.more = false; }

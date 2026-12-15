@@ -24,13 +24,15 @@ LAPTOP KEYS (backup if the phone isn't there)
 AFTER
   When the game ends the laptop downloads a zip with:
     - every image that was on screen (named with the time it appeared, counted from Start = 0:00)
-    - final_card.png (the scores)
+    - final_card.png (the scores), or tier_list.png for a tier list game
     - timeline.png (everything that happened, with times)
   The History tab keeps every game.
 
 PHOTOS
-  Every photo, flag, logo and crest is picked and checked in advance and stored in the site,
-  so nothing is fetched at game time and no random pictures show up.
+  Flags, logos, Marvel and all the movie games use pictures that were picked and checked in advance
+  and are stored in the site, so nothing random shows up.
+  Who's that, Guess the hair, food, landmark and club games still pull their photos from Wikipedia
+  while the game runs, so check them before filming.
 
 ZOOM
   Zoom picks its own spot: on a face if there is one, otherwise the most interesting part of the photo.
@@ -39,18 +41,27 @@ ZOOM
 MOVIES
   From the poster: starts zoomed in so the title is hidden, reveal shows the whole poster.
   From a scene: a still from the film. Turn zoom on to make it harder.
-  From the cast: four of the main actors, name the film. All three can be limited to animated,
-  before 2000, or 2010 onwards.
+  From the cast: four of the main actors, name the film. All three can be limited to 2024 and newer,
+  animated, before 2000, or TV shows only.
+  Also: Emoji movies & shows, Movie & TV quotes, Rate it (out of 10 or overrated/underrated),
+  Movie hot takes, and Would you rather. Hot takes and Would you rather in "Talk" also have a
+  Topic option: General, Movies, or both.
+
+TIER LISTS
+  Tier list: movies & shows, Tier list: Marvel characters, Tier list: albums & songs.
+  One thing comes up at a time. Tap S, A, B, C or D on the phone (or press 1-5 on the laptop).
+  The board builds up on the TV. Undo takes the last one back. The zip gets tier_list.png.
 
 MUSIC
-  Guess the song: the TV shows headphones, your phone shows which song to play. Play it on the
-  speaker (Spotify, Apple Music...), then reveal. Want the site to play the clips itself? Make a
+  Guess the song, Clue = Speaker: the TV shows headphones, your phone shows which song to play.
+  Play it on the speaker (Spotify, Apple Music...), then reveal.
+  Clue = Emoji: the song is drawn in emojis on the TV, no speaker needed. Want the site to play the clips itself? Make a
   pack in the Library and drop your own mp3 clips in.
-  Rate it: out of 10, tier list, or overrated/underrated. Albums, songs or both.
+  Rate it: out of 10 or overrated/underrated. Albums, songs or both. (Tier lists are their own game now.)
   Finish the lyric: the answer shows the missing words and the song.
 
 GAMES WITHOUT PLAYERS
-  Master debater, Hot takes, Would you rather, Roast battle, Doomsday draft and Rate it need no players.
+  Master debater, Hot takes, Would you rather, Roast battle, Doomsday draft, Rate it and the tier lists need no players.
   The big button just goes to the next card. Want winners? Open "More options" and turn on "Keep score".
   Card games can have a countdown timer. Pause / +15s / reset from the phone, or T on the laptop.
 
