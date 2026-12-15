@@ -113,25 +113,28 @@ if (location.hash.startsWith('#remote')) {
     }
     const tv = g.tv || {}; const z = g.zoom; const zc = R.drag ? R.zc : z && z.crop;
     const tvImg = tv.thumbKey && R.thumbs[tv.thumbKey];
-    const mirror = tv.mode === 'image' ? `<div class="r-mirror">${tvImg ? `<img src="${tvImg}" alt="" style="${cropCSS(tv.crop)}">` : '<span>Loading photo…</span>'}${tv.revealed && tv.answer ? `<b class="r-mban">${esc(tv.answer)}</b>` : ''}</div>`
-      : tv.mode === 'text' ? `<div class="r-mirror r-mtext ${tv.emoji ? 'emoji' : ''}"><span>${esc(tv.text)}</span>${tv.revealed && tv.answer ? `<b class="r-mban">${esc(tv.answer)}</b>` : ''}</div>`
-      : `<div class="r-mirror r-mtext dim"><span>${esc(tv.text || '')}</span></div>`;
+    // a small picture of what's on the TV, next to the answer
+    const mini = tv.mode === 'image' ? `<div class="r-mini">${tvImg ? `<img src="${tvImg}" alt="" style="${cropCSS(tv.crop)}">` : ''}</div>`
+      : tv.mode === 'text' ? `<div class="r-mini r-minitext ${tv.emoji ? 'emoji' : ''}"><span>${esc(tv.text)}</span></div>` : '';
     const zImg = z && R.thumbs[z.thumbKey];
-    const zoomUI = z ? `<div class="r-zoomcard ${z.live ? 'live' : ''}"><div class="r-zhead"><span class="r-badge ${z.live ? 'red' : 'ink'}">${z.live ? 'LIVE · moves on the TV' : 'NOT ON TV YET'}</span><b>Zoom for ${z.live ? 'this photo' : 'the next photo'}</b></div>
-        <div class="r-zoom" data-zoom>${zImg ? `<img src="${zImg}" alt="">` : '<span>Loading photo…</span>'}${zc ? `<i class="zbox" style="${zbox(zc)}"></i>` : ''}</div>
-        <div class="r-zbtns">${zc ? `<button class="btn w" data-a="zout">− Wider</button><button class="btn w" data-a="zin">+ Closer</button><button class="btn r" data-a="zoff">Show whole photo</button><span class="r-hint">Drag on the photo to move the box. The TV shows exactly what's inside it.</span>`
-          : `<button class="btn b" data-a="zon">Zoom in on part of it</button><span class="r-hint">Zoom is off: the whole photo will show.</span>`}</div></div>` : '';
-    return `    <div class="r-tv"><div class="r-zhead"><span class="r-badge red">ON TV NOW</span><b>${esc(g.title)}${g.phase === "intro" ? "" : ` · ${g.round}/${g.total}`}</b></div>${mirror}</div>
-    <div class="answer ${/not on screen/.test(g.answerLabel) ? 'next' : ''}"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}</div>
+    const zoomUI = z && zc ? `<div class="r-zoomcard ${z.live ? 'live' : ''}"><div class="r-zhead"><b>Zoom · ${z.live ? 'on the TV now' : 'next photo'}</b><span class="r-hint">drag to move</span></div>
+        <div class="r-zoom" data-zoom>${zImg ? `<img src="${zImg}" alt="">` : '<span>Loading photo…</span>'}<i class="zbox" style="${zbox(zc)}"></i></div>
+        <div class="r-zbtns"><button class="btn w sm" data-a="zout">− Wider</button><button class="btn w sm" data-a="zin">+ Closer</button><button class="btn w sm" data-a="zoff">Zoom off</button></div></div>` : '';
+    const more = R.more ? `<div class="r-more">
+        ${g.players.length ? `<div class="r-sub">Wrong answer</div><div class="r-wrongs">${g.players.map((p, i) => `<button class="btn w sm" data-a="wrong" data-i="${i}">${esc(p.name)}</button>`).join('')}</div>` : ''}
+        <div class="r-tools"><button class="btn w sm" data-a="skip" ${g.canSkip ? '' : 'disabled'}>Skip item</button><button class="btn w sm" data-a="marker">Marker</button>
+          ${g.canReplay ? '<button class="btn w sm" data-a="replay">Replay audio</button>' : ''}${z && !zc ? '<button class="btn w sm" data-a="zon">Zoom in</button>' : ''}</div>
+        <div class="r-log">${g.recent.map(e => `<div><time>${esc(e.time)}</time> ${esc(e.text)}</div>`).join('')}</div>
+        <button class="btn r sm r-wide" data-a="endnow">${R.confirm === 'endnow' ? 'Tap again to end the game' : 'End game now'}</button></div>` : '';
+    return `<div class="r-now"><b>${esc(g.title)}</b><span>${g.phase === 'intro' ? '' : `${g.round}/${g.total}`}</span></div>
+    <div class="answer r-ans ${/not on screen/.test(g.answerLabel) ? 'next' : ''}">${mini}<div class="r-anst"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}</div></div>
     ${zoomUI}
     <button class="btn y r-main-btn" data-a="main">${esc(g.mainLabel)}</button>
     ${g.hasTimer ? `<div class="r-timer"><span class="r-time ${g.timer && g.timer.done ? 'done' : ''}">${g.timer ? (g.timer.done ? "Time's up" : Math.floor(g.timer.sec / 60) + ':' + String(g.timer.sec % 60).padStart(2, '0')) : 'Timer'}</span>
-      <button class="btn b" data-a="timer" data-sub="toggle" ${g.timer ? '' : 'disabled'}>${g.timer && g.timer.running ? 'Pause' : 'Start'}</button><button class="btn w" data-a="timer" data-sub="plus" ${g.timer ? '' : 'disabled'}>+15s</button><button class="btn w" data-a="timer" data-sub="reset" ${g.timer ? '' : 'disabled'}>Reset</button></div>` : ''}
-    <div class="r-players">${g.players.map((p, i) => `<div class="r-p"><button class="pbtn" data-a="award" data-i="${i}">${av(p)}<span class="nm">${esc(p.name)}</span><span class="sc">${p.score}</span></button><button class="wrong" data-a="wrong" data-i="${i}">Wrong</button></div>`).join('')}</div>
-    <div class="r-tools">${g.players.length ? '<button class="btn w" data-a="undo">Undo point</button>' : ''}<button class="btn w" data-a="skip" ${g.canSkip ? '' : 'disabled'}>Skip item</button>
-      <button class="btn w" data-a="replay" ${g.canReplay ? '' : 'disabled'}>Replay audio</button><button class="btn w" data-a="marker">Marker</button></div>
-    <div class="r-log">${g.recent.map(e => `<div><time>${esc(e.time)}</time> ${esc(e.text)}</div>`).join('')}</div>
-    <button class="btn r r-wide" data-a="endnow">${R.confirm === 'endnow' ? 'Tap again to end the game' : 'End game now'}</button>`;
+      <button class="btn b sm" data-a="timer" data-sub="toggle" ${g.timer ? '' : 'disabled'}>${g.timer && g.timer.running ? 'Pause' : 'Start'}</button><button class="btn w sm" data-a="timer" data-sub="plus" ${g.timer ? '' : 'disabled'}>+15s</button><button class="btn w sm" data-a="timer" data-sub="reset" ${g.timer ? '' : 'disabled'}>Reset</button></div>` : ''}
+    ${g.players.length ? `<div class="r-sub">Tap a name to give the point</div><div class="r-pts">${g.players.map((p, i) => `<button class="r-pt" data-a="award" data-i="${i}"><span>${esc(p.name)}</span><b>${p.score}</b></button>`).join('')}</div>` : ''}
+    <div class="r-row">${g.players.length ? '<button class="btn w sm" data-a="undo">Undo point</button>' : ''}<button class="btn w sm" data-a="more">${R.more ? 'Less ▲' : 'More ▼'}</button></div>
+    ${more}`;
   }
 
   document.addEventListener('click', e => {
@@ -141,7 +144,7 @@ if (location.hash.startsWith('#remote')) {
     if (a === 'pick') {
       const prev = JSON.parse(store.get('waew-cfg-players') || '[]').filter(id => c.players.some(p => p.id === id));
       const f = c.formats.find(x => x.id === el.dataset.fmt);
-      R.cfg = { fmt: el.dataset.fmt, pack: el.dataset.pack, count: 10, points: 1, zoom: el.dataset.fmt === 'hair' || el.dataset.fmt === 'marvelfilm', timer: (f && f.timer) || 0, keepScore: false, o: Object.fromEntries(((f && f.opts) || []).map(o => [o.key, o.def])), players: prev.length ? prev : (c.last || []).filter(id => c.players.some(p => p.id === id)), guests: [] };
+      R.cfg = { fmt: el.dataset.fmt, pack: el.dataset.pack, count: 10, points: 1, zoom: !!(f && f.zoomOn), timer: (f && f.timer) || 0, keepScore: false, o: Object.fromEntries(((f && f.opts) || []).map(o => [o.key, o.def])), players: prev.length ? prev : (c.last || []).filter(id => c.players.some(p => p.id === id)), guests: [] };
       draw(); scrollTo(0, 0); return;
     }
     if (a === 'cfgback') { R.cfg = null; draw(); return; }
@@ -157,7 +160,8 @@ if (location.hash.startsWith('#remote')) {
     if (a === 'endnow') { if (R.confirm !== 'endnow') { R.confirm = 'endnow'; draw(); setTimeout(() => { R.confirm = null; draw(); }, 3000); return; } R.confirm = null; }
     if (a === 'zin' || a === 'zout') { const z = R.st.game.zoom; if (z && z.crop) { R.zc = clampC({ ...z.crop, z: z.crop.z * (a === 'zin' ? 1.3 : 1 / 1.3) }); sendCrop(true); } return; }
     if (a === 'zon' || a === 'zoff') { send('zoom', { on: a === 'zon' }); return; }
-    if (a === 'exit') R.cfg = null;
+    if (a === 'more') { R.more = !R.more; draw(); return; }
+    if (a === 'exit') { R.cfg = null; R.more = false; }
     send(a, el.dataset.i != null ? { i: +el.dataset.i } : el.dataset.sub ? { sub: el.dataset.sub } : {});
   });
   function alertBox(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); }

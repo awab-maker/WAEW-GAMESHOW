@@ -58,11 +58,13 @@ const peopleRows = k => parseList(k).map(r => ({ wiki: r[0], answer: r[1] || r[0
 const wikiRows = k => parseList(k).map(r => ({ wiki: r[0], answer: r[1] || r[0], sub: r[2], lvl: r.lvl || 2 }));
 // checked image library (data/images.js): [level, answer, file, extra]. When a set exists there, the game uses it instead of Wikipedia.
 const IMG = () => window.WAEW_IMG || {};
-const imgRows = set => (IMG()[set] || []).map(([lvl, answer, file, sub, tag]) => ({ wiki: file, img: file, answer, sub, lvl, tag }));
+const imgRows = set => (IMG()[set] || []).map(([lvl, answer, file, sub, tag, focus]) => ({ wiki: file, img: file, answer, sub, lvl, tag, focus }));
 const hasImg = set => (IMG()[set] || []).length > 0;
 const stored = (set, fallback) => hasImg(set) ? imgRows(set) : fallback();
 const LOGO_FILE = /\.svg$|logo|symbol|emblem|icon|badge|crest|wordmark|monogram|coat_of_arms/i;
 
+const MOVIE_SET = { key: 'set', label: 'Which movies', def: 'all', ch: [['all', 'Everything'], ['anim', 'Animated'], ['old', 'Before 2000'], ['new', '2010 onwards']] };
+const movieRows = (k, set) => imgRows(k).filter(r => !set || set === 'all' || (r.tag || '').split(' ').includes(set));
 const MUSIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats'], ['arab', 'Arabic']] };
 const FORMATS = [
   // photo games (checked images stored with the site)
@@ -76,13 +78,13 @@ const FORMATS = [
   { id: 'who', g: 'Photo games', title: 'Guess who', blurb: 'Photos of famous people. Zoom in first for a harder round.', type: 'wiki', c: 'c2', zoomable: true,
     opts: [{ key: 'cat', label: 'Who', def: 'celebs', ch: [['celebs', 'Celebrities'], ['arabStars', 'Arab stars'], ['footballers', 'Footballers'], ['all', 'Everyone']] }],
     rows: o => { const p = k => stored(k, () => peopleRows(k)); return o.cat === 'all' ? [...p('celebs'), ...p('arabStars'), ...p('footballers')] : p(o.cat); } },
-  { id: 'hair', g: 'Photo games', title: 'Guess the footballer from the hair', blurb: 'Starts zoomed on the hair, reveal zooms out to the full photo.', type: 'wiki', c: 'c0', zoomable: true, zoom: { x: .5, y: .2, z: 2.6 },
+  { id: 'hair', g: 'Photo games', title: 'Guess the footballer from the hair', blurb: 'Starts zoomed on the hair, reveal zooms out to the full photo.', type: 'wiki', c: 'c0', zoomable: true, zoomOn: true, zoom: { x: .5, y: .2, z: 2.6 },
     rows: () => stored('footballers', () => peopleRows('footballers')) },
   { id: 'food', g: 'Photo games', title: 'Guess the country from the food', blurb: 'Dish photos, the country is the answer.', type: 'wiki', c: 'c3', zoomable: true,
     rows: () => stored('food', () => wikiRows('food')) },
   { id: 'landmark', g: 'Photo games', title: 'Guess the place', blurb: 'Famous landmarks. Say the city or country.', type: 'wiki', c: 'c1', zoomable: true,
     rows: () => stored('landmarks', () => wikiRows('landmarks')) },
-  { id: 'logo', g: 'Photo games', title: 'Guess the logo', blurb: 'Clean brand logos, no names. Zoom in to make it harder.', type: 'wiki', c: 'c4', zoomable: true, zoom: { x: .5, y: .5, z: 2.6 }, fileFilter: LOGO_FILE,
+  { id: 'logo', g: 'Photo games', title: 'Guess the logo', blurb: 'Clean brand logos, no names. Zoom in to make it harder.', type: 'wiki', c: 'c4', zoomable: true, fileFilter: LOGO_FILE,
     rows: () => stored('logos', () => wikiRows('logos')) },
   { id: 'club', g: 'Photo games', title: 'Guess the football club', blurb: 'Club crests, mostly the big European clubs.', type: 'wiki', c: 'c2', zoomable: true, fileFilter: LOGO_FILE,
     rows: () => stored('clubs', () => wikiRows('clubs')) },
@@ -90,11 +92,16 @@ const FORMATS = [
   { id: 'marvelwho', g: 'Marvel · Doomsday', title: 'Guess the Doomsday character', blurb: 'An actor comes up. Name the character they play.', type: 'wiki', c: 'c2', zoomable: true,
     opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
     rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
-  { id: 'marvelfilm', g: 'Marvel · Doomsday', title: 'Guess the Marvel movie', blurb: 'A scene from a Marvel film or show. Starts zoomed in, reveal shows it all.', type: 'wiki', c: 'c3', zoomable: true, zoom: { x: .5, y: .45, z: 2.6 },
-    rows: () => imgRows('marvelfilm') },
   { id: 'marvelquote', g: 'Marvel · Doomsday', title: 'Who said it?', blurb: 'A famous Marvel line. Name the character.', type: 'text', c: 'c1', list: 'marvelQuotes', label: 'Who said it?' },
   { id: 'marvelemoji', g: 'Marvel · Doomsday', title: 'Emoji Marvel', blurb: 'Emoji clues for heroes, villains and films.', type: 'text', c: 'c4', list: 'marvelEmoji', emoji: true, label: 'Guess the Marvel character or film' },
   { id: 'marveldraft', g: 'Marvel · Doomsday', title: 'Draft your Doomsday team', blurb: 'Draft heroes to beat Doctor Doom, then argue who wins.', type: 'text', c: 'c0', list: 'marvelDraft', label: 'Doomsday draft', scoring: false, timer: 60 },
+  // movies (posters, stills and cast photos from TMDB, stored with the site)
+  { id: 'mposter', g: 'Movies', title: 'Guess the movie from the poster', blurb: 'Starts zoomed in on the poster, so the title is hidden. Reveal shows the whole poster.', type: 'wiki', c: 'c1', zoomable: true, zoomOn: true, focusBand: [.2, .7],
+    opts: [MOVIE_SET], rows: o => movieRows('moviePoster', o.set) },
+  { id: 'mscene', g: 'Movies', title: 'Guess the movie from a scene', blurb: 'A still from the film. Turn on zoom to make it harder.', type: 'wiki', c: 'c3', zoomable: true,
+    opts: [MOVIE_SET], rows: o => movieRows('movieScene', o.set) },
+  { id: 'mcast', g: 'Movies', title: 'Guess the movie from the cast', blurb: 'Four of the main actors come up. Name the film they were all in.', type: 'wiki', c: 'c4',
+    opts: [MOVIE_SET], rows: o => movieRows('movieCast', o.set) },
   // quiz cards
   // music
   { id: 'rateit', g: 'Music', title: 'Rate it', blurb: 'A famous album or song comes up. Rate it out of 10, put it in a tier, or call it overrated.', type: 'text', c: 'c3', scoring: false,
@@ -427,6 +434,43 @@ function clampCrop(c) {
   return { x: Math.max(h, Math.min(1 - h, +c.x)), y: Math.max(h, Math.min(1 - h, +c.y)), z };
 }
 const defaultCrop = (fmt, z) => clampCrop({ ...(fmt.zoom || { x: .5, y: .35 }), z: z || 2.6 });
+// AUTO ZOOM. Built-in photos come with a face point (found ahead of time). For anything else the busiest, most
+// colourful, most skin-toned part of the photo wins. band = [top, bottom] limits the search (posters: away from the title).
+async function autoFocus(img, band) {
+  const N = 48, c = document.createElement('canvas'); c.width = c.height = N;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N).data, L = new Float32Array(N * N), V = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], a = d[i * 4 + 3] / 255;
+    L[i] = (r * .3 + g * .59 + b * .11) * a;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), skin = r > 95 && g > 40 && b > 20 && r > g && r > b && r - mn > 15 && Math.abs(r - g) > 15;
+    V[i] = a * ((mx - mn) * .35 + (skin ? 45 : 0));
+  }
+  for (let y = 1; y < N - 1; y++) for (let k = 1; k < N - 1; k++) { const i = y * N + k; V[i] += Math.abs(L[i + 1] - L[i - 1]) + Math.abs(L[i + N] - L[i - N]); }
+  const w = Math.round(N / 3), y0 = Math.round((band ? band[0] : 0) * N), y1 = Math.round((band ? band[1] : 1) * N);
+  let best = -1, bx = .5, by = .5;
+  for (let y = y0; y + w <= Math.max(y0 + w, y1); y += 2) for (let k = 0; k + w <= N; k += 2) {
+    let s = 0; for (let j = y; j < Math.min(N, y + w); j++) for (let m = k; m < k + w; m++) s += V[j * N + m];
+    const cx = (k + w / 2) / N, cy = (y + w / 2) / N; s *= 1 - .35 * Math.hypot(cx - .5, cy - .5); // gentle pull to the middle
+    if (s > best) { best = s; bx = cx; by = cy; }
+  }
+  return { x: bx, y: by };
+}
+// image point (0-1 of the photo) -> TV crop. z is how close, measured on the photo itself, so tall posters zoom as much as wide stills.
+function cropAt(f, ar, z) {
+  const FR = 16 / 9; z = z || 2.6;
+  if (ar <= FR) { const zz = Math.min(8, z * FR / ar), w = FR / ar / zz, h = 1 / zz; const fx = Math.max(w / 2, Math.min(1 - w / 2, f.x)), fy = Math.max(h / 2, Math.min(1 - h / 2, f.y)); return clampCrop({ x: .5 + (fx - .5) * ar / FR, y: fy, z: zz }); }
+  const w = 1 / z, h = ar / FR / z; const fx = Math.max(w / 2, Math.min(1 - w / 2, f.x)), fy = Math.max(h / 2, Math.min(1 - h / 2, f.y));
+  return clampCrop({ x: fx, y: .5 + (fy - .5) * FR / ar, z });
+}
+async function autoCrop(url, fmt, focus, z) {
+  try {
+    if (fmt.zoom) return clampCrop({ ...fmt.zoom, z: z || fmt.zoom.z }); // a fixed spot, like the hair game
+    const img = await loadImg(url), ar = img.naturalWidth / img.naturalHeight || 1;
+    const f = focus ? { x: focus[0], y: focus[1] } : await autoFocus(img, fmt.focusBand);
+    return cropAt(f, ar, z);
+  } catch (e) { return defaultCrop(fmt, z); }
+}
 // Wikipedia article -> its main image. "File:..." lines -> that exact file. fileFilter keeps only matching file names (logos, crests).
 async function wikiThumbs(titles, fileFilter) {
   const out = new Map();
@@ -514,7 +558,8 @@ async function startGame() {
         G.loadMsg = `Downloading photo ${items.length + 1} of ${want}…`; G.loadPct = Math.min(1, items.length / want); renderGame();
         const m = await grab(src); const key = 'w' + G.id + '_' + (n++);
         G.media.set(key, { ...m, name: r.answer });
-        items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, lvl: r.lvl, crop: su.zoom ? defaultCrop(fmt, su.zoomLevel) : null });
+        const auto = fmt.zoomable ? await autoCrop(m.url, fmt, r.focus, su.zoomLevel) : null;
+        items.push({ ukey: r.wiki, kind: 'image', mediaKey: key, mediaType: m.blob?.type || 'image/jpeg', answer: r.answer, sub: r.sub, lvl: r.lvl, auto, crop: su.zoom ? auto : null });
       }
       if (!items.length) throw new Error('Could not get any photos. Is the laptop online?');
     } else if (fmt.type === 'pack') {
@@ -531,7 +576,8 @@ async function startGame() {
         G.media.set(it.mediaId, m);
         if (it.revealId) { const rb = await DB.get('blobs', it.revealId); if (rb) G.media.set(it.revealId, { blob: rb, url: urlForBlob(it.revealId, rb) }); }
         const isAudio = (b.type || '').startsWith('audio');
-        items.push({ ukey: it.id, kind: isAudio ? 'audio' : 'image', mediaKey: it.mediaId, revealKey: it.revealId && G.media.has(it.revealId) ? it.revealId : null, mediaType: b.type, answer: it.answer, sub: it.note, start: it.start, end: it.end, crop: (!isAudio && su.zoom) ? clampCrop({ x: it.cx ?? .5, y: it.cy ?? .5, z: su.zoomLevel }) : null });
+        const auto = isAudio ? null : it.cx != null ? clampCrop({ x: it.cx, y: it.cy ?? .5, z: su.zoomLevel }) : await autoCrop(m.url, fmt, null, su.zoomLevel);
+        items.push({ ukey: it.id, kind: isAudio ? 'audio' : 'image', mediaKey: it.mediaId, revealKey: it.revealId && G.media.has(it.revealId) ? it.revealId : null, mediaType: b.type, answer: it.answer, sub: it.note, start: it.start, end: it.end, auto, crop: (!isAudio && su.zoom) ? auto : null });
       }
     }
     items.forEach((it, i) => it.key = 'k' + i + uid());
@@ -794,7 +840,7 @@ function zoomTarget() {
 }
 function setCrop(c) {
   const it = zoomTarget(); if (!it) return;
-  it.crop = c ? clampCrop({ ...(it.crop || defaultCrop(S.setup?.fmt || {}, S.setup?.zoomLevel)), ...c }) : null;
+  it.crop = c ? clampCrop({ ...(it.crop || it.auto || defaultCrop(S.setup?.fmt || {}, S.setup?.zoomLevel)), ...c }) : null;
   renderGame(); if (it === G.items[G.idx]) pushStage(); else syncRemote();
 }
 const zboxStyle = c => `left:${(c.x - .5 / c.z) * 100}%;top:${(c.y - .5 / c.z) * 100}%;width:${100 / c.z}%;height:${100 / c.z}%`;
@@ -952,7 +998,7 @@ function remoteMsg() {
   if (G) return { ...base, view: 'game', game: phoneGame() };
   return {
     ...base, view: 'lobby', catalog: {
-      formats: FORMATS.map(f => ({ id: f.id, g: f.g, title: f.title, c: f.c, opts: fmtOpts(f), zoomable: !!f.zoomable, scoring: scoring(f), timer: f.timer || 0, text: f.type === 'text' })),
+      formats: FORMATS.map(f => ({ id: f.id, g: f.g, title: f.title, c: f.c, opts: fmtOpts(f), zoomable: !!f.zoomable, zoomOn: !!f.zoomOn, scoring: scoring(f), timer: f.timer || 0, text: f.type === 'text' })),
       packs: S.packs.map(p => ({ id: p.id, title: p.title, mode: p.mode, n: p.items.length })),
       players: S.players.map(p => ({ id: p.id, name: p.name, color: p.color, av: p.photoId })), last: LAST_PLAYERS,
     },
@@ -1027,7 +1073,7 @@ function openSetup(fmtId, packId) {
   const prevPlayers = S.setup?.players?.filter(p => !p.guest && S.players.some(x => x.id === p.id)) || [];
   S.setup = {
     fmt, packId, packMode: packId ? S.packs.find(x => x.id === packId).mode : null, title, count: 10, points: 1, autoReveal: true,
-    zoom: fmt.id === 'hair' || fmt.id === 'marvelfilm', zoomLevel: 2.6, timer: fmt.timer || 0, keepScore: false, roundCards: scoring(fmt), o: Object.fromEntries(fmtOpts(fmt).map(o => [o.key, o.def])),
+    zoom: !!fmt.zoomOn, zoomLevel: 2.6, timer: fmt.timer || 0, keepScore: false, roundCards: scoring(fmt), o: Object.fromEntries(fmtOpts(fmt).map(o => [o.key, o.def])),
     players: prevPlayers.length ? prevPlayers : S.players.filter(p => LAST_PLAYERS.includes(p.id)).map(p => ({ ...p })),
   };
   S.view = 'setup'; render(); scrollTo(0, 0);

@@ -28,7 +28,7 @@ if os.path.exists(p):
         if a.lower() in rj or not ok(rel): continue
         OUT.setdefault('logos', []).append([lvl, a, rel]); credits.append([rel, src, ''])
 # people-style sets: [lvl, answer, rel, extra, desc, file, license]
-for name in ('marvel', 'marvelfilm', 'celebs', 'arabStars', 'footballers', 'clubs', 'food', 'landmarks'):
+for name in ('marvel', 'celebs', 'arabStars', 'footballers', 'clubs', 'food', 'landmarks'):
     p = os.path.join(C.CACHE, name + '.json')
     if not os.path.exists(p): continue
     rj = rejects(name); rows = json.load(open(p))
@@ -39,6 +39,23 @@ for name in ('marvel', 'marvelfilm', 'celebs', 'arabStars', 'footballers', 'club
         elif extra: OUT.setdefault(name, []).append([lvl, a, rel, extra])
         else: OUT.setdefault(name, []).append([lvl, a, rel])
         credits.append([rel, r[5], r[6]])
+# movies: [lvl, title, rel, year, tag, kind]
+p = os.path.join(C.CACHE, 'movies.json')
+if os.path.exists(p):
+    rj = rejects('movies'); sets = {'poster': 'moviePoster', 'scene': 'movieScene', 'cast': 'movieCast'}
+    for lvl, a, rel, sub, tag, kind in json.load(open(p)):
+        if a.lower() in rj or not ok(rel): continue
+        OUT.setdefault(sets[kind], []).append([lvl, a, rel, sub, tag])
+    credits.append(['img/movies/', 'Posters, stills and actor photos: The Movie Database (TMDB), themoviedb.org. This product uses the TMDB API but is not endorsed or certified by TMDB.', ''])
+# auto-zoom face points (focus.py): added as a 6th column [.., extra, tag, [x, y]]
+p = os.path.join(C.CACHE, 'focus.json')
+if os.path.exists(p):
+    fo = json.load(open(p))
+    for rows in OUT.values():
+        for r in rows:
+            if r[2] in fo:
+                while len(r) < 5: r.append('')
+                r.append(fo[r[2]])
 with open(os.path.join(C.ROOT, 'data', 'images.js'), 'w', encoding='utf8') as f:
     f.write('// Checked image library, built by tools/img/manifest.py. [level, answer, file, extra]\nwindow.WAEW_IMG = ' + json.dumps(OUT, ensure_ascii=False, separators=(',', ':')).replace('],[', '],\n[') + ';\n')
 with open(os.path.join(C.ROOT, 'img', 'CREDITS.txt'), 'w', encoding='utf8') as f:

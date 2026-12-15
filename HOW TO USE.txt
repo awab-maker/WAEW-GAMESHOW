@@ -32,6 +32,16 @@ PHOTOS
   Every photo, flag, logo and crest is picked and checked in advance and stored in the site,
   so nothing is fetched at game time and no random pictures show up.
 
+ZOOM
+  Zoom picks its own spot: on a face if there is one, otherwise the most interesting part of the photo.
+  You can still move it from the phone (drag the box, Wider / Closer, Zoom off) before or while it's on the TV.
+
+MOVIES
+  From the poster: starts zoomed in so the title is hidden, reveal shows the whole poster.
+  From a scene: a still from the film. Turn zoom on to make it harder.
+  From the cast: four of the main actors, name the film. All three can be limited to animated,
+  before 2000, or 2010 onwards.
+
 MUSIC
   Guess the song: the TV shows headphones, your phone shows which song to play. Play it on the
   speaker (Spotify, Apple Music...), then reveal. Want the site to play the clips itself? Make a
