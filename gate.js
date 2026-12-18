@@ -3,6 +3,7 @@
 (() => {
   const SCRIPTS = ['lib/peerjs.min.js', 'lib/qrcode.js', 'config.js', 'link.js', 'data.js', 'data/people.js',
     'data/places.js', 'data/flags.js', 'data/cards.js', 'data/quiz.js', 'data/marvel.js', 'data/music.js', 'data/movies.js', 'data/images.js', 'zip.js', 'app.js', 'remote.js'];
+  const PHONE = ['lib/peerjs.min.js', 'config.js', 'link.js', 'remote.js']; // the phone remote needs only these
   const KEY = 'waew-site-pin';
   const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function unlock(pin) {
@@ -15,10 +16,18 @@
   }
   const V = (document.currentScript && document.currentScript.src.split('?v=')[1]) || Date.now();
   const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src + '?v=' + V; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
+  let started = false;
   async function start(team) {
+    if (started) return; started = true; // never load the app twice
     window.WAEW_TEAM = team;
-    document.getElementById('app').innerHTML = '<p style="padding:40px;font:700 18px sans-serif">Loading…</p>';
-    for (const s of SCRIPTS) await load(s);
+    const app = document.getElementById('app');
+    app.innerHTML = '<p style="padding:40px;font:700 18px sans-serif">Loading…</p>';
+    const list = location.hash.startsWith('#remote') ? PHONE : SCRIPTS;
+    for (const s of list) {
+      let ok = false;
+      for (let i = 0; i < 3 && !ok; i++) { try { await load(s); ok = true; } catch (e) { await new Promise(r => setTimeout(r, 800 * (i + 1))); } }
+      if (!ok) { app.innerHTML = '<div style="padding:40px;font:700 18px sans-serif">Could not load the game (check the internet).<br><br><button class="btn" onclick="location.reload()">Try again</button></div>'; return; }
+    }
   }
   function ask(msg) {
     const remote = location.hash.startsWith('#remote');
@@ -32,9 +41,11 @@
       </form></div>`;
     const f = document.querySelector('.gate-card'), inp = f.querySelector('input');
     inp.focus();
+    let busy = false;
     f.onsubmit = async e => {
       e.preventDefault();
-      const pin = inp.value.trim(); if (!pin) return;
+      const pin = inp.value.trim(); if (!pin || busy) return;
+      busy = true; f.querySelector('button').disabled = true;
       f.querySelector('button').textContent = 'Checking…';
       try { const team = await unlock(pin); localStorage.setItem(KEY, pin); start(team); }
       catch { ask('Wrong PIN, try again.'); }

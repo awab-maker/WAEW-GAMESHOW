@@ -18,7 +18,7 @@ body {
   background: var(--yellow);
   background-image: radial-gradient(rgba(0,0,0,.09) 1.2px, transparent 1.4px);
   background-size: 22px 22px;
-  color: var(--ink); font: 500 16px/1.5 var(--body); min-height: 100vh;
+  color: var(--ink); font: 500 16px/1.5 var(--body); min-height: 100vh; min-height: 100dvh;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 img { display: block; }
@@ -480,3 +480,7 @@ body:has(.show) .toast { top: 20px; bottom: auto; }
 .r-tier small { font: 700 12px var(--body); opacity: .85; min-height: 12px; }
 .r-tier:active { transform: translateY(2px); }
 .r-note { margin-top: 6px; padding: 6px 8px; background: var(--yellow); color: var(--ink); border-radius: 8px; font-weight: 800; font-size: 13px; }
+.r-pt:disabled { opacity: .45; }
+.r-timer { grid-template-columns: minmax(0, 1.1fr) repeat(3, 1fr); }
+.r-time { font-size: 22px; overflow: hidden; white-space: nowrap; }
+.gate { min-height: 100dvh; }

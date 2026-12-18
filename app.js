@@ -189,7 +189,7 @@ function loadImg(src) { return new Promise((res, rej) => { const i = new Image()
 
 /* ================= toast ================= */
 let toastT;
-function toast(msg) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.append(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600); }
+function toast(msg) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.append(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600); try { if (!SCREEN && LINK && LINK.count) LINK.send({ t: 'toast', text: msg }); } catch (e) { } } // the host on the phone sees it too
 
 /* ================= STAGE renderer (used in console + player window) ================= */
 function avHTML(p, url, cls = 'av') {
@@ -376,7 +376,7 @@ function beep() {
 }
 // browsers keep sound off until the page is clicked once; the full screen click does it
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { try { if (!SCREEN) audioCtx().resume(); } catch (e) { } }, { once: true, capture: true }));
-function marker() { log('mark', 'Marker'); toast('Marker added'); renderGame(); }
+function marker() { if (!G || G.phase === 'end') return; log('mark', 'Marker'); toast('Marker added'); renderGame(); }
 
 function stopAudio() { if (playingSrc) { try { playingSrc.stop(); } catch (e) { } playingSrc = null; } }
 function playClip(it) {
@@ -390,6 +390,9 @@ function playClip(it) {
 }
 
 const hasAnswer = it => !!(it && (it.kind !== 'text' || it.answer));
+const liveAudio = () => { const it = G && G.items[G.idx]; return !!(it && it.kind === 'audio' && (G.phase === 'shown' || G.phase === 'revealed')); };
+// the TV has to be full screen (or the console / second window) before anything moves on
+const tvReady = () => S.console || !!document.fullscreenElement || !!(screenWin && !screenWin.closed);
 function mainAction() {
   if (!G) return;
   const now = Date.now(); if (now - (G.lastMain || 0) < 450) return; G.lastMain = now; // ignore double taps
@@ -421,7 +424,7 @@ function placeTier(t) {
   const now = Date.now(); if (now - (G.lastMain || 0) < 450) return; G.lastMain = now;
   const it = G.items[G.idx]; it.tier = t;
   log('tier', `${it.name || it.text} → ${t}`).key = it.key;
-  if (G.idx >= G.items.length - 1) return finish();
+  if (G.idx >= G.items.length - 1) { G.phase = 'revealed'; pushStage(); renderGame(); return; } // last one: wait for Finish so it can still be undone
   G.idx++; onShow(); pushStage(); renderGame();
 }
 function reveal() {
@@ -435,12 +438,13 @@ function award(i) {
   p.score += G.points; it.got = [...(it.got || []), i];
   const ev = log('award', `${p.name} +${G.points} (now ${p.score})`); ev.pi = i;
   G.award = { ts: Date.now(), name: p.name, label: G.noScore ? 'Winner!' : `+${G.points} point${G.points > 1 ? 's' : ''}` };
-  if (G.phase === 'shown' && G.autoReveal) { G.phase = 'revealed'; log('reveal', `Revealed: ${it.answer || it.text}`); }
+  if (G.phase === 'shown' && G.autoReveal && !G.tier) { G.phase = 'revealed'; log('reveal', `Revealed: ${it.answer || it.text}`); }
   pushStage(); renderGame();
 }
-function wrong(i) { const p = G.players[i]; if (!p) return; log('wrong', `${p.name} answered wrong`); toast(`${p.name}: wrong answer logged`); renderGame(); }
+function wrong(i) { const p = G.players[i]; if (!p || G.phase === 'end') return; log('wrong', `${p.name} answered wrong`); toast(`${p.name}: wrong answer logged`); renderGame(); }
 function undo() {
   if (G.phase === 'end') return toast('The game is over, so scores are locked');
+  const now = Date.now(); if (now - (G.lastUndo || 0) < 600) return; G.lastUndo = now; // ignore double taps
   if (G.tier) {
     const e = [...G.events].reverse().find(x => x.type === 'tier' && !x.undone); if (!e) return toast('Nothing to undo');
     e.undone = true; const i = G.items.findIndex(x => x.key === e.key); if (i < 0) return;
@@ -453,8 +457,9 @@ function undo() {
   if (it) it.got.splice(it.got.lastIndexOf(e.pi), 1);
   log('undo', `Undo: ${name} −${G.points}`); pushStage(); renderGame();
 }
+const canSkip = () => !!G && (G.phase === 'ready' || G.phase === 'shown' || (G.instant && G.phase === 'revealed'));
 function skip() {
-  if (!(G.phase === 'ready' || G.phase === 'shown')) return;
+  if (!canSkip()) return;
   const now = Date.now(); if (now - (G.lastSkip || 0) < 600) return; G.lastSkip = now; // ignore double taps
   stopAudio(); const it = G.items[G.idx];
   if (G.timer) { G.timer.endsAt = null; G.timer.left = G.timer.dur; G.timer.done = false; }
@@ -613,7 +618,12 @@ async function startGame() {
     } else if (fmt.type === 'wiki') {
       const rows = await pickLevel(g.usedKey, fmt.rows(su.o), Math.ceil(want * (fmt.fileFilter ? 2.2 : 1.6)) + spares + 6, r => r.wiki, su.o.diff);
       g.loadMsg = 'Getting the photos…'; renderGame();
-      const thumbs = rows.length && rows.every(r => r.img) ? new Map(rows.map(r => [r.wiki, r.img])) : await wikiThumbs(rows.map(r => r.wiki), fmt.fileFilter);
+      if (!rows.length) throw new Error('Nothing matches those options. Try another one.');
+      let thumbs;
+      try { thumbs = rows.every(r => r.img) ? new Map(rows.map(r => [r.wiki, r.img])) : await wikiThumbs(rows.map(r => r.wiki), fmt.fileFilter); }
+      catch (e) { throw new Error("Couldn't reach Wikipedia for the photos. Check the laptop's internet and try again."); }
+      if (G !== g) return;
+      markUsed(g.usedKey, rows.filter(r => !thumbs.get(r.wiki)).map(r => r.wiki)); // no usable photo: rotate it out so it doesn't block the no-repeat pool
       let n = 0;
       for (const r of rows) {
         if (items.length >= want + spares) break;
@@ -648,6 +658,7 @@ async function startGame() {
     g.items = items.slice(0, want); g.spares = items.slice(want);
     if (!g.items.length) throw new Error('No items to play. Add some to this pack first.');
     g.phase = 'intro';
+    if (g.items.length < want) setTimeout(() => toast(`Only ${g.items.length} match these options, so this game has ${g.items.length}.`), 400);
   } catch (e) {
     if (G !== g) return; console.error(e); g.phase = 'error'; g.loadMsg = e.message || String(e);
   }
@@ -757,7 +768,7 @@ async function buildExport(g = G) {
 }
 const EV_STYLE = { show: ['ON SCREEN', '#e3692f', '#161616'], reveal: ['REVEAL', '#f3c33b', '#161616'],
   award: ['POINT', '#1c8c7a', '#fff9ec'], wrong: ['WRONG', '#c1262f', '#fff9ec'], skip: ['SKIPPED', '#888', '#fff9ec'], mark: ['MARKER', '#f7d6de', '#161616'],
-  timer: ["TIME'S UP", '#c1262f', '#fff9ec'], replay: ['REPLAY', '#9cc3ff', '#161616'], end: ['END', '#161616', '#f3c33b'] };
+  tier: ['TIER', '#2456b1', '#fff9ec'], timer: ["TIME'S UP", '#c1262f', '#fff9ec'], replay: ['REPLAY', '#9cc3ff', '#161616'], end: ['END', '#161616', '#f3c33b'] };
 async function timelinePNG(g = G) {
   const evs = g.events.filter(e => !e.undone && EV_STYLE[e.type] && (e.type !== 'timer' || e.text === "Time's up"));
   const W = 1600, top = 300, rowH = 74, H = top + Math.max(1, evs.length) * rowH + 120;
@@ -935,7 +946,7 @@ function setCrop(c) {
 }
 const zboxStyle = c => `left:${(c.x - .5 / c.z) * 100}%;top:${(c.y - .5 / c.z) * 100}%;width:${100 / c.z}%;height:${100 / c.z}%`;
 function setPeek(x, y) { const it = zoomTarget(); if (it && it.crop) setCrop({ x, y }); }
-document.addEventListener('fullscreenchange', () => { if (G && S.view === 'game' && !S.console) fillShowbar(); });
+document.addEventListener('fullscreenchange', () => { if (G && S.view === 'game' && !S.console) fillShowbar(); if (G) syncRemote(); });
 function toggleFS() {
   if (document.fullscreenElement) return document.exitFullscreen();
   const el = S.console ? $('.stagebox') : document.documentElement;
@@ -968,7 +979,7 @@ function fillShowbar() {
   const needSound = G.items.some(i => i.kind === 'audio') && (!actx || actx.state !== 'running');
   bar.innerHTML = `<div class="sb-left">${n ? `<span class="sb-ok"><span class="r-dot connected"></span>Phone remote connected</span>` : `<button class="btn y sm" data-act="linkmodal">Connect your phone · PIN ${esc(PIN)}</button>`}
       ${needSound ? '<span class="sb-warn">Click this screen once so the sound can play</span>' : ''}</div>
-    ${G.phase === 'intro' && !document.fullscreenElement ? '<span class="sb-warn">Click the screen to go full screen. Nothing moves on until you press Start on the phone.</span>' : ''}
+    ${G.phase !== 'end' && !tvReady() ? `<span class="sb-warn">Click the screen to go full screen. ${G.phase === 'intro' ? 'Nothing moves on until you press Start on the phone.' : 'The game is paused until then.'}</span>` : ''}
     ${G.phase === 'end' ? `<div class="sb-mid"><button class="btn y sm" data-act="dl" ${G.zip ? '' : 'disabled'}>Download zip again</button><button class="btn w sm" data-act="again">Play again</button><button class="btn w sm" data-act="nav" data-v="home" ${G.saved ? '' : 'disabled'}>New game</button></div>`
       : `<span class="sb-keys"><kbd>Space</kbd> next · <kbd>1</kbd>–<kbd>9</kbd> point · <kbd>U</kbd> undo · <kbd>F</kbd> full screen</span>`}
     <div class="sb-right"><button class="btn w sm" data-act="console">Host controls here</button><button class="btn w sm" data-act="fs">Full screen</button>${G.phase === 'end' ? '' : '<button class="btn r sm" data-act="exitgame">Exit</button>'}</div>`;
@@ -996,7 +1007,7 @@ function fillConsole() {
       ${peekIt ? `<div class="peek" data-act="peek" title="${peekIt.crop ? 'Click to move the zoom point' : ''}"><img src="${esc(gameURL(peekIt.mediaKey))}" alt="">${peekIt.crop ? `<span class="zbox" style="${zboxStyle(peekIt.crop)}"></span>` : ''}</div>` : ''}
     </div>
     ${G.tier && G.phase === 'shown' ? `<div class="tierbtns">${TIERS.map((t, i) => `<button class="btn tl-${t}" data-act="tier" data-sub="${t}">${t} <small>key ${i + 1}</small></button>`).join('')}</div>` : `<button class="btn y big" data-act="main">${MAIN_LABELS()[G.phase]}</button>`}
-    <div class="row"><button class="btn w sm" data-act="replay" ${it && it.kind === 'audio' && G.phase !== 'intro' ? '' : 'disabled'}>Replay audio</button>
+    <div class="row"><button class="btn w sm" data-act="replay" ${liveAudio() ? '' : 'disabled'}>Replay audio</button>
       <button class="btn w sm" data-act="skip" ${G.phase === 'ready' || G.phase === 'shown' ? '' : 'disabled'}>Skip item</button>
       <button class="btn w sm" data-act="undo">Undo point</button><button class="btn w sm" data-act="marker">Add marker</button></div>
     ${G.timer ? `<div class="row"><b>Timer</b><button class="btn b sm" data-act="timer" data-sub="toggle">${G.timer.endsAt ? 'Pause' : 'Start'}</button><button class="btn w sm" data-act="timer" data-sub="plus">+15s</button><button class="btn w sm" data-act="timer" data-sub="reset">Reset</button></div>` : ''}
@@ -1077,7 +1088,7 @@ function phoneGame() {
     zoom: zt ? { thumbKey: zt.mediaKey, crop: zt.crop, live: zt === it && G.phase === 'shown' } : null,
     players: G.players.map(p => ({ name: p.name, color: p.color, score: p.score, av: p.photoId })),
     elapsed: Date.now() - baseTime(),
-    canSkip: G.phase === 'ready' || G.phase === 'shown', canReplay: !!(it && it.kind === 'audio' && G.phase !== 'intro' && G.phase !== 'end'),
+    canSkip: canSkip(), canReplay: liveAudio(), canAward: G.phase === 'shown' || G.phase === 'revealed', needFs: G.phase !== 'end' && !tvReady(),
     timer: timerView(), hasTimer: !!G.timer,
     tier: G.tier ? { canPlace: G.phase === 'shown', counts: Object.fromEntries(TIERS.map(t => [t, G.items.filter(x => x.tier === t).length])) } : null,
     note: ans && ans.note && (showNow || G.phase === 'intro' || G.phase === 'revealed' || G.phase === 'ready') ? ans.note : '',
@@ -1140,13 +1151,14 @@ async function onRemote(m, rid) {
   if (a === 'exit') { if (G && !['end', 'error'].includes(G.phase)) return; if (G && G.phase === 'end' && !G.saved) return; stopAudio(); G = null; S.view = 'home'; render(); return; }
   if (!G || G.phase === 'loading' || G.phase === 'error') return;
   if (S.view !== 'game') { S.view = 'game'; render(); }
+  if (['main', 'skip', 'tier', 'award', 'wrong'].includes(a) && G.phase !== 'end' && !tvReady()) { toast('Click the laptop screen to go full screen first'); fillShowbar(); syncRemote(); return; }
   if (a === 'main') { if (G.phase !== 'end') mainAction(); }
   else if (a === 'award') award(+m.i);
   else if (a === 'wrong') wrong(+m.i);
   else if (a === 'undo') undo();
   else if (a === 'skip') skip();
   else if (a === 'marker') marker();
-  else if (a === 'replay') { const it = G.items[G.idx]; if (it && it.kind === 'audio' && G.phase !== 'intro') { playClip(it); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
+  else if (a === 'replay') { if (liveAudio()) { playClip(G.items[G.idx]); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
   else if (a === 'endnow') { if (G.phase !== 'end') finish(); }
   else if (a === 'peek') setPeek(+m.x, +m.y);
   else if (a === 'crop') setCrop({ x: +m.x, y: +m.y, z: +m.z });
@@ -1182,7 +1194,7 @@ document.addEventListener('click', async e => {
   if (el.tagName === 'INPUT') return; // file inputs handled on change
   if (ADMIN_ACTS.has(a) && !S.admin) return toast('Only admins can do that. Use the Admin button in the top bar.');
   if (a === 'admin') { if (S.admin) { S.admin = false; try { sessionStorage.removeItem('waew-admin'); } catch (e) { } document.body.classList.remove('admin'); render(); toast('Admin mode off'); } else openAdminModal(); return; }
-  if (a === 'nav') { stopAudio(); S.view = el.dataset.v; render(); scrollTo(0, 0); }
+  if (a === 'nav') { stopAudio(); if (G && (G.phase === 'error' || (G.phase === 'end' && G.saved))) { G = null; syncRemote(); } S.view = el.dataset.v; render(); scrollTo(0, 0); }
   else if (a === 'setup') openSetup(el.dataset.fmt, el.dataset.pack);
   else if (a === 'errback') { G = null; S.view = 'home'; render(); }
   else if (a === 'moreopts') { S.setup.more = !S.setup.more; render(); }
@@ -1199,7 +1211,12 @@ document.addEventListener('click', async e => {
     render();
   }
   else if (a === 'dropGuest') { S.setup.players = S.setup.players.filter(p => p.id !== el.dataset.id); render(); }
-  else if (a === 'start') { audioCtx().resume(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); startGame(); }
+  else if (a === 'start') {
+    if (G && G.phase === 'loading') return toast('A game is still loading');
+    if (G && G.phase === 'end' && !G.saved) return toast('Still saving the last game, one second…');
+    if (G && !['end', 'error'].includes(G.phase)) { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'A game is running. Tap again to end it without saving'; return; } stopAudio(); }
+    if (scoring(S.setup.fmt) || S.setup.keepScore) { if (!S.setup.players.length) return toast('Add at least one player'); }
+    G = null; audioCtx().resume(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); startGame(); }
   else if (a === 'delplayer') { if (!el.dataset.confirm) { el.dataset.confirm = 1; el.textContent = 'Sure?'; return; } const gone = S.players.find(p => p.id === el.dataset.id); if (gone && gone.team) { REMOVED = [...new Set([...REMOVED, gone.name.toLowerCase()])]; await DB.put('kv', 'removedTeam', REMOVED); } S.players = S.players.filter(p => p.id !== el.dataset.id); await savePlayers(); render(); }
   else if (a === 'newpack') {
     const p = { id: uid(), title: el.dataset.t, mode: el.dataset.m, items: [] };
@@ -1241,7 +1258,7 @@ document.addEventListener('click', async e => {
   else if (a === 'undo') undo();
   else if (a === 'skip') skip();
   else if (a === 'marker') marker();
-  else if (a === 'replay') { const it = G.items[G.idx]; if (it && it.kind === 'audio') { playClip(it); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
+  else if (a === 'replay') { if (liveAudio()) { playClip(G.items[G.idx]); log('replay', 'Audio replayed'); pushStage(); renderGame(); } }
   else if (a === 'screen') openScreen();
   else if (a === 'fs') toggleFS();
   else if (a === 'console') { S.console = !S.console; renderGame(); }
@@ -1324,13 +1341,14 @@ document.addEventListener('keydown', e => {
   if (SCREEN || S.view !== 'game' || !G || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const k = e.key.toLowerCase();
+  if (G.phase !== 'end' && !tvReady() && /^[ 1-9su]$|^enter$/.test(k)) { e.preventDefault(); toggleFS(); return; } // a key press is allowed to go full screen
   if (k === ' ' || k === 'enter') { e.preventDefault(); if (G.phase !== 'end') mainAction(); }
   else if (G.tier && /^[1-5]$/.test(k)) placeTier(TIERS[+k - 1]);
   else if (/^[1-9]$/.test(k)) award(+k - 1);
   else if (k === 'u') undo();
   else if (k === 'm') marker();
   else if (k === 's') skip();
-  else if (k === 'r') { const it = G.items[G.idx]; if (it && it.kind === 'audio' && G.phase !== 'intro') { playClip(it); pushStage(); } }
+  else if (k === 'r') { if (liveAudio()) { playClip(G.items[G.idx]); pushStage(); } }
   else if (k === 'f') toggleFS();
   else if (k === 'h') { S.console = !S.console; renderGame(); }
   else if (k === 't') timerCmd('toggle');

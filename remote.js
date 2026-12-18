@@ -17,7 +17,12 @@ if (location.hash.startsWith('#remote')) {
     R.link = WAEWLink.remote(pin, {
       onStatus: (s, why) => { if (s === 'connected') R.why = ''; else if (why) R.why = why; if (R.status !== s || why) { R.status = s; draw(); } },
       onMessage: m => {
-        if (m.t === 'state') { R.st = m; R.at = Date.now(); draw(); }
+        if (m.t === 'state') {
+          if (m.view !== 'lobby') { R.cfg = null; R.starting = 0; }
+          const ph = m.game && m.game.phase; if (ph !== R.phase) { if (ph === 'intro' || ph === 'end') { R.more = false; R.confirm = null; } R.phase = ph; }
+          R.st = m; R.at = Date.now(); draw();
+        }
+        else if (m.t === 'toast') alertBox(m.text);
         else if (m.t === 'thumb') { R.thumbs[m.key] = m.data; draw(); }
         else if (m.t === 'avatars') { Object.assign(R.avs, m.map); draw(); }
       },
@@ -30,7 +35,13 @@ if (location.hash.startsWith('#remote')) {
 
   const cropCSS = c => c ? `transform-origin:${c.x * 100}% ${c.y * 100}%;transform:translate(${(0.5 - c.x) * 100}%,${(0.5 - c.y) * 100}%) scale(${c.z})` : '';
   const zbox = c => `left:${(c.x - .5 / c.z) * 100}%;top:${(c.y - .5 / c.z) * 100}%;width:${100 / c.z}%;height:${100 / c.z}%`;
-  const clampC = c => { const zz = Math.max(1.2, Math.min(8, c.z)), h = .5 / zz; return { x: Math.max(h, Math.min(1 - h, c.x)), y: Math.max(h, Math.min(1 - h, c.y)), z: zz }; };
+  const photoAR = () => { const i = document.querySelector('[data-zoom] img'); return i && i.naturalWidth ? i.naturalWidth / i.naturalHeight : 16 / 9; };
+  const clampC = c => { // the box stays on the photo, not on the empty bars beside a tall photo
+    const zz = Math.max(1.2, Math.min(8, c.z)), h = .5 / zz, ar = photoAR(), FR = 16 / 9;
+    const iw = Math.min(1, ar / FR), ih = Math.min(1, FR / ar);
+    const cl = (v, half) => half >= h ? Math.max(.5 - half + h, Math.min(.5 + half - h, v)) : .5;
+    return { x: cl(c.x, iw / 2), y: cl(c.y, ih / 2), z: zz };
+  };
   const fmtT = ms => { const s = Math.round(ms / 1000), a = Math.abs(s); return (s < 0 ? '-' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); };
   setInterval(() => { const el = document.querySelector('[data-vt]'); const g = R.st && R.st.game; if (el && g) el.textContent = fmtT(g.elapsed + (Date.now() - R.at)); }, 500);
   // zoom box: drag on the photo to move it (sent to the laptop ~8 times a second)
@@ -46,7 +57,7 @@ if (location.hash.startsWith('#remote')) {
     e.preventDefault(); R.drag = true; R.zc = { ...z.crop }; box.setPointerCapture?.(e.pointerId); moveBox(e);
   });
   document.addEventListener('pointermove', e => { if (R.drag) { e.preventDefault(); moveBox(e); } });
-  const endDrag = () => { if (!R.drag) return; R.drag = false; sendCrop(true); R.lastHTML = ''; draw(); };
+  const endDrag = () => { if (!R.drag) return; R.drag = false; R.zcAt = Date.now(); sendCrop(true); R.lastHTML = ''; draw(); };
   document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
   const av = p => `<span class="avatar" style="background:${esc(p.color)}">${R.avs[p.av] ? `<img src="${R.avs[p.av]}" alt="">` : esc(initials(p.name))}</span>`;
   const statusText = { idle: 'Not connected', connecting: 'Connecting…', connected: 'Connected', lost: 'Reconnecting…', noscreen: 'No screen with this PIN yet', error: 'Link failed' };
@@ -67,7 +78,30 @@ if (location.hash.startsWith('#remote')) {
     else h += gameView();
     h += '</main>';
     if (R.drag) return; // don't redraw under the finger while the zoom box is being dragged
-    if (h !== R.lastHTML) { R.lastHTML = h; app.innerHTML = h; }
+    if (h !== R.lastHTML) { R.lastHTML = h; patch(app, h); }
+  }
+  // update only what changed: buttons under a finger and a half-typed name are kept
+  function patch(root, html) {
+    const t = document.createElement('div'); t.innerHTML = html; morph(root, t);
+  }
+  const keyOf = n => n.nodeType === 1 ? n.nodeName + '|' + (n.dataset.a || '') + '|' + (n.dataset.f || '') + '|' + (n.dataset.i || '') + '|' + (n.dataset.sub || '') + '|' + (n.className.baseVal ?? n.className).split(' ')[0] : '#' + n.nodeType;
+  function morph(a, b) {
+    const bn = [...b.childNodes];
+    for (let i = 0; i < bn.length; i++) {
+      const y = bn[i], k = keyOf(y); let x = a.childNodes[i];
+      if (x && keyOf(x) !== k) { // something was added or removed above: look ahead for the same element
+        let j = i + 1; while (j < a.childNodes.length && keyOf(a.childNodes[j]) !== k) j++;
+        if (j < a.childNodes.length) { x = a.childNodes[j]; a.insertBefore(x, a.childNodes[i]); } else x = null;
+      }
+      if (!x) { a.insertBefore(y.cloneNode(true), a.childNodes[i] || null); continue; }
+      if (x.nodeType !== 1) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; }
+      for (const at of [...x.attributes]) if (!y.hasAttribute(at.name)) x.removeAttribute(at.name);
+      for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value) { if (at.name === 'value' && x === document.activeElement) continue; x.setAttribute(at.name, at.value); }
+      if (x.tagName === 'BUTTON') x.disabled = y.hasAttribute('disabled');
+      if (x.tagName === 'INPUT') continue; // keep what is being typed
+      morph(x, y);
+    }
+    while (a.childNodes.length > bn.length) a.removeChild(a.lastChild);
   }
   function joinView() {
     return `<div class="r-card r-join"><span class="pill">Host remote</span><h1>Enter the game PIN</h1>
@@ -92,7 +126,7 @@ if (location.hash.startsWith('#remote')) {
           ${c.players.map(p => { const i = cfg.players.indexOf(p.id); return `<button class="chip ${i > -1 ? 'on' : ''}" data-a="cfgp" data-id="${esc(p.id)}">${av(p)}${esc(p.name)}${i > -1 ? `<span class="n">${i + 1}</span>` : ''}</button>`; }).join('')}
           ${cfg.guests.map((g, i) => `<button class="chip on" data-a="cfgg" data-i="${i}">${esc(g)} <span class="n">${cfg.players.length + i + 1}</span> ✕</button>`).join('')}</div>
           <form data-f="guest" class="row" style="margin-top:8px"><input name="g" type="text" placeholder="Add a guest" style="flex:1"><button class="btn sm" type="submit">Add</button></form></div>` : '<p class="muted">No players needed for this one.</p>'}
-        <button class="btn y big r-wide" data-a="start">Start on the screen</button></div>`;
+        <button class="btn y big r-wide" data-a="start" ${R.starting ? 'disabled' : ''}>${R.starting ? 'Starting on the screen…' : 'Start on the screen'}</button></div>`;
     }
     const groups = [...new Set(c.formats.map(f => f.g))];
     return `<h1 class="r-h">Pick a game</h1><div class="r-list">
@@ -111,7 +145,7 @@ if (location.hash.startsWith('#remote')) {
         <p>${g.saved ? 'Zip downloaded on the laptop, and saved in its History tab.' : 'Saving on the laptop…'}</p>
         ${g.saved ? `<div class="r-grid2"><button class="btn y big" data-a="again">Play again</button><button class="btn w big" data-a="exit">New game</button></div>` : ''}</div>`;
     }
-    const tv = g.tv || {}; const z = g.zoom; const zc = R.drag ? R.zc : z && z.crop;
+    const tv = g.tv || {}; const z = g.zoom; const zc = R.drag || (R.zc && Date.now() - (R.zcAt || 0) < 1500) ? R.zc : z && z.crop; // keep showing where the finger left it until the laptop answers
     const tvImg = tv.thumbKey && R.thumbs[tv.thumbKey];
     // a small picture of what's on the TV, next to the answer
     const mini = tv.mode === 'image' ? `<div class="r-mini">${tvImg ? `<img src="${tvImg}" alt="" style="${cropCSS(tv.crop)}">` : ''}</div>`
@@ -128,12 +162,13 @@ if (location.hash.startsWith('#remote')) {
         <button class="btn r sm r-wide" data-a="endnow">${R.confirm === 'endnow' ? 'Tap again to end the game' : 'End game now'}</button></div>` : '';
     return `<div class="r-now"><b>${esc(g.title)}</b><span>${g.phase === 'intro' ? '' : `${g.round}/${g.total}`}</span></div>
     <div class="answer r-ans ${/not on screen/.test(g.answerLabel) ? 'next' : ''}">${mini}<div class="r-anst"><small>${esc(g.answerLabel)}</small><div class="a">${esc(g.answer)}</div>${g.sub ? `<div class="s">${esc(g.sub)}</div>` : ''}${g.question && !g.note ? `<div class="s">Q: ${esc(g.question)}</div>` : ''}${g.note ? `<div class="r-note">${esc(g.note)}</div>` : ''}</div></div>
+    ${g.needFs ? `<div class="r-warn">The laptop isn't full screen yet. Click the laptop screen once, then carry on.</div>` : ''}
     ${zoomUI}
     ${g.tier && g.tier.canPlace ? `<div class="r-sub">Put it in a tier</div><div class="r-tiers">${['S', 'A', 'B', 'C', 'D'].map(t => `<button class="r-tier tl-${t}" data-a="tier" data-sub="${t}">${t}<small>${g.tier.counts[t] || ''}</small></button>`).join('')}</div>`
       : `<button class="btn y r-main-btn" data-a="main">${esc(g.mainLabel)}</button>`}
     ${g.hasTimer ? `<div class="r-timer"><span class="r-time ${g.timer && g.timer.done ? 'done' : ''}">${g.timer ? (g.timer.done ? "Time's up" : Math.floor(g.timer.sec / 60) + ':' + String(g.timer.sec % 60).padStart(2, '0')) : 'Timer'}</span>
       <button class="btn b sm" data-a="timer" data-sub="toggle" ${g.timer ? '' : 'disabled'}>${g.timer && g.timer.running ? 'Pause' : 'Start'}</button><button class="btn w sm" data-a="timer" data-sub="plus" ${g.timer ? '' : 'disabled'}>+15s</button><button class="btn w sm" data-a="timer" data-sub="reset" ${g.timer ? '' : 'disabled'}>Reset</button></div>` : ''}
-    ${g.players.length ? `<div class="r-sub">Tap a name to give the point</div><div class="r-pts">${g.players.map((p, i) => `<button class="r-pt" data-a="award" data-i="${i}"><span>${esc(p.name)}</span><b>${p.score}</b></button>`).join('')}</div>` : ''}
+    ${g.players.length ? `<div class="r-sub">${g.canAward ? 'Tap a name to give the point' : 'Points open once the item is on screen'}</div><div class="r-pts">${g.players.map((p, i) => `<button class="r-pt" data-a="award" data-i="${i}" ${g.canAward ? '' : 'disabled'}><span>${esc(p.name)}</span><b>${p.score}</b></button>`).join('')}</div>` : ''}
     <div class="r-row">${g.players.length || g.tier ? `<button class="btn w sm" data-a="undo">${g.tier ? 'Undo last tier' : 'Undo point'}</button>` : ''}<button class="btn w sm" data-a="more">${R.more ? 'Less ▲' : 'More ▼'}</button></div>
     ${more}`;
   }
@@ -156,11 +191,15 @@ if (location.hash.startsWith('#remote')) {
       if (!R.cfg) return;
       const ff = c.formats.find(x => x.id === R.cfg.fmt);
       if ((!ff || ff.scoring !== false || R.cfg.keepScore) && !R.cfg.players.length && !R.cfg.guests.length) return alertBox('Pick at least one player');
+      if (R.status !== 'connected') return alertBox('Not connected to the laptop yet');
+      if (R.starting && Date.now() - R.starting < 8000) return;
       store.set('waew-cfg-players', JSON.stringify(R.cfg.players));
-      R.link.send({ t: 'start', setup: R.cfg }); wake(); R.cfg = null; draw(); return;
+      R.starting = Date.now(); R.link.send({ t: 'start', setup: R.cfg }); wake(); draw();
+      setTimeout(() => { if (R.starting && Date.now() - R.starting >= 7900) { R.starting = 0; draw(); alertBox("The laptop didn't start the game. Try again."); } }, 8000);
+      return;
     }
     if (a === 'endnow') { if (R.confirm !== 'endnow') { R.confirm = 'endnow'; draw(); setTimeout(() => { R.confirm = null; draw(); }, 3000); return; } R.confirm = null; }
-    if (a === 'zin' || a === 'zout') { const z = R.st.game.zoom; if (z && z.crop) { const base = R.zc && Date.now() - (R.zcAt || 0) < 1500 ? R.zc : z.crop; R.zc = clampC({ ...base, z: base.z * (a === 'zin' ? 1.3 : 1 / 1.3) }); R.zcAt = Date.now(); sendCrop(true); } return; }
+    if (a === 'zin' || a === 'zout') { const z = R.st.game.zoom; if (z && z.crop) { const base = R.zc && Date.now() - (R.zcAt || 0) < 1500 ? R.zc : z.crop; R.zc = clampC({ ...base, z: base.z * (a === 'zin' ? 1.3 : 1 / 1.3) }); R.zcAt = Date.now(); sendCrop(true); draw(); setTimeout(draw, 1600); } return; }
     if (a === 'zon' || a === 'zoff') { send('zoom', { on: a === 'zon' }); return; }
     if (a === 'more') { R.more = !R.more; draw(); return; }
     if (a === 'exit') { R.cfg = null; R.more = false; }
@@ -170,7 +209,7 @@ if (location.hash.startsWith('#remote')) {
   document.addEventListener('submit', e => {
     e.preventDefault(); const f = e.target;
     if (f.dataset.f === 'join') { const pin = f.pin.value.replace(/\D/g, ''); if (pin.length === 6) connect(pin); }
-    if (f.dataset.f === 'guest') { const g = f.g.value.trim(); if (g) { R.cfg.guests.push(g); draw(); } }
+    if (f.dataset.f === 'guest') { const g = f.g.value.trim(); if (g) { R.cfg.guests.push(g); f.g.value = ''; draw(); } }
   });
   if (R.pin) connect(R.pin); else draw();
 }

@@ -132,12 +132,15 @@ window.WAEWLink = (() => {
       if (!env) return;
       const id = env.from || fallbackId, msg = env.msg !== undefined ? env.msg : env;
       if (!msg || !msg.t) return;
+      if (env.to && env.to !== sid) return; // meant for another laptop tab with the same PIN
       if (msg.t === 'bye') return drop(id);
       const isNew = !remotes.has(id);
       const r = remotes.get(id) || { routes: {} };
       r.seen = Date.now(); r.routes[route] = fn; remotes.set(id, r);
       if (isNew) emit();
-      if (fresh(id, env.n)) h.onMessage(msg, id);
+      if (!fresh(id, env.n)) return;
+      if (isNew && msg.t !== 'hello') h.onMessage({ t: 'hello' }, id); // a phone back from sleep: give it the current state
+      h.onMessage(msg, id);
     };
     const bc = chan(pin);
     if (bc) bc.onmessage = e => { const m = e.data; if (!m || m.dir !== 'up') return; incoming(m, 'bc', x => bc.postMessage({ dir: 'down', to: m.from, ...x })); };
@@ -176,14 +179,19 @@ window.WAEWLink = (() => {
   // ---------- PHONE side ----------
   function remote(pin, h) {
     const me = 'r' + Math.random().toString(36).slice(2, 9);
-    let peer = null, conn = null, last = 0, retryT = null, openT = null, n = 0, connected = false, bcSeen = false, relayUp = false, hostSid = null, closed = false;
+    let peer = null, conn = null, last = 0, retryT = null, openT = null, n = 0, connected = false, bcSeen = false, relayUp = false, hostSid = null, closed = false, hostAt = 0, stateN = 0;
     const fresh = deduper();
     const got = env => {
       if (closed || !env || !env.msg) return;
-      last = Date.now();
+      if (env.s && env.s !== hostSid) {
+        if (hostSid && Date.now() - hostAt < 7000) return; // another laptop tab with the same PIN: stay with the first one
+        const was = hostSid; hostSid = env.s; stateN = 0; if (was) send({ t: 'hello' });
+      }
+      last = hostAt = Date.now();
       if (!connected) { connected = true; h.onStatus('connected'); }
-      if (env.s && env.s !== hostSid) { const was = hostSid; hostSid = env.s; if (was) send({ t: 'hello' }); }
-      if (fresh('host:' + (env.s || ''), env.n)) h.onMessage(env.msg);
+      if (!fresh('host:' + (env.s || ''), env.n)) return;
+      if (env.msg.t === 'state') { if (env.n != null && env.n < stateN) return; stateN = env.n || stateN; } // an older copy arriving late
+      h.onMessage(env.msg);
     };
 
     const bc = chan(pin);
@@ -193,7 +201,7 @@ window.WAEWLink = (() => {
       on => { const was = relayUp; relayUp = on; if (on && !was) send({ t: 'hello' }); });
 
     function send(m) {
-      const env = { from: me, n: ++n, msg: m };
+      const env = { from: me, to: hostSid || undefined, n: ++n, msg: m };
       if (bc) bc.postMessage({ dir: 'up', ...env });
       if (bcSeen) return; // same browser: nothing else needed
       rl.pub('up', env);
@@ -216,8 +224,8 @@ window.WAEWLink = (() => {
       clearTimeout(openT); openT = setTimeout(() => { if (c === conn && !c.open) retry(true); }, 9000);
       conn.on('open', () => { clearTimeout(openT); send({ t: 'hello' }); });
       conn.on('data', got);
-      conn.on('close', () => retry());
-      conn.on('error', () => retry());
+      conn.on('close', () => { if (c === conn) retry(); });
+      conn.on('error', () => { if (c === conn) retry(); });
     }
     function retry(freshPeer) {
       clearTimeout(retryT);
@@ -239,11 +247,13 @@ window.WAEWLink = (() => {
     }, 3000);
     const bye = () => send({ t: 'bye' });
     addEventListener('pagehide', bye);
+    const back = e => { if (e.persisted && !closed) send({ t: 'hello' }); }; // iOS back/forward cache
+    addEventListener('pageshow', back);
     return {
       send: m => { if (!closed) send(m); },
       close() {
         if (closed) return; bye(); closed = true; clearInterval(tick); clearTimeout(retryT); clearTimeout(openT);
-        removeEventListener('pagehide', bye); rl.close();
+        removeEventListener('pagehide', bye); removeEventListener('pageshow', back); rl.close();
         try { bc && bc.close(); } catch (e) { } try { peer && peer.destroy(); } catch (e) { }
       },
     };

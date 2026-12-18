@@ -9,6 +9,9 @@ EVERY SHOOT
      The phone and laptop can be on any network: Wi-Fi, 4G/5G, different networks, all fine.
   3. On the phone: pick the game, how many items, the difficulty and the players, then "Start on the screen".
   4. Click the laptop screen once for full screen (clicking never moves the game on). Then just use the phone.
+     Until the laptop is full screen the game waits, and the phone says so. If you press Esc by mistake,
+     click the laptop screen again.
+  Only open the game in ONE laptop tab. With two tabs open, the phone sticks to one of them.
 
 ON THE PHONE DURING THE GAME
   - "ON TV NOW" is a live copy of the screen. The answer card shows the answer, and says if it's on screen yet.
@@ -20,6 +23,7 @@ ON THE PHONE DURING THE GAME
 
 LAPTOP KEYS (backup if the phone isn't there)
   Space next · 1-9 points · U undo · S skip · R replay · M marker · F full screen · H show/hide host controls
+  In a tier list game, 1-5 = S, A, B, C, D. Give points from the phone instead.
 
 AFTER
   When the game ends the laptop downloads a zip with:
