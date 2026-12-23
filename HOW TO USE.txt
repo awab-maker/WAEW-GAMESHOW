@@ -52,7 +52,10 @@ MOVIES
   Topic option: General, Movies, or both.
 
 TIER LISTS
-  Tier list: movies & shows, Tier list: Marvel characters, Tier list: albums & songs.
+  All tier lists are in their own group at the top: Random tier list, albums & songs, movies & shows,
+  car brands, and Marvel characters.
+  Random tier list picks a surprise topic each game (excuses for being late, WhatsApp messages,
+  things mums say, people at the gym, shawarma orders...). It won't repeat a topic until all 25 are played.
   One thing comes up at a time. Tap S, A, B, C or D on the phone (or press 1-5 on the laptop).
   The board builds up on the TV. Undo takes the last one back. The zip gets tier_list.png.
 

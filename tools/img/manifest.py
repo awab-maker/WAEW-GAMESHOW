@@ -39,6 +39,12 @@ for name in ('marvel', 'celebs', 'arabStars', 'footballers', 'clubs', 'food', 'l
         elif extra: OUT.setdefault(name, []).append([lvl, a, rel, extra])
         else: OUT.setdefault(name, []).append([lvl, a, rel])
         credits.append([rel, r[5], r[6]])
+# car brands for the tier list: [lvl, answer, rel, '', tag]  (tools/img/cars_render.js)
+p = os.path.join(C.CACHE, 'cars.json')
+if os.path.exists(p):
+    for lvl, a, rel, sub, tag in json.load(open(p)):
+        if ok(rel): OUT.setdefault('cars', []).append([lvl, a, rel, sub, tag])
+    credits.append(['img/cars/', 'Car brand marks: Simple Icons (CC0) or plain name tiles. Logos are trademarks of their owners.', ''])
 # movies: [lvl, title, rel, year, tag, kind]
 p = os.path.join(C.CACHE, 'movies.json')
 if os.path.exists(p):

@@ -731,4 +731,5 @@ img/marvel/gambit.jpg	MCU pack: images/characters/gambit.jpg
 img/marvel/beast.jpg	MCU pack: images/characters/beast.jpg	
 img/marvel/mystique.jpg	MCU pack: images/characters/mystique.jpg	
 img/marvel/nightcrawler.jpg	MCU pack: images/characters/nightcrawler.jpg	
+img/cars/	Car brand marks: Simple Icons (CC0) or plain name tiles. Logos are trademarks of their owners.	
 img/movies/	Posters, stills and actor photos: The Movie Database (TMDB), themoviedb.org. This product uses the TMDB API but is not endorsed or certified by TMDB.	

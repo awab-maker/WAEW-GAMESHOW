@@ -71,6 +71,21 @@ const movieRows = (k, set) => imgRows(k).filter(r => { const t = (r.tag || '').s
 const LYRIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats']] };
 const MUSIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats'], ['arab', 'Arabic']] };
 const FORMATS = [
+  // tier lists: one thing at a time, the host puts it in S, A, B, C or D and the TV builds the list
+  { id: 'tierfun', g: 'Tier lists', title: 'Random tier list', blurb: 'A surprise topic every game: excuses for being late, WhatsApp messages, things mums say… Argue, then rank it.', type: 'text', c: 'c4', scoring: false, tier: true,
+    label: 'Where does this go?', textRows: async () => { const all = WAEW_DATA.tierTopics || []; const [tp] = await pickFresh('tierTopic', all, 1, x => x.t); if (tp) markUsed('tierTopic', [tp.t]);
+      const rows = tp ? tp.items.map(x => Object.assign([x], { lvl: 2 })) : []; rows.title = tp ? 'Tier list: ' + tp.t : ''; return rows; } },
+  { id: 'tiermusic', g: 'Tier lists', title: 'Tier list: albums & songs', blurb: 'Albums or songs come up one by one. Put each in S, A, B, C or D. The TV builds the tier list.', type: 'text', c: 'c0', scoring: false, tier: true,
+    opts: [{ key: 'what', label: 'What', def: 'albums', ch: [['albums', 'Albums'], ['songs', 'Songs'], ['both', 'Both']] }, MUSIC_GENRE], label: 'Tier it',
+    textRows: o => [...(o.what !== 'songs' ? musicRows('musicAlbums', o.genre) : []), ...(o.what !== 'albums' ? musicRows('musicSongs', o.genre) : [])] },
+  { id: 'mtier', g: 'Tier lists', title: 'Tier list: movies & shows', blurb: 'Posters come up one by one. Argue, then put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c1', scoring: false, tier: true,
+    opts: [MOVIE_SET], rows: o => movieRows('moviePoster', o.set) },
+  { id: 'tiercars', g: 'Tier lists', title: 'Tier list: car brands', blurb: 'Car logos come up one by one. Put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c2', scoring: false, tier: true,
+    opts: [{ key: 'which', label: 'Which', def: 'all', ch: [['all', 'All brands'], ['lux', 'Luxury & supercars'], ['day', 'Everyday cars']] }],
+    rows: o => imgRows('cars').filter(r => !o.which || o.which === 'all' || r.tag === o.which) },
+  { id: 'tiermarvel', g: 'Tier lists', title: 'Tier list: Marvel characters', blurb: 'Characters come up one by one. Put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c3', scoring: false, tier: true,
+    opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
+    rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
   // photo games (checked images stored with the site)
   { id: 'flag', g: 'Photo games', title: 'Guess the flag', blurb: 'Country flags, plus states, regions and old flags.', type: 'wiki', c: 'c1',
     opts: [{ key: 'set', label: 'Which flags', def: 'countries', ch: [['countries', 'Countries'], ['more', 'States & old flags'], ['all', 'Everything']] }], zoomable: true,
@@ -98,9 +113,6 @@ const FORMATS = [
     rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
   { id: 'marvelquote', g: 'Marvel · Doomsday', title: 'Who said it?', blurb: 'A famous Marvel line. Name the character.', type: 'text', c: 'c1', list: 'marvelQuotes', label: 'Who said it?' },
   { id: 'marvelemoji', g: 'Marvel · Doomsday', title: 'Emoji Marvel', blurb: 'Emoji clues for heroes, villains and films.', type: 'text', c: 'c4', list: 'marvelEmoji', emoji: true, label: 'Guess the Marvel character or film' },
-  { id: 'tiermarvel', g: 'Marvel · Doomsday', title: 'Tier list: Marvel characters', blurb: 'Characters come up one by one. Put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c3', scoring: false, tier: true,
-    opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
-    rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
   { id: 'marveldraft', g: 'Marvel · Doomsday', title: 'Draft your Doomsday team', blurb: 'Draft heroes to beat Doctor Doom, then argue who wins.', type: 'text', c: 'c0', list: 'marvelDraft', label: 'Doomsday draft', scoring: false, timer: 60 },
   // movies (posters, stills and cast photos from TMDB, stored with the site)
   { id: 'mposter', g: 'Movies', title: 'Guess the movie from the poster', blurb: 'Starts zoomed in on the poster, so the title is hidden. Reveal shows the whole poster.', type: 'wiki', c: 'c1', zoomable: true, zoomOn: true, focusBand: [.2, .7],
@@ -116,8 +128,6 @@ const FORMATS = [
   { id: 'mrate', g: 'Movies', title: 'Rate it: movies & shows', blurb: 'A poster comes up. Rate it out of 10, or call it overrated or underrated.', type: 'wiki', c: 'c3', scoring: false, instant: true,
     opts: [{ key: 'mode', label: 'How', def: 'rate', ch: [['rate', 'Out of 10'], ['over', 'Overrated or underrated']] }, MOVIE_SET],
     ask: o => o.mode === 'over' ? 'Overrated or underrated?' : 'Rate it out of 10', rows: o => movieRows('moviePoster', o.set) },
-  { id: 'mtier', g: 'Movies', title: 'Tier list: movies & shows', blurb: 'Posters come up one by one. Argue, then put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c1', scoring: false, tier: true,
-    opts: [MOVIE_SET], rows: o => movieRows('moviePoster', o.set) },
   { id: 'mhot', g: 'Movies', title: 'Movie & TV hot takes', blurb: 'Hot takes about films and shows to argue about.', type: 'text', c: 'c4', list: 'movieHotTakes', label: 'Hot take', scoring: false },
   { id: 'mwyr', g: 'Movies', title: 'Movie & TV would you rather', blurb: 'Would you rather, film and TV edition.', type: 'text', c: 'c2', list: 'movieWyr', label: 'Would you rather', scoring: false },
   // quiz cards
@@ -132,9 +142,6 @@ const FORMATS = [
     label: o => o.clue === 'emoji' ? 'Guess the song' : 'Name the song when you hear it', emoji: true,
     cardText: o => o.clue === 'emoji' ? null : '🎧', hostNote: o => o.clue === 'emoji' ? '' : 'Play this song on the speaker now, then reveal',
     textRows: o => o.clue === 'emoji' ? parseList('songEmoji') : musicRows('musicSongs', o.genre) },
-  { id: 'tiermusic', g: 'Music', title: 'Tier list: albums & songs', blurb: 'Albums or songs come up one by one. Put each in S, A, B, C or D. The TV builds the tier list.', type: 'text', c: 'c0', scoring: false, tier: true,
-    opts: [{ key: 'what', label: 'What', def: 'albums', ch: [['albums', 'Albums'], ['songs', 'Songs'], ['both', 'Both']] }, MUSIC_GENRE], label: 'Tier it',
-    textRows: o => [...(o.what !== 'songs' ? musicRows('musicAlbums', o.genre) : []), ...(o.what !== 'albums' ? musicRows('musicSongs', o.genre) : [])] },
   { id: 'lyric', g: 'Music', title: 'Finish the lyric', blurb: 'A famous line with the end missing. Finish it, name the song for a bonus.', type: 'text', c: 'c4',
     opts: [LYRIC_GENRE], label: 'Finish the lyric', textRows: o => musicRows('musicLyrics', o.genre) },
   { id: 'trivia', g: 'Quiz cards', title: 'Question / torture challenge', blurb: 'Quick-fire trivia. Wrong answer = torture prop.', type: 'text', c: 'c1', list: 'trivia', label: 'Question' },
@@ -158,7 +165,7 @@ const SPICY = new Set(['debater', 'hot', 'wyr', 'roast', 'mhot', 'mwyr']);
 // difficulty option, added to every built-in game
 const diffOpt = f => SPICY.has(f.id) ? { key: 'diff', label: 'Spice level', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Mild'], ['2', 'Spicy'], ['3', 'Extra spicy']] }
   : { key: 'diff', label: 'Difficulty', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Easy'], ['2', 'Medium'], ['3', 'Hard']] };
-const fmtOpts = f => f.type === 'pack' || !f.id ? (f.opts || []) : [diffOpt(f), ...(f.opts || [])];
+const fmtOpts = f => f.type === 'pack' || !f.id || f.tier ? (f.opts || []) : [diffOpt(f), ...(f.opts || [])]; // no difficulty for tier lists
 const PACK_IDEAS = [
   ['Guess the head', 'image', 'Upload head crops, and full photos named "<name>_reveal".'],
   ['Guess the celebrity from their baby photo', 'image', 'Baby photo, plus a current photo named "<name>_reveal".'],
@@ -605,7 +612,9 @@ async function startGame() {
     const want = su.count, spares = 4;
     let items = [];
     if (fmt.type === 'text') {
-      const src = fmt.textRows ? fmt.textRows(su.o) : parseList(fmt.list);
+      const src = fmt.textRows ? await fmt.textRows(su.o) : parseList(fmt.list);
+      if (G !== g) return;
+      if (src.title) { g.title = src.title; } // e.g. the random tier list's topic
       const fn = v => typeof v === 'function' ? v(su.o) : v;
       const label = fn(fmt.label), cardText = fn(fmt.cardText), note = fn(fmt.hostNote) || '';
       const emoji = !!fmt.emoji;

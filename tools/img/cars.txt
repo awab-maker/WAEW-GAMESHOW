@@ -1,0 +1,57 @@
+# level | answer | simple-icons title, or TEXT:#bg:#fg for a name tile, or IMG:<existing file> | lux or day
+1|Toyota|Toyota|day
+1|Nissan|Nissan|day
+1|Lexus|TEXT:#1a1a1a:#ffffff|lux
+1|Mercedes-Benz|IMG:img/logos/mercedes-benz.png|lux
+1|BMW|BMW|lux
+1|Audi|Audi|lux
+1|Porsche|Porsche|lux
+1|Ferrari|Ferrari|lux
+1|Lamborghini|Lamborghini|lux
+1|Rolls-Royce|Rolls-Royce|lux
+1|Bentley|Bentley|lux
+1|Bugatti|Bugatti|lux
+1|McLaren|McLaren|lux
+1|Aston Martin|Aston Martin|lux
+1|Maserati|Maserati|lux
+1|Tesla|Tesla|day
+1|Ford|Ford|day
+1|Chevrolet|Chevrolet|day
+1|Cadillac|Cadillac|lux
+1|GMC|TEXT:#c8102e:#ffffff|day
+1|Dodge|TEXT:#d0021b:#ffffff|day
+1|Jeep|Jeep|day
+1|Land Rover|TEXT:#005a2b:#ffffff|lux
+1|Jaguar|TEXT:#111111:#d9d9d9|lux
+1|Kia|Kia|day
+1|Hyundai|Hyundai|day
+2|Genesis|TEXT:#1b1b1b:#c9b37e|lux
+1|Honda|Honda|day
+1|Mazda|Mazda|day
+1|Mitsubishi|Mitsubishi|day
+2|Subaru|Subaru|day
+2|Suzuki|Suzuki|day
+1|Volkswagen|Volkswagen|day
+2|Volvo|Volvo|day
+2|Mini|Mini|day
+2|Fiat|Fiat|day
+2|Peugeot|Peugeot|day
+2|Renault|Renault|day
+2|Citroen|TEXT:#da291c:#ffffff|day
+2|Skoda|Škoda|day
+2|Opel|Opel|day
+2|Infiniti|Infiniti|lux
+2|Polestar|Polestar|lux
+2|Lucid|Lucid|lux
+2|Koenigsegg|Koenigsegg|lux
+2|Pagani|TEXT:#0b0b0b:#e6e6e6|lux
+2|Alfa Romeo|TEXT:#9b111e:#ffffff|lux
+2|Lotus|TEXT:#ffd100:#00573f|lux
+2|BYD|TEXT:#ffffff:#c8102e|day
+2|Chrysler|Chrysler|day
+2|MG|MG|day
+2|Rivian|TEXT:#f2a900:#111111|lux
+2|Hummer|TEXT:#111111:#f5c400|lux
+2|Dacia|Dacia|day
+2|SEAT|SEAT|day
+2|Acura|Acura|lux
