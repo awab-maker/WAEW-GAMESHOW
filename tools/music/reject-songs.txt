@@ -1,0 +1,4 @@
+# Deezer track ids left out (not brand safe)
+1824910267  # Doja — Central Cee
+1748190317  # Last Last — Burna Boy
+2381294455  # Water — Tyla

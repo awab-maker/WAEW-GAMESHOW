@@ -58,7 +58,7 @@ WAEW_DATA.tierTopics = [
     '🍡 Mochi', '🍩 Doughnut' ] },
   { t: 'Plane seats ✈️', items: [
     '🪟 Window', '🚶 Aisle', '😩 Middle seat', '🦵 Exit row legroom', '🚻 Next to the toilet', '👶 Next to a crying baby',
-    '🥂 Business class (in your dreams)', '🪑 Back row, no recline', '🧦 Next to someone with their shoes off', '🗣️ Next to a non-stop talker',
+    '💺 Business class (in your dreams)', '🪑 Back row, no recline', '🧦 Next to someone with their shoes off', '🗣️ Next to a non-stop talker',
     '😴 Next to someone sleeping on you', '💺 Seat with a broken screen', '🍽️ First row for food', '🎉 Empty row all to yourself' ] },
   { t: 'Driving habits 🚗', items: [
     '💡 Flashing lights in the fast lane', '➡️ Actually indicating', '🏪 Honking outside the shop for service', '📣 Honking the second it turns green',

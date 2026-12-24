@@ -157,7 +157,7 @@ if (location.hash.startsWith('#remote')) {
     const more = R.more ? `<div class="r-more">
         ${g.players.length ? `<div class="r-sub">Wrong answer</div><div class="r-wrongs">${g.players.map((p, i) => `<button class="btn w sm" data-a="wrong" data-i="${i}">${esc(p.name)}</button>`).join('')}</div>` : ''}
         <div class="r-tools"><button class="btn w sm" data-a="skip" ${g.canSkip ? '' : 'disabled'}>Skip item</button><button class="btn w sm" data-a="marker">Marker</button>
-          ${g.canReplay ? '<button class="btn w sm" data-a="replay">Replay audio</button>' : ''}${z && !zc ? '<button class="btn w sm" data-a="zon">Zoom in</button>' : ''}</div>
+          ${z && !zc ? '<button class="btn w sm" data-a="zon">Zoom in</button>' : ''}</div>
         <div class="r-log">${g.recent.map(e => `<div><time>${esc(e.time)}</time> ${esc(e.text)}</div>`).join('')}</div>
         <button class="btn r sm r-wide" data-a="endnow">${R.confirm === 'endnow' ? 'Tap again to end the game' : 'End game now'}</button></div>` : '';
     return `<div class="r-now"><b>${esc(g.title)}</b><span>${g.phase === 'intro' ? '' : `${g.round}/${g.total}`}</span></div>
@@ -169,7 +169,7 @@ if (location.hash.startsWith('#remote')) {
     ${g.hasTimer ? `<div class="r-timer"><span class="r-time ${g.timer && g.timer.done ? 'done' : ''}">${g.timer ? (g.timer.done ? "Time's up" : Math.floor(g.timer.sec / 60) + ':' + String(g.timer.sec % 60).padStart(2, '0')) : 'Timer'}</span>
       <button class="btn b sm" data-a="timer" data-sub="toggle" ${g.timer ? '' : 'disabled'}>${g.timer && g.timer.running ? 'Pause' : 'Start'}</button><button class="btn w sm" data-a="timer" data-sub="plus" ${g.timer ? '' : 'disabled'}>+15s</button><button class="btn w sm" data-a="timer" data-sub="reset" ${g.timer ? '' : 'disabled'}>Reset</button></div>` : ''}
     ${g.players.length ? `<div class="r-sub">${g.canAward ? 'Tap a name to give the point' : 'Points open once the item is on screen'}</div><div class="r-pts">${g.players.map((p, i) => `<button class="r-pt" data-a="award" data-i="${i}" ${g.canAward ? '' : 'disabled'}><span>${esc(p.name)}</span><b>${p.score}</b></button>`).join('')}</div>` : ''}
-    <div class="r-row">${g.players.length || g.tier ? `<button class="btn w sm" data-a="undo">${g.tier ? 'Undo last tier' : 'Undo point'}</button>` : ''}<button class="btn w sm" data-a="more">${R.more ? 'Less ▲' : 'More ▼'}</button></div>
+    <div class="r-row">${g.canReplay ? '<button class="btn b sm" data-a="replay">▶ Play clip again</button>' : ''}${g.players.length || g.tier ? `<button class="btn w sm" data-a="undo">${g.tier ? 'Undo last tier' : 'Undo point'}</button>` : ''}<button class="btn w sm" data-a="more">${R.more ? 'Less ▲' : 'More ▼'}</button></div>
     ${more}`;
   }
 

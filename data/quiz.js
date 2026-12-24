@@ -79,7 +79,7 @@ WAEW_DATA.trivia = `
 2| Who was the first Emirati astronaut to go to space? :: Hazzaa AlMansoori
 2| What is the name of the UAE's mission to Mars? :: The Hope Probe (Emirates Mars Mission)
 3| Who became the first Arab astronaut to do a spacewalk, in 2023? :: Sultan AlNeyadi
-3| Which Baghdad scholar is called the father of algebra? :: Al-Khwarizmi
+3| Which scholar of Baghdad's House of Wisdom is called the father of algebra? :: Al-Khwarizmi
 3| Which Persian scholar wrote "The Canon of Medicine"? :: Ibn Sina (Avicenna)
 3| Which legendary Egyptian singer was called "the Star of the East"? :: Umm Kulthum
 1| Which Egyptian footballer is nicknamed "the Egyptian King"? :: Mohamed Salah
@@ -119,7 +119,7 @@ WAEW_DATA.trivia = `
 2| Which club's home stadium is Anfield? :: Liverpool
 1| Which club's home stadium is Old Trafford? :: Manchester United
 2| How many small squares are on a chessboard? :: 64 (8 × 8)
-3| Which chess piece can only move diagonally? :: The bishop
+2| Which chess piece can only move diagonally? :: The bishop
 2| Which boxer was known as "The Greatest"? :: Muhammad Ali
 2| Which national football team is nicknamed "Les Bleus"? :: France
 3| In which sport is the Stanley Cup awarded? :: Ice hockey
@@ -135,10 +135,9 @@ WAEW_DATA.trivia = `
 3| What is baba ghanoush mainly made from? :: Aubergine (eggplant)
 1| What is the toy cowboy in Toy Story called? :: Woody
 1| What is the name of Simba's father in The Lion King? :: Mufasa
-1| Which Disney film features the song "Let It Go"? :: Frozen
+1| Which Disney film has a snowman called Olaf? :: Frozen
 1| What is the name of the snowman in Frozen? :: Olaf
 2| What is the name of Harry Potter's owl? :: Hedwig
-2| What is the name of the fictional African country in Black Panther? :: Wakanda
 1| What is Spider-Man's real name? :: Peter Parker
 2| Which band sang "Bohemian Rhapsody"? :: Queen
 1| Who is known as the King of Pop? :: Michael Jackson
@@ -199,8 +198,6 @@ WAEW_DATA.trivia = `
 2| Which Puerto Rican singer released "Despacito" with Daddy Yankee? :: Luis Fonsi
 2| Which Egyptian megastar sang "Habibi Ya Nour El Ain"? :: Amr Diab
 1| In the Pixar film "Up", what lifts the house into the sky? :: Balloons
-3| What is the name of Thor's hammer? :: Mjolnir
-1| Who played Iron Man in the Marvel films? :: Robert Downey Jr.
 1| Which actor played Captain Jack Sparrow? :: Johnny Depp
 2| What is the name of the coffee shop in Friends? :: Central Perk
 3| What is the name of the kingdom in Frozen? :: Arendelle
@@ -462,7 +459,7 @@ WAEW_DATA.capitals = `
 2| Algeria :: Algiers
 3| Andorra :: Andorra la Vella
 2| Angola :: Luanda
-3| Antigua and Barbuda :: Saint John's
+3| Antigua and Barbuda :: St. John's
 1| Argentina :: Buenos Aires
 2| Armenia :: Yerevan
 3| Australia :: Canberra (not Sydney)

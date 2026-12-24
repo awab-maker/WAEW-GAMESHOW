@@ -68,23 +68,26 @@ const topicRows = (gen, mov, t) => [...(t !== 'movies' ? parseList(gen) : []), .
 const EMOJI_SET = { key: 'set', label: 'Which', def: 'movies', ch: [['movies', 'Movies'], ['tv', 'TV shows'], ['all', 'Both']] };
 const MOVIE_SET = { key: 'set', label: 'Which', def: 'all', ch: [['all', 'All movies'], ['newest', 'New (2024 on)'], ['anim', 'Animated'], ['old', 'Before 2000'], ['tv', 'TV shows']] };
 const movieRows = (k, set) => imgRows(k).filter(r => { const t = (r.tag || '').split(' '); return set === 'tv' ? t.includes('tv') : !t.includes('tv') && (!set || set === 'all' || t.includes(set)); });
-const LYRIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats']] };
-const MUSIC_GENRE = { key: 'genre', label: 'Music', def: 'all', ch: [['all', 'Everything'], ['us', 'US rap'], ['uk', 'UK rap'], ['afro', 'Afrobeats'], ['arab', 'Arabic']] };
+const GENRES = [['all', 'Mix (all genres)'], ['pop', 'Pop'], ['rap', 'Rap'], ['hiphop', 'Hip-hop classics'], ['rnb', 'R&B'], ['afro', 'Afrobeats'], ['country', 'Country'], ['metal', 'Rock & metal'], ['arab', 'Arabic']];
+const MUSIC_GENRE = { key: 'genre', label: 'Genre', def: 'all', ch: GENRES };
+const LYRIC_GENRE = { key: 'genre', label: 'Genre', def: 'all', ch: GENRES.filter(c => c[0] !== 'arab') };
+const CLIP_LEN = { key: 'len', label: 'Clip length', def: '5', ch: [['1', '1 second'], ['3', '3 seconds'], ['5', '5 seconds'], ['15', '15 seconds'], ['30', 'Full clip (30 s)']] };
 const FORMATS = [
   // tier lists: one thing at a time, the host puts it in S, A, B, C or D and the TV builds the list
   { id: 'tierfun', g: 'Tier lists', title: 'Random tier list', blurb: 'A surprise topic every game: excuses for being late, WhatsApp messages, things mums say… Argue, then rank it.', type: 'text', c: 'c4', scoring: false, tier: true,
     label: 'Where does this go?', textRows: async () => { const all = WAEW_DATA.tierTopics || []; const [tp] = await pickFresh('tierTopic', all, 1, x => x.t); if (tp) markUsed('tierTopic', [tp.t]);
       const rows = tp ? tp.items.map(x => Object.assign([x], { lvl: 2 })) : []; rows.title = tp ? 'Tier list: ' + tp.t : ''; return rows; } },
-  { id: 'tiermusic', g: 'Tier lists', title: 'Tier list: albums & songs', blurb: 'Albums or songs come up one by one. Put each in S, A, B, C or D. The TV builds the tier list.', type: 'text', c: 'c0', scoring: false, tier: true,
-    opts: [{ key: 'what', label: 'What', def: 'albums', ch: [['albums', 'Albums'], ['songs', 'Songs'], ['both', 'Both']] }, MUSIC_GENRE], label: 'Tier it',
-    textRows: o => [...(o.what !== 'songs' ? musicRows('musicAlbums', o.genre) : []), ...(o.what !== 'albums' ? musicRows('musicSongs', o.genre) : [])] },
+  { id: 'tieralbums', g: 'Tier lists', title: 'Tier list: albums', blurb: 'Album covers come up one by one. Put each in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c0', scoring: false, tier: true,
+    opts: [MUSIC_GENRE], rows: o => albumCoverRows(o.genre) },
+  { id: 'tiermusic', g: 'Tier lists', title: 'Tier list: songs', blurb: 'Songs come up one by one. Put each in S, A, B, C or D. The TV builds the tier list.', type: 'text', c: 'c3', scoring: false, tier: true,
+    opts: [MUSIC_GENRE], label: 'Tier it', textRows: o => songRows(o.genre) },
   { id: 'mtier', g: 'Tier lists', title: 'Tier list: movies & shows', blurb: 'Posters come up one by one. Argue, then put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c1', scoring: false, tier: true,
     opts: [MOVIE_SET], rows: o => movieRows('moviePoster', o.set) },
   { id: 'tiercars', g: 'Tier lists', title: 'Tier list: car brands', blurb: 'Car logos come up one by one. Put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c2', scoring: false, tier: true,
     opts: [{ key: 'which', label: 'Which', def: 'all', ch: [['all', 'All brands'], ['lux', 'Luxury & supercars'], ['day', 'Everyday cars']] }],
     rows: o => imgRows('cars').filter(r => !o.which || o.which === 'all' || r.tag === o.which) },
   { id: 'tiermarvel', g: 'Tier lists', title: 'Tier list: Marvel characters', blurb: 'Characters come up one by one. Put each one in S, A, B, C or D. The TV builds the tier list.', type: 'wiki', c: 'c3', scoring: false, tier: true,
-    opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
+    opts: [{ key: 'who', label: 'Who', def: 'all', ch: [['all', 'All of Marvel'], ['doom', 'Avengers: Doomsday cast']] }],
     rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
   // photo games (checked images stored with the site)
   { id: 'flag', g: 'Photo games', title: 'Guess the flag', blurb: 'Country flags, plus states, regions and old flags.', type: 'wiki', c: 'c1',
@@ -107,20 +110,30 @@ const FORMATS = [
     rows: () => stored('logos', () => wikiRows('logos')) },
   { id: 'club', g: 'Photo games', title: 'Guess the football club', blurb: 'Club crests, mostly the big European clubs.', type: 'wiki', c: 'c2', zoomable: true, fileFilter: LOGO_FILE,
     rows: () => stored('clubs', () => wikiRows('clubs')) },
-  // Marvel / Avengers: Doomsday
-  { id: 'marvelwho', g: 'Marvel · Doomsday', title: 'Guess the Doomsday character', blurb: 'An actor comes up. Name the character they play.', type: 'wiki', c: 'c2', zoomable: true,
-    opts: [{ key: 'who', label: 'Who', def: 'doom', ch: [['doom', 'Doomsday cast'], ['all', 'All of Marvel']] }],
-    rows: o => imgRows('marvel').filter(r => o.who === 'all' || r.tag === 'doom') },
-  { id: 'marvelquote', g: 'Marvel · Doomsday', title: 'Who said it?', blurb: 'A famous Marvel line. Name the character.', type: 'text', c: 'c1', list: 'marvelQuotes', label: 'Who said it?' },
-  { id: 'marvelemoji', g: 'Marvel · Doomsday', title: 'Emoji Marvel', blurb: 'Emoji clues for heroes, villains and films.', type: 'text', c: 'c4', list: 'marvelEmoji', emoji: true, label: 'Guess the Marvel character or film' },
-  { id: 'marveldraft', g: 'Marvel · Doomsday', title: 'Draft your Doomsday team', blurb: 'Draft heroes to beat Doctor Doom, then argue who wins.', type: 'text', c: 'c0', list: 'marvelDraft', label: 'Doomsday draft', scoring: false, timer: 60 },
+  // Marvel
+  { id: 'marvelwho', g: 'Marvel', title: 'Guess the Marvel character', blurb: 'An actor comes up. Name the Marvel character they play.', type: 'wiki', c: 'c2', zoomable: true,
+    opts: [{ key: 'who', label: 'Who', def: 'all', ch: [['all', 'All of Marvel'], ['doom', 'Avengers: Doomsday cast']] }],
+    rows: o => imgRows('marvel').filter(r => o.who !== 'doom' || r.tag === 'doom') },
+  { id: 'marvelposter', g: 'Marvel', title: 'Guess the Marvel film from the poster', blurb: 'Starts zoomed in so the title is hidden. Reveal shows the whole poster.', type: 'wiki', c: 'c1', zoomable: true, zoomOn: true, focusBand: [.2, .7],
+    rows: () => imgRows('marvelPoster') },
+  { id: 'marvelframe', g: 'Marvel', title: 'Guess the Marvel film from the frame', blurb: 'A frame from the film. Turn on zoom to make it harder.', type: 'wiki', c: 'c3', zoomable: true,
+    rows: () => imgRows('marvelScene') },
+  { id: 'marvelquote', g: 'Marvel', title: 'Who said it?', blurb: 'A famous Marvel line. Name the character.', type: 'text', c: 'c4', list: 'marvelQuotes', label: 'Who said it?' },
+  { id: 'marvelemoji', g: 'Marvel', title: 'Emoji Marvel', blurb: 'Emoji clues for heroes, villains and films.', type: 'text', c: 'c0', list: 'marvelEmoji', emoji: true, label: 'Guess the Marvel character or film' },
+  { id: 'marveltrivia', g: 'Marvel', title: 'Marvel quiz', blurb: 'Quick Marvel questions, from easy to proper fan level.', type: 'text', c: 'c2', list: 'marvelTrivia', label: 'Marvel question' },
+  { id: 'marveldraft', g: 'Marvel', title: 'Draft your Marvel team', blurb: 'Draft heroes to beat a villain, then argue whose team wins.', type: 'text', c: 'c1', list: 'marvelDraft', label: 'Draft', scoring: false, timer: 60 },
+  { id: 'marvelvs', g: 'Marvel', title: 'Who would win?', blurb: 'Two Marvel characters, one fight. Pick a side and argue it.', type: 'text', c: 'c3', list: 'marvelVs', label: 'Who would win?', scoring: false, timer: 30 },
+  { id: 'marvelhot', g: 'Marvel', title: 'Marvel hot takes', blurb: 'Marvel opinions to argue about on the couch.', type: 'text', c: 'c4', list: 'marvelHot', label: 'Hot take', scoring: false },
   // movies (posters, stills and cast photos from TMDB, stored with the site)
   { id: 'mposter', g: 'Movies', title: 'Guess the movie from the poster', blurb: 'Starts zoomed in on the poster, so the title is hidden. Reveal shows the whole poster.', type: 'wiki', c: 'c1', zoomable: true, zoomOn: true, focusBand: [.2, .7],
     opts: [MOVIE_SET], rows: o => movieRows('moviePoster', o.set) },
-  { id: 'mscene', g: 'Movies', title: 'Guess the movie from a scene', blurb: 'A still from the film. Turn on zoom to make it harder.', type: 'wiki', c: 'c3', zoomable: true,
+  { id: 'mscene', g: 'Movies', title: 'Guess the movie from the frame', blurb: 'One frame from the film. Turn on zoom to make it harder.', type: 'wiki', c: 'c3', zoomable: true,
     opts: [MOVIE_SET], rows: o => movieRows('movieScene', o.set) },
   { id: 'mcast', g: 'Movies', title: 'Guess the movie from the cast', blurb: 'Four of the main actors come up. Name the film they were all in.', type: 'wiki', c: 'c4',
     opts: [MOVIE_SET], rows: o => movieRows('movieCast', o.set) },
+  { id: 'mtheme', g: 'Movies', title: 'Guess the movie from the music', blurb: 'The laptop plays a famous theme or song from a film or show. Name the film.', type: 'text', c: 'c0',
+    opts: [CLIP_LEN], label: 'Which film is this from?', cardText: '🎬', textRows: () => themeRows(),
+    prepare: (items, su, g, want) => clipItems(items, su, g, want), prepareFail: "Couldn't load the music clips. Check the laptop's internet and try again." },
   { id: 'movie', g: 'Movies', title: 'Emoji movies & shows', blurb: 'The film or show in emojis. Name it.', type: 'text', c: 'c2', emoji: true,
     opts: [EMOJI_SET], label: o => o.set === 'tv' ? 'Guess the TV show' : o.set === 'all' ? 'Guess the movie or show' : 'Guess the movie',
     textRows: o => [...(o.set !== 'tv' ? [...parseList('movieEmoji'), ...parseList('movieEmojiNew')] : []), ...(o.set !== 'movies' ? parseList('tvEmoji') : [])] },
@@ -132,18 +145,21 @@ const FORMATS = [
   { id: 'mwyr', g: 'Movies', title: 'Movie & TV would you rather', blurb: 'Would you rather, film and TV edition.', type: 'text', c: 'c2', list: 'movieWyr', label: 'Would you rather', scoring: false },
   // quiz cards
   // music
-  { id: 'rateit', g: 'Music', title: 'Rate it', blurb: 'A famous album or song comes up. Rate it out of 10, put it in a tier, or call it overrated.', type: 'text', c: 'c3', scoring: false,
+  { id: 'songplay', g: 'Music', title: 'Guess the song', blurb: 'The laptop plays a clip of the song, from 1 second to 30. Players name it. Pick a genre or mix them all.', type: 'text', c: 'c1',
+    opts: [MUSIC_GENRE, { key: 'clue', label: 'Clue', def: 'clip', ch: [['clip', 'Laptop plays the clip'], ['speaker', 'You play it on your speaker'], ['emoji', 'Emoji clue on the TV']] }, CLIP_LEN],
+    label: o => o.clue === 'emoji' ? 'Guess the song' : 'Name the song when you hear it', emoji: true,
+    cardText: o => o.clue === 'emoji' ? null : '🎧', hostNote: o => o.clue === 'speaker' ? 'Play this song on the speaker now, then reveal' : '',
+    textRows: o => o.clue === 'emoji' ? parseList('songEmoji') : songPool(o),
+    prepare: (items, su, g, want) => su.o.clue === 'clip' ? clipItems(items, su, g, want) : items, prepareFail: "Couldn't load the song clips. Check the laptop's internet and try again." },
+  { id: 'albumcover', g: 'Music', title: 'Guess the album from the cover', blurb: 'Starts zoomed in on the album cover, so any writing is hidden. Name the album and the artist.', type: 'wiki', c: 'c3', zoomable: true, zoomOn: true, focusBand: [.25, .75],
+    opts: [MUSIC_GENRE], rows: o => albumCoverRows(o.genre) },
+  { id: 'lyric', g: 'Music', title: 'Finish the lyric', blurb: 'A famous line with the end missing. Finish it, name the song for a bonus.', type: 'text', c: 'c4',
+    opts: [LYRIC_GENRE], label: 'Finish the lyric', textRows: o => musicRows('musicLyrics', o.genre) },
+  { id: 'rateit', g: 'Music', title: 'Rate it', blurb: 'An album or song comes up. Rate it out of 10, or call it overrated or underrated.', type: 'text', c: 'c2', scoring: false,
     opts: [{ key: 'mode', label: 'How', def: 'rate', ch: [['rate', 'Out of 10'], ['over', 'Overrated or underrated']] },
       { key: 'what', label: 'What', def: 'both', ch: [['both', 'Albums & songs'], ['albums', 'Albums'], ['songs', 'Songs']] }, MUSIC_GENRE],
     label: o => o.mode === 'over' ? 'Overrated or underrated?' : 'Rate it out of 10',
-    textRows: o => [...(o.what !== 'songs' ? musicRows('musicAlbums', o.genre) : []), ...(o.what !== 'albums' ? musicRows('musicSongs', o.genre) : [])] },
-  { id: 'songplay', g: 'Music', title: 'Guess the song', blurb: 'Speaker: your phone tells you which song to play, players name it. Emoji: the song is drawn in emojis on the TV.', type: 'text', c: 'c1',
-    opts: [{ key: 'clue', label: 'Clue', def: 'speaker', ch: [['speaker', 'You play it on the speaker'], ['emoji', 'Emoji clue on the TV']] }, MUSIC_GENRE],
-    label: o => o.clue === 'emoji' ? 'Guess the song' : 'Name the song when you hear it', emoji: true,
-    cardText: o => o.clue === 'emoji' ? null : '🎧', hostNote: o => o.clue === 'emoji' ? '' : 'Play this song on the speaker now, then reveal',
-    textRows: o => o.clue === 'emoji' ? parseList('songEmoji') : musicRows('musicSongs', o.genre) },
-  { id: 'lyric', g: 'Music', title: 'Finish the lyric', blurb: 'A famous line with the end missing. Finish it, name the song for a bonus.', type: 'text', c: 'c4',
-    opts: [LYRIC_GENRE], label: 'Finish the lyric', textRows: o => musicRows('musicLyrics', o.genre) },
+    textRows: async o => [...(o.what !== 'songs' ? albumRows(o.genre) : []), ...(o.what !== 'albums' ? await songPool(o) : [])] },
   { id: 'trivia', g: 'Quiz cards', title: 'Question / torture challenge', blurb: 'Quick-fire trivia. Wrong answer = torture prop.', type: 'text', c: 'c1', list: 'trivia', label: 'Question' },
   { id: 'tf', g: 'Quiz cards', title: 'True or false', blurb: 'Surprising facts and myths.', type: 'text', c: 'c3', list: 'trueFalse', label: 'True or false?' },
   { id: 'capital', g: 'Quiz cards', title: 'Name the capital', blurb: 'A country comes up, name its capital.', type: 'text', c: 'c0', list: 'capitals', label: "What's the capital of" },
@@ -161,7 +177,112 @@ const scoring = f => f.scoring !== false;
 const musicRows = (k, g) => parseList(k).map(r => {
   const m = r[0].match(/^(\w+)\|\s*(.*)$/); const x = [m ? m[2] : r[0], r[1]]; x.lvl = r.lvl; x.genre = m ? m[1] : ''; return x;
 }).filter(r => !g || g === 'all' || r.genre === g);
-const SPICY = new Set(['debater', 'hot', 'wyr', 'roast', 'mhot', 'mwyr']);
+// ---- music library: hand-picked lists + the Deezer-built library (tools/music/deezer_build.py), merged per genre
+const normKey = s => String(s || '').toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+const splitSong = t => { const m = String(t).match(/^(.*?)\s+—\s+(.*?)(?:\s+\((\d{4})\))?$/); return m ? { title: m[1], artist: m[2] } : { title: t, artist: '' }; };
+const songKey = (title, artist) => normKey(title) + '|' + normKey(artist).split(' ')[0];
+function mergeRows(lists) {
+  const seen = new Map(), out = [];
+  for (const r of lists.flat()) {
+    const k = songKey(r.title, r.artist);
+    if (seen.has(k)) { const o = seen.get(k); if (!o.dz && r.dz) o.dz = r.dz; continue; }
+    seen.set(k, r); out.push(r);
+  }
+  return out;
+}
+const fromList = (k, g) => musicRows(k, g).map(r => Object.assign(r, splitSong(r[0])));
+const dzRow = (title, artist, lvl, genre, extra) => Object.assign([`${title} — ${artist}`], { title, artist, lvl, genre }, extra);
+const dzSongs = g => (WAEW_DATA.dzSongs || []).filter(x => !g || g === 'all' || x[1] === g).map(([lvl, genre, t, a, id]) => dzRow(t, a, lvl, genre, { dz: id }));
+const dzAlbums = g => (WAEW_DATA.dzAlbums || []).filter(x => !g || g === 'all' || x[1] === g).map(([lvl, genre, t, a, , id, cover]) => dzRow(t, a, lvl, genre, { album: id, cover }));
+const songRows = (g, live = []) => mergeRows([fromList('musicSongs', g), dzSongs(g), live]);
+const themeRows = () => (WAEW_DATA.movieThemes || []).map(([lvl, movie, t, a, id]) => Object.assign([movie], { title: t, artist: a, lvl, dz: id, exact: true, subText: `${t} — ${a}` }));
+const albumRows = g => mergeRows([fromList('musicAlbums', g), dzAlbums(g)]);
+const albumCoverRows = g => dzAlbums(g).filter(r => r.cover).map(r => ({ wiki: r.cover, img: r.cover, answer: r.title, sub: r.artist, lvl: r.lvl, tag: r.genre }));
+// Deezer's public API, called with JSONP (it has no CORS headers for normal requests)
+let dzN = 0;
+function dzApi(path) {
+  return new Promise((res, rej) => {
+    const cb = '__dz' + (++dzN) + '_' + Date.now(), s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('Deezer did not answer')); }, 9000);
+    window[cb] = d => { done(); d && d.error ? rej(new Error(d.error.message || 'Deezer error')) : res(d); };
+    s.onerror = () => { done(); rej(new Error('Could not reach Deezer')); };
+    s.src = 'https://api.deezer.com/' + path + (path.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + cb;
+    document.head.append(s);
+  });
+}
+// RELEVANCE CHECK: at the start of a music game, today's genre charts are checked and the songs that are
+// popular enough (Deezer popularity score) and brand safe are added to the pool automatically
+const DZ_CHART = { pop: 132, rap: 116, rnb: 165, afro: 2, country: 84, metal: 464 };
+const DZ_MIN = { pop: 520000, rap: 520000, rnb: 450000, afro: 360000, country: 330000, metal: 300000 };
+const DZ_BLOCK = /\b(gangsta\w*|boujee|mask off|xo tour|rockstar|pimp\w*|drink\w*|drunk|drank|beer\w*|whiske?y|tequila|wine|vodka|champagne|bourbon|liquor|alcohol|shots?|bartender|tipsy|bar song|wasted|hangover|margarita|cocktail|sex\w*|naked|strip\w*|f+u+c+k\w*|fuku\w*|shit\w*|bitch\w*|hoes?|nigg\w*|pussy|dick|ass|wap|thot|wet|cum|horny|freak\w*|booty|thong|nasty|weed|high|molly|percocet|xans?|codeine|lean|cocaine|blunt|smok\w*|kush|pills?|satan\w*|lucifer|devil\w*|demons?|antichrist|jesus|christ|church|god|lord|pray\w*|heaven|hell|sin|sinner|bible|allah|holy|hallelujah|amen|kill\w*|murder\w*|gun\w*|glock|pistol|shoot\w*|dead|death|suicide|blood\w*|christmas|xmas|santa|mistletoe|sleigh|reindeer|jingle|navidad|noel|holiday|snowman|ho ho|ave maria|drummer boy|silent night|winter wonderland|let it snow|only wish|arab money)\b/i;
+const DZ_ARTIST_BLOCK = /kanye|^ye$|xxxtentacion|chris brown|r\. kelly|diddy|puff daddy|tory lanez|sexyy red|marilyn manson|ghost$/i;
+const cleanTitle = t => String(t).replace(/\s*\((feat|ft|with|from)\.?[^)]*\)/ig, '').replace(/\s*[\(\[][^)\]]*(remaster|version|edit\b|mix\b|mono|stereo|live|deluxe|edition|bonus)[^)\]]*[\)\]]/ig, '').replace(/\s+-\s+.*$/, '').trim();
+async function liveHits(g) {
+  const gs = g === 'all' || !g ? Object.keys(DZ_CHART) : DZ_CHART[g] ? [g] : [];
+  const lists = await Promise.all(gs.map(k => dzApi(`chart/${DZ_CHART[k]}/tracks?limit=100`).then(d => (d.data || [])
+    .filter(t => t.rank >= DZ_MIN[k] && t.readable !== false && !String(t.title).includes('*') && !DZ_BLOCK.test(t.title) && !DZ_BLOCK.test((t.album || {}).title || '')
+      && !DZ_ARTIST_BLOCK.test(t.artist.name) && !/remix|live|acoustic|sped up|slowed|instrumental|karaoke|version/i.test(t.title))
+    .map(t => dzRow(cleanTitle(t.title), t.artist.name, t.rank >= 850000 ? 1 : t.rank >= 700000 ? 2 : 3, k, { dz: t.id, live: true })))
+    .catch(() => [])));
+  return lists.flat();
+}
+async function songPool(o, g) {
+  const base = songRows(o.genre);
+  const live = await liveHits(o.genre);
+  const pool = songRows(o.genre, live);
+  const added = pool.length - base.length;
+  if (added > 0) toast(`Checked today's charts: ${added} new hit${added === 1 ? '' : 's'} added`);
+  return pool;
+}
+// turn picked songs into playable clips: find each song on Deezer (clean version if there is one),
+// download its 30 second preview and album cover so nothing depends on the internet mid-game
+async function findTrack(r) {
+  const want = normKey(r.artist).split(' ')[0];
+  const ok = t => t && t.preview && normKey(t.artist && t.artist.name).includes(want);
+  if (r.exact && r.dz) { try { const t = await dzApi('track/' + r.dz); if (t && t.preview) return t; } catch (e) { } }
+  // strict search first, then a plain one (Deezer's strict search misses some famous songs)
+  for (const q of [`artist:"${r.artist.split(' & ')[0]}" track:"${r.title}"`, `${r.artist.split(' & ')[0]} ${r.title}`]) {
+    try {
+      const d = await dzApi('search?q=' + encodeURIComponent(q) + '&limit=15');
+      const hits = (d.data || []).filter(t => ok(t) && normKey(cleanTitle(t.title)) === normKey(r.title));
+      const pick = hits.find(t => !t.explicit_lyrics) || hits[0];
+      if (pick) return pick;
+    } catch (e) { }
+  }
+  if (r.dz) { try { const t = await dzApi('track/' + r.dz); if (ok(t)) return t; } catch (e) { } }
+  return null;
+}
+async function clipItems(items, su, g, want, answerOf) {
+  const out = []; let i = 0, n = 0;
+  const len = +(su.o.len || 5);
+  async function one(it) {
+    const r = it.row; if (!r) return null;
+    const t = r.preview ? r : await findTrack(r); if (!t || G !== g) return null;
+    try {
+      const res = await fetch(t.preview); if (!res.ok) return null;
+      const blob = await res.blob(); const buffer = await audioCtx().decodeAudioData(await blob.arrayBuffer());
+      const key = 'a' + g.id + '_' + (n++);
+      g.media.set(key, { blob, url: URL.createObjectURL(blob), buffer, name: it.answer });
+      // songs reveal the artist's photo; movie themes reveal the soundtrack cover (unless it's on the blocked list)
+      const bad = new Set((window.WAEW_DATA && WAEW_DATA.dzBadCovers) || []);
+      let revealKey = null;
+      const cover = r.exact ? (t.album && !bad.has(t.album.id) && (t.album.cover_big || t.album.cover_medium))
+        : (t.artist && (t.artist.picture_big || t.artist.picture_medium));
+      if (cover) { const m = await grab(cover); if (m.blob) { revealKey = key + 'c'; g.media.set(revealKey, { ...m, name: it.answer }); } }
+      return { ukey: it.ukey, kind: 'audio', mediaKey: key, revealKey, mediaType: 'audio/mpeg', answer: answerOf ? answerOf(it) : it.answer, sub: it.sub || r.subText || '', lvl: it.lvl, start: 0, end: Math.min(buffer.duration, len) };
+    } catch (e) { return null; }
+  }
+  while (i < items.length && out.length < want) {
+    const batch = items.slice(i, i + Math.min(4, want - out.length + 1)); i += batch.length;
+    g.loadMsg = `Loading song clips… ${out.length} of ${Math.min(want, items.length)}`; g.loadPct = out.length / want; renderGame();
+    const got = await Promise.all(batch.map(one)); if (G !== g) return out;
+    for (const x of got) if (x && out.length < want) out.push(x);
+  }
+  markUsed(g.usedKey, items.slice(0, i).filter(it => !out.some(o => o.ukey === it.ukey)).map(it => it.ukey)); // no clip: rotate it out
+  return out;
+}
+const SPICY = new Set(['debater', 'hot', 'wyr', 'roast', 'mhot', 'mwyr', 'marvelhot']);
 // difficulty option, added to every built-in game
 const diffOpt = f => SPICY.has(f.id) ? { key: 'diff', label: 'Spice level', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Mild'], ['2', 'Spicy'], ['3', 'Extra spicy']] }
   : { key: 'diff', label: 'Difficulty', def: 'mix', ch: [['mix', 'Mix'], ['1', 'Easy'], ['2', 'Medium'], ['3', 'Hard']] };
@@ -235,7 +356,8 @@ function renderStage(root, st, url) {
       h += `<span class="sticker ink roundtag">${esc(st.title)} · ${st.round}/${st.total}</span>`;
       h += `<div class="media">${mediaHTML(it, url)}</div>`;
       if (it.ask) h += `<span class="sticker red asktag">${esc(it.ask)}</span>`;
-      if (it.answer || it.sub) h += `<div class="reveal-banner"><b>${esc(it.answer || it.sub)}</b>${it.answer && it.sub ? `<span>${esc(it.sub)}</span>` : ''}</div>`;
+      const [ab, as] = ansParts(it);
+      if (ab && it.kind !== 'text') h += `<div class="reveal-banner"><b>${esc(ab)}</b>${as ? `<span>${esc(as)}</span>` : ''}</div>`;
       h += `<div class="cover"><span class="sticker red" style="justify-self:center">${esc(st.title)}</span><h1>${st.round === st.total ? 'Last one!' : 'Round ' + st.round}</h1><span class="sticker" style="justify-self:center">${st.round} of ${st.total}</span></div>`;
     }
     h += `<div class="board"></div>`;
@@ -275,9 +397,18 @@ function renderStage(root, st, url) {
     if (Date.now() - st.flashTs < 2000) { const f = document.createElement('div'); f.className = 'flash'; root.append(f); setTimeout(() => f.remove(), 400); }
   }
 }
+// "Monster — Skillet" shows as a big "Monster" with "Skillet" under it
+function ansParts(it) {
+  const a = it.answer || '', sub = it.sub || '';
+  if (!a) return [sub, ''];
+  const i = a.indexOf(' — ');
+  if (i > 0 && !sub) return [a.slice(0, i), a.slice(i + 3)];
+  return [a, sub];
+}
 function mediaHTML(it, url) {
   if (it.kind === 'text') {
-    return `<div class="cardtext ${it.emoji ? 'emoji' : ''}"><div><small>${esc(it.label || '')}</small><p>${esc(it.text)}</p></div></div>`;
+    const [ab, as] = ansParts(it);
+    return `<div class="cardtext ${it.emoji ? 'emoji' : ''}"><div><small>${esc(it.label || '')}</small><p>${esc(it.text)}</p>${ab ? `<div class="ctans"><b>${esc(ab)}</b>${as ? `<span>${esc(as)}</span>` : ''}</div>` : ''}</div></div>`;
   }
   if (it.kind === 'audio') {
     const rev = it.revealKey ? `<div class="frame" style="position:absolute;inset:0;opacity:0;transition:opacity .6s" data-revframe><img class="rev" style="opacity:1" src="${esc(url(it.revealKey))}" alt=""></div>` : '';
@@ -618,12 +749,13 @@ async function startGame() {
       const fn = v => typeof v === 'function' ? v(su.o) : v;
       const label = fn(fmt.label), cardText = fn(fmt.cardText), note = fn(fmt.hostNote) || '';
       const emoji = !!fmt.emoji;
-      items = (await pickLevel(g.usedKey, src, want + spares, r => r[0], su.o.diff)).map(r => fmt.tier
+      items = (await pickLevel(g.usedKey, src, fmt.prepare ? want * 2 + 6 : want + spares, r => r[0], su.o.diff)).map(r => Object.assign(fmt.tier
         ? { kind: 'text', text: r[0], answer: '', label, ukey: r[0], lvl: r.lvl, name: r[0] }
         : cardText
         ? { kind: 'text', text: cardText, answer: r[0], label, emoji: true, ukey: r[0], lvl: r.lvl, note }
-        : { kind: 'text', text: r[0], answer: r[1] || '', label, emoji, ukey: r[0], lvl: r.lvl });
+        : { kind: 'text', text: r[0], answer: r[1] || '', label, emoji, ukey: r[0], lvl: r.lvl }, fmt.prepare ? { row: r } : {}));
       if (!items.length) throw new Error('Nothing in this list for those options. Try another genre.');
+      if (fmt.prepare) { items = await fmt.prepare(items, su, g, want + 2); if (G !== g) return; if (!items.length) throw new Error(fmt.prepareFail || 'Could not load anything for this game. Check the internet and try again.'); }
     } else if (fmt.type === 'wiki') {
       const rows = await pickLevel(g.usedKey, fmt.rows(su.o), Math.ceil(want * (fmt.fileFilter ? 2.2 : 1.6)) + spares + 6, r => r.wiki, su.o.diff);
       g.loadMsg = 'Getting the photos…'; renderGame();
@@ -842,7 +974,7 @@ function homeView() {
   const packs = S.packs.map((p, i) => `<button class="fmt c${(i + 1) % 5}" data-act="setup" data-pack="${esc(p.id)}"><h3>${esc(p.title)}</h3><p>${p.items.length} item${p.items.length === 1 ? '' : 's'} · ${p.mode === 'audio' ? 'audio' : 'images'}</p><span class="tag">Your pack</span></button>`).join('');
   return `<section class="hero"><span class="pill">The game show machine</span><h1>Pick a game. Hit start.</h1>
     <p>It picks the items at random. You tap whoever gets it right. At the end you get a zip of everything that was used, with a timeline for the edit.</p></section>
-    ${[...new Set(FORMATS.map(f => f.g))].map(g => `<section class="sec"><h2>${esc(g)}</h2><div class="grid">${FORMATS.filter(f => f.g === g).map(f => `<button class="fmt ${f.c}" data-act="setup" data-fmt="${f.id}"><h3>${esc(f.title)}</h3><p>${esc(f.blurb)}</p><span class="tag">${f.type === 'wiki' ? 'Auto photos' : scoring(f) ? 'Cards · points' : 'Cards · no points'}${f.timer ? ' · timer' : ''}</span></button>`).join('')}</div></section>`).join('')}
+    ${[...new Set(FORMATS.map(f => f.g))].map(g => `<section class="sec"><h2>${esc(g)}</h2><div class="grid">${FORMATS.filter(f => f.g === g).map(f => `<button class="fmt ${f.c}" data-act="setup" data-fmt="${f.id}"><h3>${esc(f.title)}</h3><p>${esc(f.blurb)}</p><span class="tag">${f.type === 'wiki' ? (scoring(f) ? 'Pictures · points' : 'Pictures · no points') : f.prepare ? 'Audio clips · points' : scoring(f) ? 'Cards · points' : 'Cards · no points'}${f.timer ? ' · timer' : ''}</span></button>`).join('')}</div></section>`).join('')}
     <section class="sec"><h2>Your packs</h2>${packs ? `<div class="grid">${packs}</div>` : ''}
     <p class="muted">${packs ? '' : 'No packs yet. '}Packs hold your own photos and clips: baby photos, Dubai close-ups, car sounds, songs and so on.</p>
     <button class="btn y" data-act="nav" data-v="library">Make a pack</button></section>`;

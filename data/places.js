@@ -23,7 +23,6 @@ WAEW_DATA.food = `
 1| Bibimbap :: South Korea :: Bibimbap
 2| Poutine :: Canada :: Poutine
 1| Fish and chips :: United Kingdom :: Fish and chips
-1| Full breakfast :: United Kingdom :: Full English breakfast
 2| Haggis :: Scotland :: Haggis
 2| Pierogi :: Poland :: Pierogi
 2| Goulash :: Hungary :: Goulash
@@ -60,7 +59,6 @@ WAEW_DATA.food = `
 1| Hamburger :: United States :: Hamburger
 2| Clam chowder :: United States :: Clam chowder
 1| Wiener schnitzel :: Austria :: Wiener schnitzel
-1| Bratwurst :: Germany :: Bratwurst
 1| Cheese fondue :: Switzerland :: Cheese fondue
 2| Rösti :: Switzerland :: Rösti
 2| Stroopwafel :: Netherlands :: Stroopwafel
@@ -98,7 +96,6 @@ WAEW_DATA.food = `
 2| Spanish omelette :: Spain :: Tortilla de patatas
 2| Patatas bravas :: Spain :: Patatas bravas
 2| Crema catalana :: Spain :: Crema catalana
-3| Fabada asturiana :: Spain :: Fabada asturiana
 1| Quesadilla :: Mexico :: Quesadilla
 1| Enchilada :: Mexico :: Enchiladas
 1| Guacamole :: Mexico :: Guacamole
@@ -109,13 +106,9 @@ WAEW_DATA.food = `
 1| Macaron :: France :: Macarons
 2| Quiche :: France :: Quiche
 2| Bouillabaisse :: France :: Bouillabaisse
-2| Coq au vin :: France :: Coq au vin
 1| Crème brûlée :: France :: Crème brûlée
-2| Beef bourguignon :: France :: Boeuf bourguignon
-1| Croque monsieur :: France :: Croque monsieur
 1| Baguette :: France :: Baguette
 2| Tarte Tatin :: France :: Tarte Tatin
-3| Cassoulet :: France :: Cassoulet
 1| Green curry :: Thailand :: Green curry
 2| Massaman curry :: Thailand :: Massaman curry
 1| Mango sticky rice :: Thailand :: Mango sticky rice
@@ -126,7 +119,6 @@ WAEW_DATA.food = `
 1| Tteokbokki :: South Korea :: Tteokbokki
 1| Korean fried chicken :: South Korea :: Korean fried chicken
 2| Japchae :: South Korea :: Japchae
-2| Samgyeopsal :: South Korea :: Samgyeopsal
 3| Naengmyeon :: South Korea :: Naengmyeon
 1| Shepherd's pie :: United Kingdom :: Shepherd's pie
 1| Sunday roast :: United Kingdom :: Sunday roast
@@ -200,7 +192,6 @@ WAEW_DATA.food = `
 3| Kaya toast :: Singapore :: Kaya toast
 3| Sinigang :: Philippines :: Sinigang
 2| Halo-halo :: Philippines :: Halo-halo
-3| Sisig :: Philippines :: Sisig
 1| Buffalo wing :: United States :: Buffalo wings
 1| Hot dog :: United States :: Hot dog
 2| Cheesesteak :: United States :: Philly cheesesteak
@@ -209,14 +200,12 @@ WAEW_DATA.food = `
 1| Chicago-style pizza :: United States :: Chicago deep-dish pizza
 2| Sachertorte :: Austria :: Sachertorte
 2| Kaiserschmarrn :: Austria :: Kaiserschmarrn
-2| Currywurst :: Germany :: Currywurst
 3| Sauerbraten :: Germany :: Sauerbraten
 1| Black Forest gateau :: Germany :: Black Forest cake
 3| Zürcher Geschnetzeltes :: Switzerland :: Zürcher Geschnetzeltes
 3| Poffertjes :: Netherlands :: Poffertjes
 2| Bitterballen :: Netherlands :: Bitterballen
 3| Stamppot :: Netherlands :: Stamppot
-3| Carbonade flamande :: Belgium :: Carbonade flamande
 2| Surströmming :: Sweden :: Surströmming
 3| Smörgåstårta :: Sweden :: Smörgåstårta
 3| Fårikål :: Norway :: Fårikål
@@ -224,7 +213,6 @@ WAEW_DATA.food = `
 3| Karelian pasty :: Finland :: Karelian pasty
 3| Æbleskiver :: Denmark :: Æbleskiver
 2| Bacalhau :: Portugal :: Bacalhau
-3| Francesinha :: Portugal :: Francesinha
 3| Caldo verde :: Portugal :: Caldo verde
 3| Colcannon :: Ireland :: Colcannon
 3| Boxty :: Ireland :: Boxty
@@ -288,9 +276,7 @@ WAEW_DATA.landmarks = `
 2| Masmak Fort :: Riyadh, Saudi Arabia :: Masmak Fort
 3| At-Turaif :: Diriyah, Saudi Arabia :: At-Turaif
 2| Hegra (Mada'in Salih) :: AlUla, Saudi Arabia :: Hegra
-1| Kaaba :: Mecca, Saudi Arabia :: The Kaaba
 1| Abraj Al Bait :: Mecca, Saudi Arabia :: Makkah Clock Royal Tower
-1| Al-Masjid an-Nabawi :: Medina, Saudi Arabia :: The Prophet's Mosque
 2| King Fahd's Fountain :: Jeddah, Saudi Arabia :: King Fahd's Fountain
 2| Museum of Islamic Art, Doha :: Doha, Qatar :: Museum of Islamic Art
 2| National Museum of Qatar :: Doha, Qatar :: National Museum of Qatar
@@ -306,8 +292,6 @@ WAEW_DATA.landmarks = `
 1| Petra :: Petra, Jordan :: Petra
 2| Wadi Rum :: Wadi Rum, Jordan :: Wadi Rum
 2| Jerash :: Jerash, Jordan :: Jerash
-1| Dome of the Rock :: Jerusalem :: Dome of the Rock
-1| Al-Aqsa Mosque :: Jerusalem :: Al-Aqsa Mosque
 1| Great Pyramid of Giza :: Giza, Egypt :: Great Pyramid of Giza
 1| Great Sphinx of Giza :: Giza, Egypt :: Great Sphinx
 2| Abu Simbel :: Abu Simbel, Egypt :: Abu Simbel temples
@@ -400,7 +384,6 @@ WAEW_DATA.landmarks = `
 3| Gateway Arch :: St. Louis, USA :: Gateway Arch
 1| Mount Rushmore :: South Dakota, USA :: Mount Rushmore
 1| Grand Canyon :: Arizona, USA :: Grand Canyon
-1| Las Vegas Strip :: Las Vegas, USA :: The Las Vegas Strip
 2| CN Tower :: Toronto, Canada :: CN Tower
 1| Niagara Falls :: Canada / USA :: Niagara Falls
 2| Chichen Itza :: Yucatán, Mexico :: Chichen Itza
@@ -426,7 +409,7 @@ WAEW_DATA.landmarks = `
 2| Terracotta Army :: Xi'an, China :: Terracotta Army
 3| Oriental Pearl Tower :: Shanghai, China :: Oriental Pearl Tower
 3| Shanghai Tower :: Shanghai, China :: Shanghai Tower
-3| Potala Palace :: Lhasa, Tibet, China :: Potala Palace
+3| Potala Palace :: Lhasa, China :: Potala Palace
 1| Mount Fuji :: Japan :: Mount Fuji
 2| Tokyo Tower :: Tokyo, Japan :: Tokyo Tower
 2| Tokyo Skytree :: Tokyo, Japan :: Tokyo Skytree
@@ -436,7 +419,7 @@ WAEW_DATA.landmarks = `
 3| Himeji Castle :: Himeji, Japan :: Himeji Castle
 3| Gyeongbokgung :: Seoul, South Korea :: Gyeongbokgung Palace
 2| Lotte World Tower :: Seoul, South Korea :: Lotte World Tower
-2| Taipei 101 :: Taipei, Taiwan :: Taipei 101
+2| Taipei 101 :: Taipei :: Taipei 101
 2| Angkor Wat :: Siem Reap, Cambodia :: Angkor Wat
 1| Petronas Towers :: Kuala Lumpur, Malaysia :: Petronas Towers
 1| Marina Bay Sands :: Singapore :: Marina Bay Sands

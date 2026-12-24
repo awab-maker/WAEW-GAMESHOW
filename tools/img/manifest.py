@@ -45,6 +45,11 @@ if os.path.exists(p):
     for lvl, a, rel, sub, tag in json.load(open(p)):
         if ok(rel): OUT.setdefault('cars', []).append([lvl, a, rel, sub, tag])
     credits.append(['img/cars/', 'Car brand marks: Simple Icons (CC0) or plain name tiles. Logos are trademarks of their owners.', ''])
+# Marvel films for the Marvel poster / frame games
+p = os.path.join(C.CACHE, 'mcu.json')
+if os.path.exists(p):
+    for lvl, t, rel, sub, tag, kind in json.load(open(p)):
+        if ok(rel): OUT.setdefault('marvelPoster' if kind == 'poster' else 'marvelScene', []).append([lvl, t, rel, sub, tag])
 # movies: [lvl, title, rel, year, tag, kind]
 p = os.path.join(C.CACHE, 'movies.json')
 if os.path.exists(p):

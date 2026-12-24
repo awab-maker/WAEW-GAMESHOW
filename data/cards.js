@@ -46,7 +46,6 @@ WAEW_DATA.debater = `
 3| Should you meet their family within the first three months?
 3| Is love at first sight real?
 3| Should best friends ever date each other?
-3| Is a situationship better than a relationship?
 3| Is it okay to keep your ex's number saved?
 3| Should the bill be split on a first date?
 3| Is watching someone's stories without replying a form of flirting?
@@ -55,12 +54,10 @@ WAEW_DATA.debater = `
 3| Is it a red flag if someone has zero social media?
 2| Is cancelling plans an hour before ever acceptable?
 3| Should you tell your friend their partner is boring?
-3| Is it ever okay to date your friend's ex?
 3| Is sharing your live location with your partner caring or controlling?
 3| Is it okay to keep the gifts after a breakup?
 3| Is texting your ex "happy birthday" okay?
 3| Is muting your best friend's stories a betrayal?
-3| Should you tell a friend you saw their partner on a dating app?
 3| Is matching their reply speed mature or petty?
 3| Is it okay to ghost someone after one date?
 3| Should you stay friends with someone your partner can't stand?
@@ -117,7 +114,7 @@ WAEW_DATA.debater = `
 1| Is a 10-minute walk in July too far in Dubai?
 1| Is iftar at home better than iftar at a hotel?
 1| Is suhoor at a restaurant better than suhoor at home?
-1| Is Eid with family better than Eid travelling?
+1| Is spending Eid with family better than travelling for Eid?
 2| Is wearing gym clothes all day acceptable?
 2| Is wearing a hoodie in the mall in July valid because of the AC?
 1| Is it rude to leave someone on read?
@@ -251,14 +248,12 @@ WAEW_DATA.hotTakes = `
 2| Weddings are too long.
 2| TikTok is better than Instagram.
 2| Most podcasts are two people talking about nothing.
-2| Superhero movies need to take a break.
 3| Football is boring to watch.
 1| Spicy food is overrated.
 1| Pancakes are better than waffles.
 2| Everyone should have to work in customer service once.
 3| Rich people shouldn't flex their money online.
 1| Sushi is overrated.
-1| Watching movies at home beats the cinema.
 1| Too much ice in a drink is a scam.
 3| Birthdays after 25 don't matter.
 3| You should never text your ex. Ever.
@@ -311,8 +306,6 @@ WAEW_DATA.hotTakes = `
 3| Fantasy football ruins friendships.
 2| The World Cup should be every two years.
 1| Animated movies are better than live action.
-1| Every movie is too long now.
-2| Trailers spoil the whole film.
 2| Horror movies are actually comedies.
 1| Rom-coms are the best genre.
 2| Every series should end after three seasons.
@@ -391,14 +384,13 @@ WAEW_DATA.hotTakes = `
 3| Splitting the birthday person's bill is unfair on everyone else.
 2| Every gift should come with a receipt.
 2| Sneakers are a better investment than watches.
-2| Labubu is the biggest scam of the decade.
+2| Labubu is the most overhyped trend of the decade.
 3| Gym influencers made the gym worse.
 1| Pilates is harder than lifting.
 2| Padel is more fun than football.
 3| Ronaldo is better than Messi, and it's not close.
 2| The Premier League is overrated.
 2| F1 is boring without the drama.
-3| Real Madrid fans are the most annoying fans in football.
 2| Gaming is a better hobby than going out.
 2| EA FC is more stressful than real football.
 2| Mobile games count as real gaming.
@@ -408,13 +400,12 @@ WAEW_DATA.hotTakes = `
 2| K-dramas are better than Hollywood shows.
 2| Bollywood movies are more fun than Hollywood movies.
 1| Anime is better than cartoons.
-2| Every Disney live-action remake is worse than the original.
 1| Pixar never misses.
 3| Taylor Swift is overrated.
 2| Amr Diab is the greatest Arab artist of all time.
 2| Spotify Wrapped is a personality test.
 2| Packing an hour before your flight is the only way.
-1| Dates with Arabic coffee is the best snack combo ever.
+1| Dates and Arabic coffee are the best snack combo ever.
 1| Ramadan nights are the best nights of the year in Dubai.
 1| Suhoor is the best meal of Ramadan.
 1| Eid outfits are the best outfits of the year.
@@ -428,7 +419,7 @@ WAEW_DATA.hotTakes = `
 2| Cash is dead.
 2| Buy now, pay later apps are a trap.
 3| Crypto bros are the new LinkedIn gurus.
-2| Sunglasses indoors is a vibe.
+2| Wearing sunglasses indoors is a vibe.
 1| Breakfast is the most overrated meal of the day.
 3| You can tell everything about someone from their Spotify.
 3| People who recline their plane seat all the way have no shame.
@@ -535,7 +526,6 @@ WAEW_DATA.wyr = `
 1| Would you rather be the oldest sibling or the youngest?
 1| Would you rather have a twin or be an only child?
 2| Would you rather go to a wedding with no food or a wedding with no music?
-3| Would you rather always be the designated driver or always be the one who pays?
 3| Would you rather have a friend who is always late or a friend who always cancels?
 1| Would you rather share a room with a snorer or a sleep talker?
 1| Would you rather wear only yellow or only pink forever?
@@ -562,7 +552,6 @@ WAEW_DATA.wyr = `
 3| Would you rather know what everyone really thinks of you or never know?
 3| Would you rather be the friend who always pays or the friend who never gets invited?
 3| Would you rather go back to your first job or your first relationship?
-3| Would you rather have your situationship become official or end today?
 2| Would you rather have free Careem for a year or free Talabat for a year?
 2| Would you rather never pay Salik again or never pay for parking again?
 2| Would you rather live in Dubai with no beach or with no malls?
@@ -576,7 +565,7 @@ WAEW_DATA.wyr = `
 3| Would you rather have a landlord who never fixes anything or one who drops by unannounced?
 2| Would you rather do a 6am gym session every day or never work out again?
 2| Would you rather lose every padel game or never play padel again?
-1| Would you rather beat Messi at FIFA or beat a pro at chess?
+1| Would you rather beat Messi at EA FC or beat a pro at chess?
 1| Would you rather have a lifetime supply of karak or of shawarma?
 2| Would you rather have your phone at 1% or forget your AirPods on a long flight?
 2| Would you rather your group chat be all voice notes or all reply-all emails?
@@ -616,7 +605,7 @@ WAEW_DATA.pitch = `
 1| A beach umbrella
 1| A cooling towel
 1| A bottle of oud perfume
-1| A bluetooth speaker
+1| A Bluetooth speaker
 1| A ring light
 1| A foldable scooter
 1| A blender for protein shakes
@@ -892,7 +881,6 @@ WAEW_DATA.roast = `
 WAEW_DATA.movieEmoji = `
 1| 🦁👑 :: The Lion King
 1| 🚢🧊💔 :: Titanic
-1| 🕷️🕸️🧑 :: Spider-Man
 1| 🦖🏝️🧬 :: Jurassic Park
 1| 🐠🔍 :: Finding Nemo
 1| ❄️👸⛄ :: Frozen
@@ -918,19 +906,11 @@ WAEW_DATA.movieEmoji = `
 1| 🐘👂🎪 :: Dumbo
 1| 🐶🐶🐶⚫⚪ :: 101 Dalmatians
 1| 🌊🛶🌺🐔 :: Moana
-1| 🦸‍♂️🔨⚡ :: Thor
-1| 🛡️⭐🇺🇸 :: Captain America
 1| 🐝🎬 :: Bee Movie
 1| 🤵🔫0️⃣0️⃣7️⃣ :: James Bond
 1| 🚗💨🏁👨‍👩‍👧‍👦 :: Fast & Furious
-1| 💗👱‍♀️🏖️🚙 :: Barbie
 1| 🦸‍♂️🔴🔵👓 :: Superman
 1| ⭐⚔️🌌 :: Star Wars
-1| 🟢💪😡 :: The Incredible Hulk
-1| 🛡️🔨⚡🦸‍♂️🦸‍♀️ :: The Avengers
-1| 🦾🔴🟡 :: Iron Man
-1| 🐜🦸‍♂️ :: Ant-Man
-1| 🐈‍⬛👑🌍 :: Black Panther
 1| 🦸‍♀️⚔️🛡️👑 :: Wonder Woman
 1| 🏃‍♂️⚡🔴 :: The Flash
 1| 🐟🔱👑🌊 :: Aquaman
@@ -942,7 +922,6 @@ WAEW_DATA.movieEmoji = `
 1| 🍎👸🪞 :: Snow White
 1| 👠🎃🕛 :: Cinderella
 1| 👁️🟢🚪😱 :: Monsters, Inc.
-1| ⛏️🟩🧱🐷 :: A Minecraft Movie
 1| 🍄👨‍🔧🐢👸 :: The Super Mario Bros. Movie
 1| 💨🦔💍 :: Sonic the Hedgehog
 1| 🎲🦏🌴 :: Jumanji
@@ -953,7 +932,6 @@ WAEW_DATA.movieEmoji = `
 1| 🐱👢🗡️ :: Puss in Boots
 1| 👶💼👔 :: The Boss Baby
 1| 🤖🎈6️⃣ :: Big Hero 6
-1| 👧👽💙🌺 :: Lilo & Stitch
 1| 🐱🍝😴 :: Garfield
 1| 🐶👻🚐 :: Scooby-Doo
 1| 🐿️🌰🧊 :: Ice Age
@@ -968,7 +946,6 @@ WAEW_DATA.movieEmoji = `
 2| 🚗⚡⏰🔙 :: Back to the Future
 2| 🤖❤️🌱 :: WALL-E
 1| 🏴‍☠️🦜⚓🌊 :: Pirates of the Caribbean
-2| 🐉🖤👦🏔️ :: How to Train Your Dragon
 2| 🎈🤡 :: It
 2| 🏃‍♂️🍫🪶 :: Forrest Gump
 1| 🎤🐨 :: Sing
@@ -978,7 +955,6 @@ WAEW_DATA.movieEmoji = `
 2| 👱‍♀️💗⚖️🐶 :: Legally Blonde
 2| 3️⃣🤪🎓🇮🇳 :: 3 Idiots
 2| 👨‍🚀🥔🔴 :: The Martian
-2| 💣☢️👨‍🔬 :: Oppenheimer
 2| 🃏😂🪜 :: Joker
 2| 🧛‍♂️🏨🎉 :: Hotel Transylvania
 2| 🥊🏃‍♂️🪜🇺🇸 :: Rocky
@@ -987,10 +963,6 @@ WAEW_DATA.movieEmoji = `
 2| 🐶🔫🕴️✏️ :: John Wick
 2| 🔥🏹👧🍞 :: The Hunger Games
 2| 🧛‍♂️❤️🐺🌲 :: Twilight
-2| 🌳👶🦝🚀 :: Guardians of the Galaxy
-2| 🔮👨‍⚕️🌀 :: Doctor Strange
-2| 🔴🗡️🗡️😂 :: Deadpool
-2| 🕷️🖤👅 :: Venom
 2| 🥋👦🪰🥢 :: The Karate Kid
 2| 🦎🆚🦍🏙️ :: Godzilla vs. Kong
 2| 🦖🌊🏙️🇯🇵 :: Godzilla
@@ -998,7 +970,6 @@ WAEW_DATA.movieEmoji = `
 2| 🎪🎩🎶 :: The Greatest Showman
 2| 👑🎸🇬🇧🎤 :: Bohemian Rhapsody
 2| 🐻🧥🍊🇬🇧 :: Paddington
-2| 🧙‍♀️💚🧹🎓 :: Wicked
 2| 🌪️👧🐶👠 :: The Wizard of Oz
 2| 💤👸🌹🧚‍♀️ :: Sleeping Beauty
 2| 🦌🌲❄️👶 :: Bambi
@@ -1044,8 +1015,6 @@ WAEW_DATA.movieEmoji = `
 2| 🧻🧟🏺 :: The Mummy
 2| 🦁🧙‍♀️🚪❄️ :: The Chronicles of Narnia
 2| 🏃‍♂️🌀🧱 :: The Maze Runner
-2| ❌👨👨👨🧠 :: X-Men
-2| 4️⃣🔥🪨 :: Fantastic Four
 3| 🐋🆓 :: Free Willy
 2| 🇮🇳👦❓💰📺 :: Slumdog Millionaire
 2| 🐅🚣‍♂️🌊 :: Life of Pi
@@ -1065,7 +1034,6 @@ WAEW_DATA.movieEmoji = `
 3| 👰‍♀️💀🎹 :: Corpse Bride
 3| 🐌🏎️ :: Turbo
 2| 🌍🐒🗽 :: Planet of the Apes
-3| 🐺🔪🔪🔪👴 :: Logan
 3| 🏎️🏁🔴🆚🔵 :: Ford v Ferrari
 3| ⭐👶🎤🎸 :: A Star Is Born
 3| 👨‍👩‍👧‍👦🪨🌋 :: The Croods
@@ -1081,7 +1049,6 @@ WAEW_DATA.movieEmoji = `
 3| 🚂💃🇮🇳🌻 :: Dilwale Dulhania Le Jayenge
 3| 🗡️🏰🪨🇮🇳 :: Baahubali
 3| 1️⃣9️⃣8️⃣3️⃣🏏🏆 :: 83
-3| 🏴󠁧󠁢󠁳󠁣󠁴󠁿⚔️🐴💙 :: Braveheart
 3| 🦎🌵🤠 :: Rango
 3| 🐑🚜😂 :: Shaun the Sheep Movie
 3| 🧀🐶🔧👨 :: Wallace & Gromit
@@ -1093,7 +1060,6 @@ WAEW_DATA.movieEmoji = `
 3| ☄️🚀👨‍🚀💥 :: Armageddon
 3| 👧🐉🛁🏮 :: Spirited Away
 1| 💙🐟🧠🌀 :: Finding Dory
-2| 🕷️🕷️🕷️🌀🎨 :: Spider-Man: Into the Spider-Verse
 3| 🚗🐞5️⃣3️⃣ :: Herbie
 3| 👨‍👩‍👧‍👦🚗🤖📱 :: The Mitchells vs. the Machines
 2| 👧🪡🔘👁️ :: Coraline
@@ -1184,7 +1150,7 @@ WAEW_DATA.songEmoji = `
 1| 🧘‍♀️⬆️🌙 :: Levitating — Dua Lipa
 2| 🆕📜☝️ :: New Rules — Dua Lipa
 2| 🚫▶️⏹️ :: Don't Start Now — Dua Lipa
-2| 🎩🐇🪄 :: Houdini — Dua Lipa (Eminem's Houdini also accepted)
+2| 🎩🐇🪄 :: Houdini — Dua Lipa / Eminem
 2| 🔁🕰️🧍‍♂️ :: As It Was — Harry Styles
 3| 🛑⏳🙏 :: Stay — The Kid LAROI & Justin Bieber
 1| 😔🙏 :: Sorry — Justin Bieber
@@ -1228,11 +1194,10 @@ WAEW_DATA.songEmoji = `
 1| ❓🚪🐶🐶 :: Who Let the Dogs Out — Baha Men
 2| 💃👐🔁🇪🇸 :: Macarena — Los del Río
 1| 👶🦈🎵 :: Baby Shark — Pinkfong
-2| 🚫😟😁 :: Don't Worry Be Happy — Bobby McFerrin
+2| 🚫😟😁 :: Don't Worry, Be Happy — Bobby McFerrin
 3| 🚫⛰️⬆️📏 :: Ain't No Mountain High Enough — Marvin Gaye & Tammi Terrell
 2| 🫵👁️🔁 :: See You Again — Wiz Khalifa ft. Charlie Puth
 2| 🔩💪🛡️ :: Titanium — David Guetta ft. Sia
-2| 💡💎🪩🏠 :: Chandelier — Sia
 3| 💸🎢 :: Cheap Thrills — Sia
 2| 🙏✅💭 :: Believer — Imagine Dragons
 2| ⚡🌩️ :: Thunder — Imagine Dragons

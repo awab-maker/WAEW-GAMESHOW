@@ -1,0 +1,58 @@
+# level|answer shown|track title|artist   (themes.py finds each one on Deezer)
+1|Star Wars|Star Wars Main Title|John Williams
+1|Jurassic Park|Theme From Jurassic Park|John Williams
+1|Harry Potter|Hedwig's Theme|John Williams
+1|Pirates of the Caribbean|He's a Pirate|Klaus Badelt
+1|Titanic|My Heart Will Go On|Céline Dion
+1|Mission: Impossible|Mission: Impossible Theme|Lorne Balfe
+1|James Bond|James Bond Theme|Monty Norman
+1|The Pink Panther|The Pink Panther Theme|Henry Mancini
+1|Rocky III|Eye of the Tiger|Survivor
+1|Ghostbusters|Ghostbusters|Ray Parker Jr.
+1|Top Gun|Danger Zone|Kenny Loggins
+1|The Lion King|Circle of Life|Elton John
+1|Frozen|Let It Go|Idina Menzel
+1|Shrek|All Star|Smash Mouth
+1|Toy Story|You've Got a Friend in Me|Randy Newman
+1|Despicable Me 2|Happy|Pharrell Williams
+1|Encanto|We Don't Talk About Bruno|Carolina Gaitán
+1|Moana|You're Welcome|Dwayne Johnson
+1|8 Mile|Lose Yourself|Eminem
+1|Furious 7|See You Again|Wiz Khalifa
+1|The Avengers|The Avengers|Alan Silvestri
+1|Indiana Jones|Raiders March|John Williams
+1|Jaws|Theme From Jaws|John Williams
+2|Back to the Future|Back To The Future|Alan Silvestri
+2|Interstellar|Cornfield Chase|Hans Zimmer
+2|Inception|Time|Hans Zimmer
+2|Gladiator|Now We Are Free|Hans Zimmer
+2|The Godfather|Love Theme From The Godfather|Nino Rota
+2|Superman|Superman March|John Williams
+2|Guardians of the Galaxy|Hooked on a Feeling|Blue Swede
+2|Dirty Dancing|(I've Had) The Time of My Life|Bill Medley
+2|Grease|You're the One That I Want|John Travolta
+2|Barbie|Dance The Night|Dua Lipa
+2|Top Gun: Maverick|Hold My Hand|Lady Gaga
+2|Skyfall|Skyfall|Adele
+2|The Greatest Showman|This Is Me|Keala Settle
+2|Saturday Night Fever|Stayin' Alive|Bee Gees
+2|Aladdin|Friend Like Me|Robin Williams
+2|Beauty and the Beast|Beauty and the Beast|Angela Lansbury
+2|Black Panther|All The Stars|Kendrick Lamar
+2|Spider-Man: Into the Spider-Verse|Sunflower|Post Malone
+2|Friends (TV show)|I'll Be There for You|The Rembrandts
+2|Game of Thrones (TV show)|Game of Thrones Main Title|Ramin Djawadi
+2|Stranger Things (TV show)|Stranger Things|Kyle Dixon
+2|The Lord of the Rings|Concerning Hobbits|Howard Shore
+3|The Good, the Bad and the Ugly|The Good, the Bad and the Ugly|Ennio Morricone
+3|Chariots of Fire|Chariots of Fire|Vangelis
+3|Up|Married Life|Michael Giacchino
+3|E.T.|Flying Theme|John Williams
+3|Oppenheimer|Can You Hear The Music|Ludwig Göransson
+3|Pirates of the Caribbean: Dead Man's Chest|Jack Sparrow|Hans Zimmer
+3|The Dark Knight|Why So Serious?|Hans Zimmer
+3|Harry Potter and the Philosopher's Stone|Harry's Wondrous World|John Williams
+3|Wicked|Defying Gravity|Cynthia Erivo
+3|Dune|Paul's Dream|Hans Zimmer
+3|Avatar|I See You|Leona Lewis
+3|Tangled|I See the Light|Mandy Moore

@@ -44,31 +44,51 @@ ZOOM
 
 MOVIES
   From the poster: starts zoomed in so the title is hidden, reveal shows the whole poster.
-  From a scene: a still from the film. Turn zoom on to make it harder.
+  From the frame: one frame from the film. Turn zoom on to make it harder.
   From the cast: four of the main actors, name the film. All three can be limited to 2024 and newer,
   animated, before 2000, or TV shows only.
+  From the music: the laptop plays a famous theme or song from a film or show (Star Wars, Titanic,
+  Frozen, Friends...). Choose the clip length, from 1 second to 30.
   Also: Emoji movies & shows, Movie & TV quotes, Rate it (out of 10 or overrated/underrated),
   Movie hot takes, and Would you rather. Hot takes and Would you rather in "Talk" also have a
   Topic option: General, Movies, or both.
 
+MARVEL
+  General Marvel now, not only Doomsday: guess the character (all of Marvel, or only the Doomsday cast),
+  guess the Marvel film from the poster or from a frame, Who said it?, Emoji Marvel, Marvel quiz,
+  Draft your Marvel team, Who would win?, and Marvel hot takes.
+
 TIER LISTS
-  All tier lists are in their own group at the top: Random tier list, albums & songs, movies & shows,
-  car brands, and Marvel characters.
+  All tier lists are in their own group at the top: Random tier list, albums (with covers), songs,
+  movies & shows, car brands, and Marvel characters.
   Random tier list picks a surprise topic each game (excuses for being late, WhatsApp messages,
   things mums say, people at the gym, shawarma orders...). It won't repeat a topic until all 25 are played.
   One thing comes up at a time. Tap S, A, B, C or D on the phone (or press 1-5 on the laptop).
   The board builds up on the TV. Undo takes the last one back. The zip gets tier_list.png.
 
 MUSIC
-  Guess the song, Clue = Speaker: the TV shows headphones, your phone shows which song to play.
-  Play it on the speaker (Spotify, Apple Music...), then reveal.
-  Clue = Emoji: the song is drawn in emojis on the TV, no speaker needed. Want the site to play the clips itself? Make a
-  pack in the Library and drop your own mp3 clips in.
-  Rate it: out of 10 or overrated/underrated. Albums, songs or both. (Tier lists are their own game now.)
-  Finish the lyric: the answer shows the missing words and the song.
+  Every music game has a Genre option: Pop, Rap, Hip-hop classics, R&B, Afrobeats, Country, Rock & metal,
+  Arabic, or Mix (all genres).
+  Guess the song: the laptop plays a clip of the song itself (from 1 second to the full 30). The reveal
+  shows the song, the artist and the album cover. "Play clip again" is on the phone (or press R).
+  The clips are loaded when the game starts, so it takes a few seconds longer to start.
+  Other clues: "You play it on your speaker" (your phone shows which song to play), or emoji clues.
+  Guess the album from the cover: starts zoomed in so the writing on the cover is hidden.
+  Finish the lyric: the answer shows the missing word, the song and the artist.
+  Rate it: out of 10 or overrated/underrated. Albums, songs or both.
+
+  WHERE THE SONGS COME FROM
+  The music library was built from Deezer: the most played songs and albums of about 50 big artists
+  per genre. Only songs that are popular enough are kept, and anything not brand safe (alcohol,
+  explicit words, drugs, religion, Christmas songs) is filtered out. Every album cover was checked by eye.
+  Relevance check: when a music game starts, the site checks today's Deezer charts for that genre and
+  adds the current hits that pass the same popularity and brand-safety checks. The laptop says how
+  many new hits it added. If the internet is slow it just uses the built-in library.
+  When a song has a clean version, the clip uses the clean one.
 
 GAMES WITHOUT PLAYERS
-  Master debater, Hot takes, Would you rather, Roast battle, Doomsday draft, Rate it and the tier lists need no players.
+  Master debater, Hot takes, Would you rather, Roast battle, Draft your Marvel team, Who would win,
+  Marvel hot takes, Rate it and the tier lists need no players.
   The big button just goes to the next card. Want winners? Open "More options" and turn on "Keep score".
   Card games can have a countdown timer. Pause / +15s / reset from the phone, or T on the laptop.
 

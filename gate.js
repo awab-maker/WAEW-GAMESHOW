@@ -2,7 +2,7 @@
    so a wrong PIN simply fails to decrypt. Once entered it is remembered on that device. */
 (() => {
   const SCRIPTS = ['lib/peerjs.min.js', 'lib/qrcode.js', 'config.js', 'link.js', 'data.js', 'data/people.js',
-    'data/places.js', 'data/flags.js', 'data/cards.js', 'data/quiz.js', 'data/marvel.js', 'data/music.js', 'data/movies.js', 'data/tiers.js', 'data/images.js', 'zip.js', 'app.js', 'remote.js'];
+    'data/places.js', 'data/flags.js', 'data/cards.js', 'data/quiz.js', 'data/marvel.js', 'data/music.js', 'data/music_dz.js', 'data/movies.js', 'data/themes_dz.js', 'data/tiers.js', 'data/images.js', 'zip.js', 'app.js', 'remote.js'];
   const PHONE = ['lib/peerjs.min.js', 'config.js', 'link.js', 'remote.js']; // the phone remote needs only these
   const KEY = 'waew-site-pin';
   const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));

@@ -484,3 +484,12 @@ body:has(.show) .toast { top: 20px; bottom: auto; }
 .r-timer { grid-template-columns: minmax(0, 1.1fr) repeat(3, 1fr); }
 .r-time { font-size: 22px; overflow: hidden; white-space: nowrap; }
 .gate { min-height: 100dvh; }
+
+/* answer shown inside text cards, under the question, so it never covers it */
+.cardtext .ctans { display: inline-block; margin-top: 2.2cqw; background: var(--red); color: var(--cream); border: .4cqw solid var(--ink); border-radius: 1.2cqw;
+  box-shadow: .5cqw .5cqw 0 var(--ink); padding: .7cqw 2.6cqw; visibility: hidden; opacity: 0; transform: rotate(-1.5deg) scale(.6); transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .2s; max-width: 100%; }
+.cardtext .ctans b { display: block; font: 400 3.6cqw/1.05 var(--display); }
+.cardtext .ctans span { display: block; font: 700 1.7cqw/1.2 var(--body); margin-top: .3cqw; }
+.cardtext.emoji .ctans b { font: 400 3.6cqw/1.05 var(--display); letter-spacing: 0; }
+.stage.revealed .cardtext .ctans { visibility: visible; opacity: 1; transform: rotate(-1.5deg) scale(1); }
+.cardtext p + .ctans { }

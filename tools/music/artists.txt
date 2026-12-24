@@ -1,0 +1,39 @@
+# genre: artists (one genre per line group). Used by deezer_build.py.
+# Rap = current rap (US + UK). Hip-hop = the classics (90s and 2000s).
+[pop]
+Taylor Swift; Ed Sheeran; Ariana Grande; Dua Lipa; Billie Eilish; Harry Styles; Bruno Mars; Justin Bieber; Adele; Olivia Rodrigo;
+Sabrina Carpenter; Miley Cyrus; Lady Gaga; Katy Perry; Rihanna; Shawn Mendes; Coldplay; Imagine Dragons; Maroon 5; Sia;
+Lewis Capaldi; Charli xcx; Chappell Roan; Selena Gomez; One Direction; Michael Jackson; Madonna; Britney Spears; Justin Timberlake;
+Benson Boone; Tate McRae; Teddy Swims; ROSÉ; Lorde; Camila Cabello; Ellie Goulding; Calvin Harris; David Guetta; Avicii; Post Malone;
+Doja Cat; Gracie Abrams; Alex Warren; Jonas Brothers; Backstreet Boys; Spice Girls; Hozier; OneRepublic; Pharrell Williams; Mark Ronson
+[rap]
+Kendrick Lamar; Drake; Travis Scott; J. Cole; Future; Lil Baby; 21 Savage; Playboi Carti; Metro Boomin; Cardi B; Nicki Minaj;
+Megan Thee Stallion; Lil Uzi Vert; Juice WRLD; Gunna; Don Toliver; Jack Harlow; Tyler, The Creator; A$AP Rocky; Lil Nas X; Roddy Ricch;
+Polo G; Ice Spice; GloRilla; Doechii; Central Cee; Dave; Stormzy; Skepta; J Hus; Headie One; Aitch; Little Simz; Mac Miller;
+Baby Keem; Lil Tecca; Pop Smoke; Swae Lee; Rae Sremmurd; Migos; Offset; Quavo; Young Thug; BigXthaPlug; Latto
+[hiphop]
+Eminem; 2Pac; The Notorious B.I.G.; JAY-Z; Nas; Dr. Dre; Snoop Dogg; 50 Cent; Outkast; Missy Elliott; Lil Wayne; Ludacris; Nelly;
+Busta Rhymes; Wu-Tang Clan; Run-DMC; Beastie Boys; Coolio; Fugees; Ms. Lauryn Hill; DMX; Ja Rule; T.I.; Ice Cube; Black Eyed Peas;
+Will Smith; Salt-N-Pepa; LL Cool J; Mobb Deep; Cypress Hill; Xzibit; N.E.R.D; Kid Cudi; Lupe Fiasco; Flo Rida; Pitbull; Mims; Chamillionaire;
+Sean Paul; Akon; Mase; Lil Jon; Young Jeezy; Rick Ross; Wale; Kid Cudi; Wiz Khalifa; B.o.B; Tyga; The Game; Common; Mos Def; Gang Starr; A Tribe Called Quest
+[rnb]
+Beyoncé; SZA; The Weeknd; Usher; Alicia Keys; Frank Ocean; Daniel Caesar; H.E.R.; Summer Walker; Jhené Aiko; Brent Faiyaz; Bryson Tiller;
+Khalid; Giveon; Destiny's Child; TLC; Mary J. Blige; Ne-Yo; Mariah Carey; Whitney Houston; Aaliyah; Craig David; Miguel; John Legend;
+Victoria Monét; Kehlani; Tinashe; Jorja Smith; 6LACK; Ella Mai; Boyz II Men; Lucky Daye; Muni Long; Ari Lennox; PARTYNEXTDOOR; Ravyn Lenae;
+Leon Thomas; Coco Jones; Sade; Ms. Lauryn Hill; Jason Derulo; Mario; Keyshia Cole; Monica; Brandy; Toni Braxton; Ciara; Kelly Rowland; Fantasia
+[afro]
+Burna Boy; Wizkid; Davido; Rema; Tems; Asake; Ayra Starr; CKay; Fireboy DML; Omah Lay; Tiwa Savage; Mr Eazi; Kizz Daniel; Joeboy;
+Olamide; Yemi Alade; Tyla; Black Sherif; Shallipopi; Seyi Vibez; Oxlade; Ruger; BNXN; P-Square; 2Baba; Patoranking; Diamond Platnumz;
+Libianca; Victony; Moliy; Simi; Adekunle Gold; Runtown; Tekno; Mayorkun; Lojay; Sarz; Magixx; Ckay; Chike; Kizz Daniel; Pheelz; Spyro; Young Jonn
+[country]
+Morgan Wallen; Luke Combs; Zach Bryan; Chris Stapleton; Kacey Musgraves; Carrie Underwood; Dolly Parton; Johnny Cash; Shania Twain;
+Garth Brooks; Kenny Rogers; Luke Bryan; Florida Georgia Line; Blake Shelton; Lainey Wilson; Jelly Roll; Kane Brown; Thomas Rhett;
+Sam Hunt; Jason Aldean; Keith Urban; Tim McGraw; Billy Ray Cyrus; Willie Nelson; John Denver; Dan + Shay; Maren Morris; Miranda Lambert;
+Rascal Flatts; Lady A; Ella Langley; Shaboozey; Old Dominion; Brooks & Dunn; Alan Jackson; George Strait; Riley Green; Bailey Zimmerman;
+Megan Moroney; Cody Johnson; Darius Rucker; Kenny Chesney; Hardy; Russell Dickerson; Chris Young; Cole Swindell; Parker McCollum; Warren Zeiders
+[metal]
+Metallica; Iron Maiden; Black Sabbath; Ozzy Osbourne; AC/DC; Slipknot; System Of A Down; Linkin Park; KoЯn; Megadeth; Pantera;
+Judas Priest; Motörhead; Guns N' Roses; Bring Me The Horizon; Avenged Sevenfold; Disturbed; Rammstein; Limp Bizkit; Deftones; Tool;
+Gojira; Sleep Token; Bad Omens; Five Finger Death Punch; Trivium; Def Leppard; Mötley Crüe; KISS; Evanescence; Papa Roach;
+Breaking Benjamin; Three Days Grace; Halestorm; BABYMETAL; Skillet; Godsmack; Avenged Sevenfold; Bullet For My Valentine; Architects;
+Spiritbox; Falling In Reverse; Static-X; Drowning Pool; Mastodon; Alice In Chains; Rage Against The Machine; Scorpions; Europe; Quiet Riot

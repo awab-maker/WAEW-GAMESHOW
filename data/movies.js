@@ -10,16 +10,10 @@ WAEW_DATA.movieQuotes = `
 1| "I'm the king of the world!" :: Titanic (1997)
 1| "My mama always said life was like a box of chocolates." :: Forrest Gump (1994)
 1| "Hakuna Matata!" :: The Lion King (1994)
-1| "I am Groot." :: Guardians of the Galaxy (2014)
-1| "I am Iron Man." :: Iron Man (2008)
-1| "Wakanda forever!" :: Black Panther (2018)
-1| "Avengers… assemble." :: Avengers: Endgame (2019)
 1| "Keep the change, ya filthy animal." :: Home Alone (1990)
 1| "You shall not pass!" :: The Lord of the Rings: The Fellowship of the Ring (2001)
 1| "My precious." :: The Lord of the Rings: The Two Towers (2002)
-1| "Let it go, let it go!" :: Frozen (2013)
 1| "You're a wizard, Harry." :: Harry Potter and the Philosopher's Stone (2001)
-1| "With great power comes great responsibility." :: Spider-Man (2002)
 1| "Houston, we have a problem." :: Apollo 13 (1995)
 1| "E.T. phone home." :: E.T. the Extra-Terrestrial (1982)
 1| "On Wednesdays we wear pink." :: Mean Girls (2004)
@@ -30,10 +24,8 @@ WAEW_DATA.movieQuotes = `
 1| "Hi Barbie!" :: Barbie (2023)
 1| "Ohana means family. Family means nobody gets left behind." :: Lilo & Stitch (2002)
 1| "Remember who you are." :: The Lion King (1994)
-2| "Here's Johnny!" :: The Shining (1980)
 2| "You talkin' to me?" :: Taxi Driver (1976)
 2| "I'm gonna make him an offer he can't refuse." :: The Godfather (1972)
-2| "Say hello to my little friend!" :: Scarface (1983)
 2| "You can't handle the truth!" :: A Few Good Men (1992)
 2| "Show me the money!" :: Jerry Maguire (1996)
 2| "Are you not entertained?" :: Gladiator (2000)
@@ -42,7 +34,6 @@ WAEW_DATA.movieQuotes = `
 2| "Do, or do not. There is no try." :: The Empire Strikes Back (1980)
 2| "No, I am your father." :: The Empire Strikes Back (1980)
 2| "The first rule of Fight Club is: you do not talk about Fight Club." :: Fight Club (1999)
-2| "What's in the box?!" :: Se7en (1995)
 2| "Roads? Where we're going, we don't need roads." :: Back to the Future (1985)
 2| "Life finds a way." :: Jurassic Park (1993)
 2| "There's no place like home." :: The Wizard of Oz (1939)
@@ -58,27 +49,19 @@ WAEW_DATA.movieQuotes = `
 3| "Inconceivable!" :: The Princess Bride (1987)
 3| "My name is Inigo Montoya. You killed my father. Prepare to die." :: The Princess Bride (1987)
 2| "Get busy living, or get busy dying." :: The Shawshank Redemption (1994)
-2| "I am inevitable." :: Avengers: Endgame (2019)
-2| "Dread it. Run from it. Destiny arrives all the same." :: Avengers: Infinity War (2018)
-2| "Maximum effort!" :: Deadpool (2016)
 3| "They may take our lives, but they'll never take our freedom!" :: Braveheart (1995)
 3| "Leave the gun. Take the cannoli." :: The Godfather (1972)
 3| "You had me at hello." :: Jerry Maguire (1996)
-3| "Of all the gin joints in all the towns in all the world, she walks into mine." :: Casablanca (1942)
 3| "Here's looking at you, kid." :: Casablanca (1942)
 3| "Greed, for lack of a better word, is good." :: Wall Street (1987)
-3| "I love the smell of napalm in the morning." :: Apocalypse Now (1979)
 3| "You either die a hero, or you live long enough to see yourself become the villain." :: The Dark Knight (2008)
 3| "Some men just want to watch the world burn." :: The Dark Knight (2008)
 1| "We were on a break!" :: Friends (TV)
 2| "I am the one who knocks." :: Breaking Bad (TV)
 1| "Winter is coming." :: Game of Thrones (TV)
-2| "By order of the Peaky Blinders!" :: Peaky Blinders (TV)
 1| "How you doin'?" :: Friends (TV)
-2| "Say my name." :: Breaking Bad (TV)
 2| "You know nothing, Jon Snow." :: Game of Thrones (TV)
 1| "Bazinga!" :: The Big Bang Theory (TV)
-2| "I am not in danger, Skyler. I am the danger." :: Breaking Bad (TV)
 3| "Dracarys." :: Game of Thrones (TV)
 1| "Red light, green light." :: Squid Game (TV)
 3| "The night is dark and full of terrors." :: Game of Thrones (TV)
@@ -109,13 +92,10 @@ WAEW_DATA.movieEmojiNew = `
 1| 🌺👽💙 :: Lilo & Stitch (2025)
 2| 🤖🌲🪿 :: The Wild Robot (2024)
 2| 🐝👨‍🦲💥 :: The Beekeeper (2024)
-2| 🧛‍♂️🦇🕯️🖤 :: Nosferatu (2024)
 2| 👻🏠🪦🪦 :: Beetlejuice Beetlejuice (2024)
 2| 👽🚀😱🧪 :: Alien: Romulus (2024)
 2| 🌪️🌪️🤠 :: Twisters (2024)
 2| 🦸🦸‍♀️🦸‍♂️🔥🪨 :: The Fantastic Four: First Steps (2025)
-2| 🧟🏃‍♂️🇬🇧🦴 :: 28 Years Later (2025)
-2| 🎸🩸🌾🧛 :: Sinners (2025)
 2| 🕴️🏃‍♂️📼🛩️ :: Mission: Impossible – The Final Reckoning (2025)
 2| 🦍🦖👑🔺 :: Godzilla x Kong: The New Empire (2024)
 2| 🧟‍♂️⚡🔬 :: Frankenstein (2025)
@@ -124,10 +104,8 @@ WAEW_DATA.movieEmojiNew = `
 2| ⚡🦹‍♀️🦹‍♂️🌑 :: Thunderbolts* (2025)
 2| 🔵🌋🔥🌊 :: Avatar: Fire and Ash (2025)
 3| 🏓🏆🧑🏻 :: Marty Supreme (2025)
-3| 🎾🎾💑 :: Challengers (2024)
 3| 🪐❄️👨‍🚀🧪 :: Project Hail Mary (2026)
 3| 🏛️⛵🌊🐴 :: The Odyssey (2026)
-3| 🧒🏻🏃‍♂️🕑🌙 :: Weapons (2025)
 3| 🦸‍♀️🐕🔴💙 :: Supergirl (2026)
 3| 🎙️🎸🌬️ :: A Complete Unknown (2024)
 `;
@@ -138,7 +116,6 @@ WAEW_DATA.tvEmoji = `
 1| 🐉👑🗡️❄️ :: Game of Thrones
 1| 🚲🔦🙃👾 :: Stranger Things
 1| 🎭🔴🏦💶 :: Money Heist
-1| 🧢🪒🇬🇧 :: Peaky Blinders
 1| ☕🛋️👫👫👫 :: Friends
 1| 📎🏢📄 :: The Office
 1| 🧽🍍🌊 :: SpongeBob SquarePants
@@ -153,16 +130,12 @@ WAEW_DATA.tvEmoji = `
 1| 🏴‍☠️👒🍖 :: One Piece
 2| 👑🇬🇧💂 :: The Crown
 2| 🍄🧟‍♀️👧🧔 :: The Last of Us
-2| 🦸‍♂️🩸🥛 :: The Boys
 2| 🐺⚔️🪙 :: The Witcher
-2| 💊🇨🇴💰 :: Narcos
 2| ♟️👩‍🦰🏆 :: The Queen's Gambit
 2| ☢️🏭🧯 :: Chernobyl
 2| 🥋🐍🏆 :: Cobra Kai
 2| 🧑‍🍳🍝🔪🔥 :: The Bear
 2| 💡🏢🧠🚪 :: Severance
-2| 🔪🩸👮‍♂️🌴 :: Dexter
-2| 🎩💃🏰💌 :: Bridgerton
 2| 👨‍⚖️💼🏜️📞 :: Better Call Saul
 2| 🐲🏰🔥👱‍♀️ :: House of the Dragon
 2| 🏈🇬🇧🍪 :: Ted Lasso
@@ -214,7 +187,7 @@ WAEW_DATA.movieHotTakes = `
 2| Stranger Things should have ended after season 3.
 2| Reality TV is more entertaining than scripted TV.
 2| The Lord of the Rings is too long to rewatch.
-2| Squid Game season 1 was perfect, the rest wasn't needed.
+2| Squid Game season 1 was perfect; the rest wasn't needed.
 3| Avatar is the most forgettable billion-dollar movie.
 3| The best actor of all time is Leonardo DiCaprio.
 3| Shah Rukh Khan movies are better than most Hollywood movies.
@@ -256,5 +229,4 @@ WAEW_DATA.movieWyr = `
 3| Would you rather watch a three-hour movie with no breaks or ten episodes in one night?
 3| Would you rather be the Joker's therapist or Thanos's life coach?
 3| Would you rather live in a Wes Anderson movie or a Tim Burton movie?
-3| Would you rather be a Peaky Blinder or a Corleone?
 `;

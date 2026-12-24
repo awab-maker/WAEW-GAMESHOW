@@ -1,0 +1,27 @@
+# Deezer album ids left out of the game (covers or titles that are not brand safe). Checked by eye.
+117680872  # Hot Pink — Doja Cat
+124797  # Songs About Jane — Maroon 5
+258772832  # MONTERO — Lil Nas X
+12670134  # Slime Season 3 — Young Thug
+13606387  # 2001 — Dr. Dre
+8270494  # Blacc Hollywood — Wiz Khalifa
+11083388  # Fuk Wat They Talkin Bout — Tyga
+415485177  # Doggystyle — Snoop Dogg
+77201  # Dangerously In Love — Beyoncé
+113976  # Crazysexycool — TLC
+10631870  # Wildheart — Miguel
+107855  # The Heat — Toni Braxton
+1398657  # Butterfly — Mariah Carey
+653495621  # TYLA + — Tyla
+300453  # The Gambler — Kenny Rogers
+477835645  # Zach Bryan — Zach Bryan
+338380  # Blake Shelton's Barn & Grill — Blake Shelton
+174174382  # My Gift — Carrie Underwood
+80396  # Vulgar Display of Power — Pantera
+10819194  # Chocolate Starfish And The Hot Dog Flavored Water — Limp Bizkit
+91272  # Around the Fur — Deftones
+98711  # Painkiller — Judas Priest
+527815  # Fever — Bullet For My Valentine
+922866131  # Ca$ino — Baby Keem
+10070146  # Lethal Injection — Ice Cube
+80711962  # Everythangs Corrupt — Ice Cube
